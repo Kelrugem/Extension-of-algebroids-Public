@@ -1,0 +1,2577 @@
+\documentclass[reqno,a4paper,oneside]{amsart}
+%\pdfoutput=1
+
+\usepackage{CJKutf8}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[textwidth = 430 pt, textheight = 630 pt]{geometry}
+
+\definecolor{MyDarkBlue}{rgb}{0.15,0.25,0.45}
+\definecolor{Cred}{rgb}{0,0,0}
+\definecolor{Cred2}{rgb}{0,0,0}
+\usepackage{epsfig,rotating}
+\usepackage{amsmath,amssymb}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{bbm}
+\usepackage[normalem]{ulem}
+\usepackage{mleftright} %Distanz zu \left \right weg
+\usepackage[low-sup]{subdepth} %Subscripts now always at lower position (unified), while usually subscripts are situated higher if there is no superscript
+\usepackage{latexsym}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usetikzlibrary{matrix,cd,arrows}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem} %Improving enumerate
+\usepackage{setspace} %individual linespacing
+
+\usepackage[all,knot]{xy}
+\xyoption{arc}
+
+
+\usepackage{tikz}
+\usetikzlibrary{graphs,decorations.pathmorphing,decorations.markings}
+\usepackage{mathtools}
+\usepackage[all,knot]{xy}
+\xyoption{arc}
+
+\newcommand{\triend}{\mbox{\hspace{0.2mm}}\hfill$\triangle$}
+\newcommand{\black}{\mbox{\hspace{0.2mm}}\hfill$\blacksquare$}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Pseudo-jHEP/harvMac Anfang
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bracket siz
+%\delimiterfactor=1000
+%%\delimitershortfall=0pt
+%\delimitershortfall-1sp
+
+%\linespread{1.09}
+
+%\setlength{\footnotesep}{3.5mm}
+%\let\fn\footnote
+%\renewcommand{\footnote}[1]{\linespread{1.1}\fn{#1}\linespread{1.29}}
+
+%\makeatletter\renewcommand{\section}{\@startsection
+    %{section}{1}{\z@}{-3.5ex plus -1ex minus
+        %-.2ex}{2.3ex plus .2ex}{\bf }}
+%\makeatletter\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-3.25ex
+        %plus -1ex minus
+        %-.2ex}{1.5ex plus .2ex}{\bf }}
+%\makeatletter\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{-2.45ex}{-3.25ex
+        %plus -1ex minus -.2ex}{1.5ex plus .2ex}{\it }}
+%\renewcommand{\thesection}{\arabic{section}}
+%\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+%\renewcommand{\@seccntformat}[1]{\@nameuse{the#1}.~~}
+%\renewcommand{\thesubsubsection}{}
+%\renewcommand{\theequation}{\thesection.\arabic{equation}}
+%\makeatletter \@addtoreset{equation}{section}
+%\def\Ddots{\mathinner{\mkern1mu\raise\p@
+        %\vbox{\kern7\p@\hbox{.}}\mkern2mu
+        %\raise4\p@\hbox{.}\mkern2mu\raise7\p@\hbox{.}\mkern1mu}}
+%\setcounter{tocdepth}{2}
+
+\usepackage[toc,page]{appendix}
+
+\renewcommand{\appendices}{
+    \section*{Appendix}\label{appendices}\setcounter{subsection}{0}
+    \addcontentsline{toc}{section}{Appendix}
+    \setcounter{equation}{0}
+    \crefalias{subsection}{appendix}
+    \makeatletter
+    \renewcommand{\theequation}{\Alph{subsection}.\arabic{equation}}
+    \renewcommand{\thesubsection}{\Alph{subsection}}
+    \renewcommand{\thethm}{\Alph{subsection}.\arabic{thm}}
+    \@addtoreset{equation}{subsection}
+    \@addtoreset{thm}{subsection}
+    \makeatother
+}
+%
+%\makeatother
+
+%% Fix cref to ref and correct things
+\let\oldref\ref
+\AtBeginDocument{\renewcommand{\ref}[1]{\cref{#1}}}
+\AtBeginDocument{\renewcommand{\eqref}[1]{{\rm (\oldref{#1})}}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Pseudo-Harvmac Ende
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand\connectiononeform{\vartheta^{\mathrm{tot}}}
+
+%% Quick macros
+
+\newcommand{\makecommand}[3]{%
+    \foreach \i in #3 {%
+        \expandafter\xdef\csname #1\i\endcsname{\noexpand#2{\unexpanded\expandafter{\i}}}%
+    }%
+}
+
+\newcommand{\latinalphabet}{A,a,B,b,C,c,d,D,E,e,F,f,G,g,H,h,I,i,J,j,K,k,L,l,M,m,N,n,O,o,P,p,Q,q,R,r,S,s,T,t,U,u,V,v,W,w,X,x,Y,y,Z,z}
+
+\makecommand{fr}{\mathfrak}{\latinalphabet}
+
+\makecommand{fr}{\mathfrak}{{der,gl,sl,so,osp,brst,su,sp,spin,string,Poisson,inn,at}}
+
+\makecommand{sf}{\mathsf}{\latinalphabet}
+
+\makecommand{sf}{\mathsf}{{id,String,Lie,Hom,SU,inv,SO,Map,Diff,HSymp,id,inn,Inn,CE,hom,Gpd,Bibun,pr}}
+
+\makecommand{rm}{\mathrm}{\latinalphabet}
+
+\makecommand{rm}{\mathrm}{{Ham,ad,id,dim,Ad,im,deg}}
+
+\makecommand{ca}{\mathcal}{\latinalphabet}
+
+\makecommand{I}{\mathbbm}{{N,Z,R,C}}
+
+\makecommand{sc}{\mathscr}{\latinalphabet}
+
+\makecommand{tt}{\mathtt}{\latinalphabet}
+
+\newcommand{\ihom}{\underline{\sfhom}}
+
+\newcommand{\iGpd}{\underline{\sfGpd}}
+
+\newcommand{\basicc}{\nabla^{\rm{bas}}}
+
+\newcommand{\basiccu}{R_{\nabla}^{\rm{bas}}}
+\newcommand{\todo}[1]{{\color{red} #1}}
+%\newcommand{\remCS}[1]{{\leavevmode\color{blue} #1}}
+%\newcommand{\cut}[1]{{\leavevmode\color{olive} #1}}
+\newcommand\fibtimes[2]{\mathbin{_{#1}\times_{#2}}}
+
+%\usepackage{thmtools}
+
+\usepackage{hyperref}
+\hypersetup{
+    hypertexnames=false,
+    colorlinks=true,
+    citecolor=MyDarkBlue,
+    linkcolor=MyDarkBlue,
+    urlcolor=MyDarkBlue,
+    pdfauthor={Simon-Raphael Fischer},
+    pdftitle={Extension of algebroids I},
+    pdfsubject={math.DG},
+    breaklinks=true
+}
+
+
+
+%Pagebreak for equations
+\allowdisplaybreaks
+
+
+%For proper hyphenation over linebreaks
+\def\hyph{-\penalty0\hskip0pt\relax}
+%\hyphenation{on-ly}
+
+%Boxes
+\usepackage[many]{tcolorbox} %Coloured boxes around theorems etc
+\tcbuselibrary{theorems} % siehe oben
+%\usepackage{thmtools}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref} %First letter is then a capital letter
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+%\newtcbtheorem[number within=section]{theorem}{Theorem}
+%{colback=green!5,colframe=green!35!black,fonttitle=\bfseries}{th}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtcbtheorem
+  [use counter*=theorem,number within=section,crefname={lemma}{lemmata},crefname={Lemma}{lemmata}]% init options
+  {lemmata}% name
+  {Lemma}% title
+  {%
+		fontupper=\itshape,
+		breakable,
+		enhanced,
+		sidebyside adapt=both,
+		attach boxed title to top center={yshift=-2mm},
+    colback=gray!25,
+    colframe=gray!70!black,
+    fonttitle=\bfseries,
+		subtitle style={boxrule=0.3pt,
+		colback=gray!25,
+		colupper=black,
+		fontupper=\normalfont\footnotesize
+		}
+  }% options
+  {lem}% prefix
+\newtheorem{proposition}[theorem]{Proposition}
+\newtcbtheorem
+  [use counter*=theorem,number within=section,crefname={proposition}{propositions},crefname={Proposition}{propositions}]% init options
+  {propositions}% name
+  {Proposition}% title
+  {%
+		fontupper=\itshape,
+		breakable,
+		enhanced,
+		sidebyside adapt=both,
+		attach boxed title to top center={yshift=-2mm},
+    colback=gray!25,
+    colframe=gray!70!black,
+    fonttitle=\bfseries,
+		subtitle style={boxrule=0.3pt,
+		colback=gray!25,
+		colupper=black,
+		fontupper=\normalfont\footnotesize
+		}
+  }% options
+  {prop}% prefix
+\newtcbtheorem
+  [use counter*=theorem,number within=section,crefname={theorem}{theorems},crefname={Theorem}{theorems}]% init options
+  {theorems}% name
+  {Theorem}% title
+  {%
+		fontupper=\itshape,
+		breakable,
+		enhanced,
+		sidebyside adapt=both,
+		attach boxed title to top center={yshift=-2mm},
+    colback=gray!25,
+    colframe=gray!70!black,
+    fonttitle=\bfseries,
+		subtitle style={boxrule=0.3pt,
+		colback=gray!25,
+		colupper=black,
+		fontupper=\normalfont\footnotesize,
+		%environment lower=proof
+		}
+  }% options
+  {thm}% prefix
+\newtcbtheorem
+  [use counter*=theorem,number within=section,crefname={corollary}{corollaries},crefname={Corollary}{corollaries}]% init options
+  {corollaries}% name
+  {Corollary}% title
+  {%
+		fontupper=\itshape,
+		breakable,
+		enhanced,
+		sidebyside adapt=both,
+		attach boxed title to top center={yshift=-2mm},
+    colback=gray!25,
+    colframe=gray!70!black,
+    fonttitle=\bfseries,
+		subtitle style={boxrule=0.3pt,
+		colback=gray!25,
+		colupper=black,
+		fontupper=\normalfont\footnotesize
+		}
+  }% options
+  {cor}% prefix
+
+\newtcbtheorem
+  [use counter*=theorem,number within=section,crefname={conjecture}{conjectures},crefname={Conjecture}{conjectures}]% init options
+  {conjectures}% name
+  {Conjecture}% title
+  {%
+		fontupper=\itshape,
+		breakable,
+		enhanced,
+		sidebyside adapt=both,
+		attach boxed title to top center={yshift=-2mm},
+    colback=gray!25,
+    colframe=gray!70!black,
+    fonttitle=\bfseries,
+		subtitle style={boxrule=0.3pt,
+		colback=gray!25,
+		colupper=black,
+		fontupper=\normalfont\footnotesize
+		}
+  }% options
+  {con}% prefix
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+
+\theoremstyle{remark}
+\newtcbtheorem
+  [use counter*=theorem,number within=section,crefname={remark}{remarks},crefname={Remark}{remarks}]% init options
+  {remarks}% name
+  {Remark}% title
+  {%
+		breakable,
+		enhanced,
+		sidebyside adapt=both,
+		attach boxed title to top center={yshift=-2mm},
+    colback=gray!25,
+    colframe=gray!70!black,
+    fonttitle=\bfseries,
+		subtitle style={boxrule=0.3pt,
+		colback=gray!25,
+		colupper=black,
+		fontupper=\normalfont\footnotesize
+		}
+  }% options
+  {rem}% prefix
+\newtheorem*{note}{Note}
+\newtheorem{remark}[theorem]{Remarks}
+\newtheorem{motivation}[theorem]{Motivation} 
+
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtcbtheorem
+  [use counter*=theorem,number within=section,crefname={definition}{definitions},crefname={Definition}{definitions}]% init options
+  {definitions}% name
+  {Definition}% title
+  {%
+		breakable,
+		enhanced,
+		sidebyside adapt=both,
+		attach boxed title to top center={yshift=-2mm},
+    colback=gray!25,
+    colframe=gray!70!black,
+    fonttitle=\bfseries,
+		subtitle style={boxrule=0.3pt,
+		colback=gray!25,
+		colupper=black,
+		fontupper=\normalfont\footnotesize
+		}
+  }% options
+  {def}% prefix
+\newtcbtheorem
+  [use counter*=theorem,number within=section,crefname={example}{examples},crefname={Example}{examples}]% init options
+  {examples}% name
+  {Example}% title
+  {%colback=black!5,colframe=red!35!black
+		breakable,
+		enhanced,
+		sidebyside adapt=both,
+		attach boxed title to top center={yshift=-2mm},
+    colback=gray!25,
+    colframe=gray!70!black,
+		%colbacktitle=black!50!white,
+		%coltitle
+    fonttitle=\bfseries,
+		subtitle style={boxrule=0.3pt,
+		colback=gray!25,
+		colupper=black,
+		fontupper=\normalfont\footnotesize
+		}
+  }% options
+  {ex}% prefix
+\newtheorem{example}[theorem]{Example}
+
+
+
+%TOC
+\makeatletter
+\renewcommand{\tocsection}[3]{%
+  \indentlabel{\@ifnotempty{#2}{\bfseries\ignorespaces#1 #2\quad}}\bfseries#3}
+% Remove . after numbers in \subsection
+\renewcommand{\tocsubsection}[3]{%
+  \indentlabel{\@ifnotempty{#2}{\ignorespaces#1 #2\quad}}#3}
+
+  \def\l@subsection{\@tocline{2}{0pt}{2.5pc}{5pc}{}}
+	
+\DeclareFontEncoding{LS1}{}{}
+\DeclareFontSubstitution{LS1}{stix}{m}{n}
+\DeclareMathAlphabet{\mathKel}{LS1}{stixscr}{m}{n}
+	\makeatother 
+	
+	\DeclareMathOperator{\saut}{\mathKel{a\mkern-4.5mu u\mkern-4mu t\mkern-1.5mu}}
+	\DeclareMathOperator{\sAut}{\mathKel{A\mkern-5.5mu u\mkern-4mu t\mkern-1.5mu}}
+
+\begin{document}
+
+		\pagenumbering{Roman}
+    \begin{titlepage}
+        \vspace*{2cm}
+        \begin{center}
+            {{\LARGE \bf
+                Extension of algebroids Part I: The Construction}
+								%\\[0.2cm]
+								%\bf via the obstruction of a special kind of action algebroids
+            }
+            \vskip1cm
+            {
+						{\Large {Simon-Raphael \textsc{Fischer}\textsuperscript*}}
+						\vskip0.5cm
+						1 June 2025: first upload\\
+						{\color{Cred}24 March 2026: adding statements regarding crossed modules}
+						}
+            \vskip0.5cm
+            {
+                \textsuperscript* Mathematical Institute, Georg-August University Göttingen\\
+                Bunsenstr. 3-5, 37073 Göttingen, Germany\\[0.3cm]
+            {\href{mailto:simon.fischer@mathematik.uni-goettingen.de}{\texttt{simon.fischer@mathematik.uni-goettingen.de}}}
+                }
+        \end{center}
+        \vskip0.8cm
+        \begin{center}
+            \textbf{Abstract}\footnote{Abbreviations used in this paper: \textbf{LAB(s)} for Lie algebra bundle(s), \textbf{BLA(s)} for bundle(s) of Lie algebras whose Lie algebra {\color{Cred2}structures} in the fibres may not be isomorphic, \textbf{YM} for Yang-Mills.}
+        \end{center}
+        \begin{quote}
+				In this paper we will generalise the concept of extending a Lie algebroid by a Lie algebra bundle, leading to a notion of extending a Lie algebroid by another Lie algebroid whose orbits lie in the orbits of the former algebroid, {\color{Cred2}and this construction will be called a sandglass sequence. Here in Part I we want to derive the normal form of such a construction. In order to do, so we will study the existence of certain Cartan connections on Lie algebroids, which will be related to the existence of what we will call twisted action algebroids, generalising the statement concerning the action algebroid structure induced by flat Cartan connections. These Cartan connections are known as strict covariant adjustments, a generalisation of Maurer-Cartan forms in the context of gauge theories equipped with a Lie groupoid action instead of a Lie group action. That is, we consider a Cartan connection with certain conditions on the curvature.}
+				
+				{\color{Cred2}A twisted action algebroid is essentially a vector bundle admitting the structure as a Lie algebroid and as a bundle of Lie algebras with compatibilities expressed by strict adjustments. Furthermore, this bundle of Lie algebras sits in an Atiyah sequence, and by reading this sequence in a coordinate system provided by what is known as minimal coupling in physics, we will derive the sandglass sequence. This construction leads to a Lie algebroid whose} anchor {\color{Cred2}is} the sum of the two initial anchors such that the construction will be similar to matched pairs of Lie algebroids, but with the {\color{Cred} key} difference that we will allow {\color{Cred}a} curvature. Examples will include locally split structures and crossed modules of Lie groupoids.
+        \end{quote}
+    \end{titlepage}
+		
+		 \thispagestyle{empty}
+		\hspace{0pt}
+		\vfill
+		\begin{center}
+		\textit{\textbf{This work is dedicated to Kirill C.H.\ Mackenzie. We never met, but without your work I would not be where I am right now{\color{Cred2};} I might not even have been able to finish my Ph.D. Your studies on extending Lie algebroids by Lie algebra bundles helped me understand curved Yang-Mills gauge theories and publish my first results. It is now my turn to return the favour.
+		\\
+		\phantom{text}
+		\\
+		R.I.P.
+		}}
+		\end{center}
+		\vfill
+		\newpage
+    
+		\pagenumbering{arabic}
+		
+		
+    \tableofcontents
+    
+		
+		\section{Introduction and results}
+		
+		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    
+		This series of two papers focuses on the extension of a Lie algebroid $F$ by another Lie algebroid $E$ over the same smooth manifold $M$, where one assumes the existence of a Lie algebroid morphism $K \colon E \to F$, in particular, the orbits of the anchor of $E$ are inside the orbits of $F$. The resulting algebroid structure on the {\color{Cred}direct} sum $F \oplus E$ features the sum of anchors on $F$ and $E$ as anchor. This paper focuses on highlighting the construction of the algebroid structure on $F \oplus E$.
+		
+		{\color{Cred}Cartan connections (\cite{Abad:0901.0319, Crainic:1210.2277, Blaom:0404313, Abad:0911.2859, Behrend:0410255, Blaom:0509071, Blaom:1605.04365, Crainic:1307.7979, Tang:0405378}) will play a major role in this series of papers, and we will aim to generalise notions related to this type of connection. For this purpose let us quickly summarise some major statements known regarding Cartan connections which we intend to generalise. In this work the abbreviation BLA means ``bundle of Lie algebras,'' that is, a vector bundle $E \to M$ whose fibres are equipped with a Lie bracket giving rise to a tensor field of Lie brackets which we denote by $[\cdot, \cdot]_E$. If the Lie algebras in the fibres are all isomorphic to each other, then we say that $E$ is an LAB, a ``Lie algebra bundle.'' 
+		
+		Now, if $E$ is a bundle of Lie algebras (BLA), then a Cartan connection on $E$ is a vector bundle connection $\nabla$ such that it is {\color{Cred}a} bracket derivation of $[\cdot, \cdot]_E$; that is, $\nabla[\cdot, \cdot]_E = 0$. This can be canonically generalised to $F$-connections, where $F \to M$ is a Lie algebroid: A Cartan $F$-connection is an $F$-connection $\nabla$ with $\nabla[\cdot, \cdot]_E = 0$. We will keep speaking of a (vector bundle) connection instead of a $\rmT M$-connection, if $F = \rmT M$ is the tangent algebroid of the base manifold.
+		
+		In this case the following two major milestones are known: 
+		\begin{enumerate}[align=left, leftmargin=*]
+			\item[BLA i)] A BLA $E$ over a connected manifold $M$ is an LAB if and only if it admits a Cartan connection. (\cite{0521499283, Abad:0901.0319})
+			\item[BLA ii)] There is a short exact sequence of Lie algebroids
+				\begin{equation*}
+					\begin{tikzcd}
+						E \arrow[r, hook]& A \arrow[r, two heads] & F ~ ,
+					\end{tikzcd}
+				\end{equation*}
+			if and only if there is a Cartan $F$-connection on $E$ and a $\zeta \in \Gamma\mleft( \wedge^2 F^* \otimes E\mright)$ satisfying 
+				\begin{align*}
+					R_\nabla &= \mathrm{ad}_E \circ \zeta~,\\
+					\mathrm{d}^\nabla \zeta &= 0~,
+				\end{align*}
+			where $A \to M$ is another Lie algebroid, $R_\nabla$ is the curvature of $\nabla$, ${\rm ad}_E$ is the adjoint representation of $E$, and ${\rmd}^\nabla$ is the exterior covariant derivative of $\nabla$. If $E$ is an LAB, then this is obstructed by what one calls ``Mackenzie's obstruction class.'' (\cite{0521499283}; see also the recent preprint \cite{grad2025covariant} where similar constructions appeared)
+		\end{enumerate}
+		
+		Of course the first statement implies that a BLA $E$ being the kernel of a short exact sequence of Lie algebroids is an LAB along the orbits of the anchor of $F$. 
+		
+		This series of papers aims to generalise those statements to $E$ being a Lie algebroid. However, one generalisation in that regard is well-known: A Cartan connection on a Lie algebroid $E$ is a vector bundle connection $\nabla$ satisfying
+		\begin{equation*}
+		0 
+		=
+		\nabla_X\bigl(\mleft[\mu,\nu\mright]_E\bigr)
+			-\mleft[\nabla_X\mu,\nu\mright]_E
+			-\mleft[\mu,\nabla_X\nu\mright]_E
+			-\nabla_{\basicc_\nu X}\mu
+			+\nabla_{\basicc_\mu X}\nu
+		\end{equation*}
+		for all $\mu ,\nu \in \Gamma(E)$ and $X \in \frX(M)$ (vector field on $M$),
+		where $\basicc$ is an $E$-connection on ${\rmT}M$ defined by
+		\begin{equation*}
+		\basicc_\mu X
+		\coloneqq
+		\mleft[ \rho_E(\mu), X \mright]_F
+			+ \rho_E\mleft( \nabla_X \mu \mright)
+		\end{equation*}
+		with $\rho_E$ being the anchor of $E$. For completeness, since we will see that the following will play a major role: There is an $E$-connection on $E$ itself also denoted by $\basicc$, 
+		\begin{equation*}
+		\basicc_\mu \nu
+		\coloneqq
+		\mleft[ \mu, \nu \mright]_E
+			+ \nabla_{\rho_E(\nu)} \mu~,
+		\end{equation*}
+		such that $\rho_E \circ \basicc = \basicc \circ \rho_E$. Both are called the \textit{basic connection}.
+		Using this notion, the following can be derived, a flat algebroid analogue of \textbf{BLA i)} above:
+		\begin{enumerate}[align=left, leftmargin=*]
+			\item[Flat algebroid i)] A Lie algebroid $E$ over a connected and simply connected manifold $M$ is an action algebroid $M \times \frg$ for some Lie algebra $\frg$ acting on $M$ if and only if $E$ admits a \textbf{flat} Cartan connection (\cite[Thm.~A]{Blaom:0404313}); see also \cite[Prop.\ 2.12]{Abad:0901.0319}, and \cite[Cor.~3.12]{Crainic:1210.2277} for an integrated version.
+		\end{enumerate}
+		This is a generalisation of a well-known classical statement: A compact, connected and simply connected manifold $M$ admits a Lie group structure if and only if $\rmT M$ admits a flat Cartan connection; see {\color{Cred2}the discussion of \cite[Corollary in \S 3]{Blaom:0404313}, and for example also} \cite[\S 3, Theorem 8.7]{SharpeLieGroupStructure} {\color{Cred2} about how a Maurer-Cartan form on $M$ induces a Lie group structure}. The idea is essentially that the corresponding isomorphism $\rmT M \cong M \times \frg$ followed by the canonical projection to $\frg$ is a Maurer-Cartan form, that is, a $\frg$-valued 1-form satisfying the Maurer-Cartan equation which is inherited from the flatness of the Cartan connection.
+		
+		This will now be the starting point of this series of papers: Observe that the previous statement requires flatness, while the statements regarding BLAs partially include curvature conditions, but not necessarily flatness. This begs the question: 
+		
+		\begin{center}
+		\textit{If flatness is already not required for the BLA statements, what is a proper generalisation of these in the case of Lie algebroids?}
+		\end{center}
+		
+		The tools readily come from what one calls curved Yang-Mills-Higgs theories: Those are gauge theories where a Lie groupoid instead of a Lie group acts on the principal bundle, see \cite{Fischer:2024vak, Fischer:2022sus}; for infinitesimal versions see \cite{Gruetzmann:2014ica, Kotov:2015nuz, Fischer:2020lri, Fischer:2021glc}, and see also \cite{Strobl:2004im, Mayer:2009wf}. In such gauge theories the Maurer-Cartan form and its Maurer-Cartan equation had to be generalised to provide a suitable notion of gauge-invariant theory; that is, there is a theory coming with a generalisation of the Maurer-Cartan form whose curvature condition is not requiring flatness. In addition to this, as pointed out in \cite{Fischer:2020lri, Fischer:2021glc}, whether such gauge theories are ``new'' gauge theories once the Lie algebroid is a BLA is strongly linked to what we described in \textbf{BLA ii)}. {\color{Cred2} Furthermore, in curved Yang-Mills-Higgs theories one asks under which conditions there is a natural curved Yang-Mills gauge theory associated to a curved Yang-Mills-Higgs theory; the classical theory does so naturally by starting with a Yang-Mills theory and adding a Lie group action etc., while such a relation is (in general) not clearly given when directly starting with a curved Yang-Mills-Higgs theory. Mathematically, this is also related to whether or not the structural Lie groupoid simply viewed as a manifold also admits a Lie group bundle structure,\footnote{\color{Cred2} Which is in general not isomorphic to the Lie groupoid structure.} similarly to how an action groupoid trivially also admits the structure of a Lie group bundle. This is in a sense one of the core aspects of Cartan geometry: Infinitesimally it starts asking, given $M$, can we find a parallelism of $\rmT M$ (a Lie algebroid) in such a way that its constant sections describe a Lie algebra? Observe that \textbf{Flat algebroid i)} also implies that $E$ as a vector bundle also admits the structure of a trivial LAB. That is, the previous question regarding a curved Yang-Mills theory associated to a curved Yang-Mills-Higgs theory has strong mathematical ties to Cartan geometry, in particular to the discussion around \textbf{Flat algebroid i)}. 
+		
+		All in all,} there is hope to generalise \textbf{BLA i)}, \textbf{Flat algebroid i)}, and \textbf{BLA ii)} to Lie algebroids without requiring flatness as Maurer-Cartan equation as in \textbf{Flat algebroid i)}. The generalisation of Maurer-Cartan forms were introduced as \textit{(strict) adjustments} in \cite{Fischer:2024vak} (for the general case) and as \textit{(strict) multiplicative Yang-Mills connections} in \cite{Fischer:2022sus} (for the special case when the structural Lie groupoid is a Lie group bundle).
+		
+		Indeed, in this series of papers we will investigate strict $K$-adjustment{\color{Cred2}s}. {\color{Cred2}Here, in Part I, w}e will generalise \textbf{BLA i)} and \textbf{Flat algebroid i)}, including a {\color{Cred2}very slight} generalisation of the classical statement regarding a Lie group structure on a manifold; while we will also already provide the normal form of what will generalise \textbf{BLA ii)}: Given a morphism of Lie algebroids $K\colon E \to F$, for $E, F$ two Lie algebroids over $M$, we will generalise the notion of connection appearing in \textbf{BLA ii)}, by making use of the known definition of Cartan connections on Lie algebroids, as described earlier, while we replace $\rho_E$ with $K$. We will call those connections \textit{Cartan $K$-connections}. In the case of $F = \rmT M$ as the tangent algebroid and $K = \rho_E$ this means that one has an (infinitesimal) multiplicative connection; the curvature $R_\nabla$ is then also multiplicative, but we will require that $R_\nabla$ is multiplicatively exact, giving rise to a $\zeta \in \Gamma\mleft( \wedge^2 F^* \otimes E\mright)$, generalising the Maurer-Cartan equation and the corresponding curvature equation in \textbf{BLA ii)}; this curvature condition can be extended to general $K$ in a straightforward manner. The ``Bianchi identity'' (or strictness) of \textbf{BLA ii)}, $\rmd^\nabla \zeta = 0$, requires a bit more care, but also here, curved Yang-Mills-Higgs theories provide help: By studying the corresponding Atiyah sequence and the obstruction of its algebroid structure. For this we will define another $F$-connection $\nabla^\zeta$ on $E$ given by
+		\begin{equation*}
+		\nabla^\zeta_X \mu \coloneqq \nabla_X \mu - \zeta \bigl( X, K(\mu) \bigr)
+		\end{equation*}
+		for all $X \in \Gamma(F)$ and $\mu \in \Gamma(E)$. We will then speak of an \textit{(infinitesimal) strict $K$-adjustment $(\nabla, \zeta)$} if we additionally have
+		\begin{equation*}
+		\rmd^{\nabla^\zeta} \zeta = 0~.
+		\end{equation*}
+		If $K = 0$, we will speak of an \textit{(infinitesimal) strict multiplicative Yang-Mills (YM) $F$-connection $(\nabla, \zeta)$} which satisfies the properties listed in \textbf{BLA ii)}; observe that $K = 0$ implies that $E$ is a BLA.
+		
+		\begin{remarks}{Other references}{OtherLiterature}
+		\color{Cred} BLAs and LABs are a special case of Lie algebroids, and, as the previous different labelling of the connections suggests, there is also other literature covering those: On one hand the notion of infinitesimal multiplicative YM connections {\color{Cred2}was} of course also introduced in \cite{0521499283}; without the strictness condition they were called ``Lie derivation laws covering a coupling.''
+		
+		On the other hand there is literature not mentioned above: In \cite{Fischer:2401.05966} strict multiplicative YM connections appeared as an essential tool to classify singular foliations; its appendix classifie{\color{Cred2}s} such connections in the cent{\color{Cred2}re}less case.
+		
+		Similar constructions on the group structure also appear in the studies of higher gauge theories, see \cite{Saemann:2019dsl, Kim:2019owc, Rist:2022hci, perez2025higher}.
+		
+		Multiplicative connections on Lie group or algebra bundles without the curvature conditions also appeared in \cite{Laurent-Gengoux:2005wxa, Castrillon:2201.07088, blazquez2022group, Fernandes:2204.08507}.
+		
+		Cartan connections on groupoids also appeared in \cite{Chatterjee:2502.02284}, but in a context without curvature conditions.
+		\end{remarks}
+		
+		Some major statements are an extension and coordinate-free version of \cite[last statement of Proposition 4.11]{Fischer:2024vak}; the {\color{Cred2}major} theorem of this paper is a generalisation of \textbf{BLA i)} and \textbf{Flat algebroid i)}:
+		
+		\begin{theorems*}{$K$-twisted action algebroid}
+		\color{Cred} Let $E$ be a Lie algebroid. First assume that $E$ admits a strict $K$-adjustment $(\nabla, \zeta)$. Then the Lie bracket of $E$ can be written as 
+		\begin{equation*}
+		\mleft[ \mu, \nu \mright]_E
+		=
+		H(\mu, \nu)
+			+ \nabla^\zeta_{K(\mu)} \nu
+			- \nabla^\zeta_{K(\nu)} \mu
+			+ \zeta \mleft( K(\mu), K(\nu) \mright) ~ ,
+		\end{equation*}
+		where $H$ is a field of Lie brackets on $E$ giving rise to a BLA structure given by 
+		\begin{equation*}
+		H(\mu, \nu)
+		=
+		t_{\basicc}(\mu, \nu)
+			+ \zeta \mleft( K(\mu), K(\nu) \mright)
+		\end{equation*}
+		for all $\mu, \nu \in \Gamma(E)$, where $t_{\basicc}$ is the torsion of the basic connection (on $E$). Furthermore, $(\nabla^\zeta, \zeta)$ is a strict multiplicative Yang-Mills $F$-connection w.r.t.\ this BLA structure on $E$.
+		\newline
+		
+		Vice versa, {\color{Cred2}if} a strict multiplicative Yang-Mills $F$-connection $(\nabla^\zeta, \zeta)$ w.r.t.\ a BLA structure $H$ on $E$ such that the Lie algebroid bracket on $E$ can be written as above {\color{Cred2}is given}, then $(\nabla, \zeta)$ is a strict $K$-adjustment on $E$, where $\nabla$ is given by $\nabla_X \mu \coloneqq \nabla^\zeta_X \mu + \zeta\mleft( X, K(\mu) \mright)$ for all $\mu \in \Gamma(E)$ and $X \in \Gamma(F)$. Furthermore, $H$ can also be written as above.
+		\end{theorems*}
+		
+		Since this will generalise \textbf{Flat algebroid i)} we will call such a structure {\color{Cred2}a} \textbf{$K$-twisted action algebroid (induced by a strict multiplicative YM connection)} so that this statement can be roughly written as ``There is the structure of a $K$-twisted action algebroid if and only if there is a strict $K$-adjustment''. The BLA structure on $E$ via $H$ will be the \textbf{strict BLA $E_H$ of $E$}, and the duality between $E$ and $E_H$ and between strict adjustments and multiplicative YM connections will simplify finding Cartan connections on algebroids; this may also give hints about how an algebroid $E$ looks once it comes with a Cartan connection.
+		
+		Regarding {\color{Cred2}the generalisation of} \textbf{BLA ii)}{\color{Cred2},} we will derive {\color{Cred2} only a first step here, its normal form}: {\color{Cred2} On one hand, we will argue that the previous theorem provides us with $E_H$, which sits in an Atiyah sequence due to properties of $(\nabla^\zeta, \zeta)$:
+		\begin{equation*}
+			\begin{tikzcd}
+				E_H \arrow[r, hook]& A \arrow[r, two heads] & F ~ .
+			\end{tikzcd}
+		\end{equation*}
+		On the other hand we will observe that our setup allows us to study this Atiyah sequence under a coordinate change which we will call ``minimal coupling'' due to its relation to physics. This coordinate system is given by
+		\begin{align*}
+		\Theta_K \colon A &\to A~,\\
+		(X, \mu) &\mapsto (X - K(\mu), \mu)~,
+		\end{align*}
+		where we fix a splitting of the previous Atiyah sequence to write $A \cong F \oplus E$ as vector bundle, whose structure as Lie algebroid we will denote by $A \cong F \ltimes_{(\nabla^\zeta, \zeta)} E_H$; we will explicitly reiterate this construction in \ref{sec:basics}. By requiring that $\Theta_K$ is an isomorphism of Lie algebroids, we will realise that $\Theta_K$ is an isomorphism $F \ltimes_{(\nabla^\zeta, \zeta)} E_H \to F \bowtie_{(\nabla, \zeta)} E$, where the image is the following Lie algebroid:}
+		
+		\begin{theorems*}{Sum of algebroids by adjustment}
+		\color{Cred} \textit{Let $E, F$ be two Lie algebroids over the same manifold. A strict $K$-adjustment $(\nabla, \zeta)$ on $E$ defines a Lie algebroid structure denoted by $F \bowtie_{(\nabla, \zeta)} E$ on the direct sum $A \coloneqq F \oplus E$ with anchor $\rho_A \coloneqq \rho_F \oplus \rho_E$ and bracket given by
+		\begin{align*}
+		\mleft[ (X, \mu), (Y, \nu) \mright]_A
+		&\coloneqq
+		\Bigl( 
+			\mleft[ X + K(\mu), Y + K(\nu) \mright]_F
+			- K \bigl( 
+				\mleft[ \mu, \nu \mright]_E + \nabla_X \nu - \nabla_Y \mu + \zeta(X, Y)
+			\bigr)~,
+		\\
+		&\hspace{1cm}
+			\mleft[ \mu, \nu \mright]_E + \nabla_X \nu - \nabla_Y \mu + \zeta(X, Y)
+		\Bigr)
+		\\
+		&=
+		\Bigl( 
+			\mleft[ X, Y  \mright]_F
+			+ \nabla^{\rm bas}_\mu Y
+			- \nabla^{\rm bas}_\nu X
+			- K \mleft( \zeta(X, Y) \mright) ~,
+		\\
+		&\hspace{1cm}
+			\mleft[ \mu, \nu \mright]_E + \nabla_X \nu - \nabla_Y \mu + \zeta(X, Y)
+		\Bigr)
+		\end{align*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(A)$. In particular
+		\begin{align*}
+		\bigl[ (-K(\mu), \mu), (-K(\nu), \nu) \bigr]_A
+		&=
+		\mleft( 
+			- K \mleft( H(\mu, \nu) \mright),
+			H(\mu, \nu)
+		\mright) ~ ,
+		\end{align*}
+		where 
+		\begin{equation*}
+		H(\mu, \nu)
+		=
+		t_{\basicc}(\mu, \nu)
+			+ \zeta \mleft( K(\mu), K(\nu) \mright)
+		\end{equation*}
+		for all $\mu, \nu \in \Gamma(E)$.}
+		\end{theorems*}
+		
+		{\color{Cred2} That is, $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ read in the coordinates of $\Theta_K$ gives $F \bowtie_{(\nabla, \zeta)} E$, and this naturally sits} in a sequence which we will call a \textbf{sandglass sequence}:
+		\begin{equation*}
+			\begin{tikzcd}[column sep=small]
+			E \arrow[dd, "K", swap] \arrow[rd, hook] &  & E_H \arrow[ld, swap, hook] \arrow[dd, "-K", dotted]
+			\\
+			& A \arrow[rd, swap, two heads, dotted] \arrow[dl, two heads] & 
+			\\
+			F & & F
+			\end{tikzcd}
+		\end{equation*}
+		where arrows with a hook denote injective maps, two heads denote a surjective arrow, and all arrows are Lie algebroid morphisms, except for the dotted ones{\color{Cred2},} which are in general only vector bundle morphisms. {\color{Cred2} Under $\Theta_K$ one can now either argue that the north-west to south-east diagonal embeds $E$ as the graph of $K$ and the projection is given by $(X, \mu) \mapsto X - K(\mu)$, while the other diagonal is the canonical embedding and projection; or one reads the north-east to south-west diagonal as embedding $E_H$ as the graph of $-K$ and the projection as $(X, \mu) \mapsto X + K(\mu)$, while the remaining diagonal is then the canonical embedding and projection.}
+		
+		The construction {\color{Cred2}of $F \bowtie_{(\nabla, \zeta)} E$} provided here will also strongly resemble the construction of matched pairs of Lie algebroids as in \cite{laurent2008holomorphic} where representations of $F$ on $E$ and vice versa are used, while we only use an $F$-connection $\nabla$ on $E$ which may have a curvature.
+		}
+		
+		We will conclude this paper with several examples, in particular examples of LABs with multiplicative Yang-Mills connections which {\color{Cred2}have already} appeared in {\color{Cred2}the} literature. Many examples will come from settings which admit a local splitting theorem; {\color{Cred2}for example} we introduce a natural connection lifting vector fields of a{\color{Cred2}n algebroid over a fixed} leaf {\color{Cred2} to the surrounding algebroid while its curvature lives in the transverse algebroid}. These examples will naturally induce a sandglass sequence over the normal bundle of an embedded leaf. {\color{Cred} Last but not least, we will show that LAB examples naturally induce non-trivial examples in the realm of Lie algebroids: With a suitable LAB action, every Atiyah sequence will naturally induce a{\color{Cred2}n} (in general) non-trivial sandglass sequence, coming with a strict adjustment on a Lie algebroid which will be given by pulling back the LAB and equipping it with a canonical structure as {\color{Cred2}a} twisted action Lie algebroid. This will be the major example {\color{Cred2}of} strict adjustments.
+		
+		Other than those examples: Besides the canonical example given by action algebroids we will also highlight that crossed modules of Lie algebroids naturally {\color{Cred2}fit} in{\color{Cred2}to} this framework: Crossed modules are precisely those Lie algebroids which come with a flat adjustment with $\zeta \equiv 0$ and $\basicc \equiv 0$ (both); sandglass sequences will be {\color{Cred2}identity} butterflies in this case {\color{Cred2}(up to a needed change of sign)}, an equivalence of crossed modules as introduced in \cite{Noohi:0910.1818}. Observing this, the last major statement will be {\color{Cred2} in the same vein as the previously introduced classical statement of Cartan geometry; we will study what happens when $E = \rmT M$ comes with a flat Cartan $K$-connection.}
+		
+		%a generalisation of the obstruction regarding the existence of a Lie group structure on a compact, connected, and simply connected manifold:
+		
+		\begin{theorems*}[coltext=Cred2]{\color{Cred2} Lie group structures and flat Cartan $K$-connections}
+		Let $M$ be a smooth, compact, connected and simply connected manifold, $F\to M$ a Lie algebroid, and $K\colon \rmT M \to F$ a morphism of Lie algebroids, which implies that $F$ has to be the trivial Lie algebroid $\rmT M \times \fri$, with $\fri$ the structural isotropy Lie algebra of $F$. Then $\rmT M$ admits a flat Cartan $K$-connection $\nabla$ if and only if $M$ admits a Lie group structure $G$. In this case, $G$ integrates the Lie algebra $\frg$ of $\basicc$-parallel sections of $\basicc$ on $\rmT M$, and the $\basicc$-parallel sections of $\basicc$ on $F$ form a Lie algebra extension $\frh$ of $\fri$ by $\frg$:
+		\begin{equation*}
+		\begin{tikzcd}
+			\frg \arrow[r, hook, "K"]& \frh \arrow[r, two heads] & \fri ~ ,
+		\end{tikzcd}
+		\end{equation*}
+		where the first arrow is given by restricting $K$ to $\frg$.
+		If we additionally have $\nabla_\xi = 0$ for all $\xi\in \Gamma(F)$ with $\rho_F(\xi)=0$ (i.e.\ $\xi \in \Gamma(M \times \fri)$, canonically interpreted as an element of $\Gamma(F)$), then $\frh$ is the direct product of Lie algebras $\fri \oplus \frg$.
+		\end{theorems*}
+		
+		
+		}
+		
+		\subsection{Notation}
+		
+		For a Lie algebroid $A$ we denote its anchor by $\rho_A$ and {\color{Cred2}its} bracket by $\mleft[ \cdot, \cdot \mright]_A$.
+		
+		\noindent The base manifold of all involved bundles is usually the smooth manifold $M$, {\color{Cred2}unless mentioned otherwise}.
+		
+		\noindent The sheaf of sections of a bundle $E$ is denoted by $\Gamma(E)$, while vector fields on $M$ are denoted by $\frX(M)$. The sheaf of antisymmetric tensors/forms of degree $k$ {\color{Cred2}is} denoted by $\Omega^k$, {\color{Cred}in particular, for two vector bundles $E$ and $F$ over the same base we denote for convenience $\Omega^k(E; F) \coloneqq \Gamma\mleft( \bigwedge^k E^* \otimes F \mright)$, which we call $k$-forms on $E$ with values in $F$. Observe {\color{Cred2}that} this is different {\color{Cred2}from} the ordinary notation: Forms on $M$ are here denoted by $\Omega^k(\rmT M)$, but this possible confusion will not really play a role here.}
+		
+		\noindent The action of vector fields $X$ on smooth functions $f$ is denoted by $\scL_X (f)$.
+		
+		\noindent The total derivative/tangent map of a smooth map $f$ is denoted by $\rmD f$.
+		
+		%\section{Basics}
+		
+		\subsection{Short exact sequences of algebroids}\label{sec:basics}
+		
+		Kirill Mackenzie studied short exact sequences of Lie algebroids (\cite{0521499283}), that is, sequences of the form
+		\begin{equation*}
+			\begin{tikzcd}
+				E \arrow[r, hook, "\iota"]& A \arrow[r,"\scD", two heads] & F ~ ,
+			\end{tikzcd}
+		\end{equation*}
+		where $A, E, F$ are Lie algebroids over a smooth manifold $M$, and $\iota, \scD$ are Lie algebroid morphisms. Observe that $E$ is a bundle of Lie algebras (BLA): We have $\scD \circ \iota = 0$, $\rho_F \circ \scD = \rho_A$, and $\rho_A \circ \iota = \rho_E$, thus, altogether, $0 = \rho_F \circ \scD \circ \iota = \rho_A \circ \iota = \rho_E$. This only implies that $E$ is a bundle of Lie algebras, so the fibres might not be isomorphic as Lie algebras; however, {\color{Cred} as mentioned in the introduction, the fibres are isomorphic to each other as Lie algebras along the orbits of $\rho_F$}. 
+		
+		
+		\begin{remarks}{For now: BLAs}{LABorBLA}
+		The {\color{Cred2}afore}mentioned reference assumes that $E$ is an LAB{\color{Cred2},} which is needed for the obstruction behind the following {\color{Cred2}discussion}. However, we will {\color{Cred2} not} discuss the obstruction {\color{Cred2}here}, {\color{Cred2}so} we will not assume that $E$ is an LAB. Observe that the following constructions work for BLAs as well{\color{Cred2}, so} it is not {\color{Cred2}necessary} to assume an LAB structure.
+		\end{remarks}
+		
+		According to \cite{0521499283}, a splitting of that sequence is a vector bundle morphism $\chi \colon F \to A$ such that $\scD \circ \chi = {\rm id}_F$, the identity of $F$. It is well-known that such splittings exist and that $\chi$ will {\color{Cred2}also be} a morphism of anchored vector bundles; this is simply due to $\rho_A \circ \chi = \rho_F \circ \scD \circ \chi = \rho_F$. However, $\chi$ will {\color{Cred2}in general not be} a morphism of Lie algebroids, in particular because its curvature
+		\begin{equation*}
+		{\color{Cred}\iota}\bigl(\zeta(X, Y) \bigr) \coloneqq {\color{Cred}\iota}\bigl( R_\chi(X, Y) \bigr) \coloneqq 
+		\mleft[\chi(X), \chi(Y)\mright]_A
+			- \chi\mleft(\mleft[ X, Y \mright]_F\mright)
+		\end{equation*}
+		is non-zero in general, where $X, Y \in \Gamma(F)$. Since $\scD$ is a morphism of Lie algebroids, {\color{Cred} this is well-defined, and, thus,} $\zeta$ is {\color{Cred}indeed} a 2-form on $F$ with values in $E$, {\color{Cred} i.e.\ $\zeta \in \Omega^2(F; E)$}. Furthermore $\chi$ induces an $F$-connection $\nabla$ on $E$, that is, $\nabla$ is a morphism of anchored vector bundles $F \to \scD(E)$, where $\scD(E)$ is the Lie algebroid of derivations on $E$; for the unfamiliar reader: Such connections behave precisely {\color{Cred2}like} typical vector bundle connections{\color{Cred2},} except that the Leibniz rule {\color{Cred2}holds} along $\rho_F$,
+		\begin{equation*}
+		\nabla_{X} (f\mu) = f \nabla_X \mu + \scL_{\rho_F(X)}(f) ~ \mu
+		\end{equation*}
+		for all $X \in \Gamma(F)$, $\mu \in \Gamma(E)$, and $f \in C^\infty(M)$; {\color{Cred}we speak just of a ``connection'' if we mean ordinary vector bundle $\rmT M$-connections.} $\nabla$ is defined via
+		\begin{equation*}
+		{\color{Cred}\iota}\mleft(\nabla_X \mu \mright) \coloneqq \mleft[ \chi(X), {\color{Cred}\iota}(\mu) \mright]_A ~ ,
+		\end{equation*}
+		which is again well-defined by the fact that $\scD$ is a morphism of Lie algebroids, and that $\chi$ is a morphism of anchored vector bundles. 
+		
+		\begin{remarks}{Notation}{GenNot}
+		{\color{Cred}Denoting $\iota$ is often omitted if the context is clear.}
+		\end{remarks}
+		
+		It is a straightforward exercise to show that 
+		\begin{align*}
+		\nabla \mleft[ \cdot, \cdot \mright]_E &= 0 ~ ,
+		\\
+		R_\nabla &= {\rm ad}_E \circ \zeta ~ ,
+		\end{align*}
+		where ${\rm ad}_E$ denotes the ad-representation in $E$. 
+		%This holds for any splitting $\chi$ and a change of splitting is given by a 1-form $\lambda$ on $F$ with values in $E$ ({\color{Cred} i.e.\ $\lambda \in \Omega^1(F; E)$}), that is, by defining $\chi^\lambda \coloneqq \chi + \lambda$ one has another $F$-connection $\nabla^\lambda$ on $E$ given by 
+		%\begin{equation*}
+		%\nabla^\lambda = \nabla + {\rm ad}_E \circ \lambda ~, 
+		%\end{equation*}
+		%such that
+		%\begin{align*}
+		%\nabla^\lambda \mleft[ \cdot, \cdot \mright]_E &= 0 ~ ,
+		%\\
+		%R_{\nabla^\lambda} &= {\rm ad}_E \circ \zeta^\lambda ~ ,
+		%\end{align*}
+		%where 
+		%\begin{equation*}
+		%\zeta^\lambda \coloneqq \rmd^\nabla \lambda + \frac{1}{2} \mleft[ \lambda \stackrel{\wedge}{,} \lambda \mright]_E ~.
+		%\end{equation*}
+		In fact, one can reconstruct the Lie algebroid structure via $\nabla$ w.r.t.\ the splitting $A \cong F \oplus E$ induced by $\chi$, that is,
+		\begin{equation}\label{eq:MackAlgebroid}
+		\mleft[ (X, \mu), (Y, \nu) \mright]_A
+		=
+		\mleft(
+			\mleft[X, Y\mright]_F ~ , ~
+			\mleft[ \mu, \nu \mright]_E
+				+ \nabla_X \nu
+				- \nabla_Y \mu
+				+ \zeta(X, Y)
+		\mright)
+		\end{equation}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(F \oplus E)$. {\color{Cred} We denote this Lie algebroid structure by $F \ltimes_{(\nabla, \zeta)} E$}, and a change of splitting induces an isomorphism of Lie algebroids between the structures induced by different splittings. For the Jacobi identity it is important that we additionally have $\rmd^\nabla \zeta = 0$, and that is naturally the case for $\zeta = R_\chi$.
+		
+		In total, \cite{0521499283} shows that $E$ and $F$ sit in such a short exact sequence if and only if there is an $F$-connection $\nabla$ on $E$ with some \textit{primitive} $\zeta$ satisfying
+		\begin{align*}
+		\nabla \mleft[ \cdot, \cdot \mright]_E &= 0 ~ ,
+		\\
+		R_\nabla &= {\rm ad}_E \circ \zeta ~ ,
+		\\
+		\rmd^\nabla \zeta &= 0 ~ .
+		\end{align*}
+		If $E$ is an LAB, then one can express this compactly in a topological invariant, \textit{Mackenzie's obstruction class} whose role is to measure the existence of a primitive satisfying the third equation once the first two are satisfied. It is then possible to refine the statement to say that ``$E$ and $F$ sit in a short exact sequence covering a coupling if an{\color{Cred2}d} only if the obstruction is trivial.'' 
+		Henceforth, \cite{0521499283} calls $\nabla$ satisfying the first two equations {\color{Cred2}a} \textit{Lie derivation law covering a coupling\footnote{The term ``coupling'' is mathematically clarified in \cite{0521499283} and {\color{Cred2}essentially} provides the existence of $\nabla$ satisfying the first two equations.} between $F$ and $E$}; if the third equation is also satisfied, then we add the adjective \textit{strict}. Before we turn to the agenda of this paper, let us take this moment to come back to $E$ being a BLA in contrast to an LAB. The following is well-known:
+		
+		\begin{lemmata}{\color{Cred2} LABs and Cartan connections}{BLALAB}
+		\tcbsubtitle[before skip=\baselineskip]{\cite{0521499283}, see also \cite{Abad:0901.0319}}
+		\textit{A BLA $E$ over a connected base manifold is an LAB if and only if it admits a vector bundle connection $\nabla$ such that $\nabla \mleft[ \cdot, \cdot \mright]_E = 0$.}
+		\end{lemmata}
+		
+		That is, if $F = \rmT M$, then the existence of $\nabla$ requires $E$ to be an LAB. However, in general $\nabla$ is an $F$-connection such that we know that the Lie algebra structures of $E$ are the same along the orbits of the anchor of $F$, but the same does not necessarily hold in {\color{Cred2}transverse} directions.
+		
+		{\color{Cred} Since we will not introduce the previously-mentioned couplings here, and to avoid confusion with related terms in physics, we will prefer to call such $\nabla$ as they appear in \cite{Fischer:2022sus, Fischer:2401.05966}; choosing the same label as in the integrated setup:}
+		
+		\begin{definitions}{Strict multiplicative Yang-Mills (YM) $F$-connections}{StrictYMConn}
+		{\color{Cred} Let $E$ be a BLA and $F$ be a Lie algebroid over a smooth manifold $M$. We call a pair $(\nabla, \zeta)$ given by an $F$-connection $\nabla$ on $E$ and a $\zeta \in \Omega^2(F; E)$ a \textit{multiplicative YM $F$-connection}, or just \textit{YM $F$-connection}, if the following are satisfied:}
+		\begin{align*}
+		\nabla \mleft[ \cdot, \cdot \mright]_E &= 0 ~ ,
+		\\
+		R_\nabla &= {\rm ad}_E \circ \zeta ~.
+		\end{align*}
+		We speak of a \textit{strict (multiplicative) YM $F$-connection} if additionally
+		\begin{equation*}
+			\rmd^\nabla \zeta = 0 ~ .
+		\end{equation*}
+		\end{definitions}
+		
+		%Now about the aim of this paper: In \cite{Fischer:2020lri, Fischer:2021glc} it got worked out that this helps with finding first steps towards classifying curved Yang-Mills gauge theories, a gauge theory where the Lie group action gets replaced by a Lie group bundle action (\cite{Fischer:2022sus}). In order to achieve the existence of an Ehresmann connection on the principal bundle and a gauge-invariant Lagrangian one requires a connection on the Lie group bundle which integrates the conditions for Lie derivation laws. Strictness induces an algebroid structure on the Atiyah bundle in that context (\cite{Fischer:2024vak}). In this context one speaks of \textit{(strict) multiplicative Yang-Mills $F$-connections} instead of (strict) Lie derivation laws covering a coupling between $F$ and $E$. These connections generalise the role of the Maurer-Cartan form, and they also appeared in the classification of singular foliations as they describe foliation connections (\cite{Fischer:2401.05966}). We also use this label if $E$ is a BLA instead of an LAB coming from a Lie group bundle.
+		%
+		%In that context there is an equivalence relation preserving the dynamics and kinematics of the associated physical theories, this is simply called field redefinition by the lack of a better name so far (\cite{Fischer:2020lri, Fischer:2021glc, Fischer:2022sus}). On one hand these field redefinitions explain that the extra terms in those curved theories can already be non-trivially observed in classical gauge theories, that is, every classical theory is equivalent to a family of curved descriptions; in particular, a curved theory may be classical such that a curvature on the structural Lie group bundle may not lead to a new theory. On the other hand, in the case of curved Yang-Mills gauge theory, part of these field redefinitions align with the definitions of $\nabla^\lambda$ and $\zeta^\lambda$, such that Mackenzie's studies provided a first milestone understanding curved gauge theories.
+		%
+		%As elaborated in the references, there is also the notion of curved Yang-Mills-Higgs theories, where a Lie groupoid acts on the principal bundle. In this context the needed conditions on the connection (\cite{Kotov:2015nuz, Fischer:2021glc, Fischer:2024vak}) and the field redefinitions (\cite{Fischer:2021glc}) are already known, so that there is hope to revert the previous paragraphs. So, while short exact sequences of Lie algebroids helped classifying curved Yang-Mills gauge theories, the more general theory of curved Yang-Mills-Higgs theories will now provide examples and an obstruction for a short exact sequence where $E$ is an algebroid whose anchor maps into the orbits of $F$ such that the anchor of $A$ will be the sum of anchors of $F$ and $E$.
+		
+    \subsection{Strict covariant adjustments}
+		
+		{\color{Cred}Let us now introduce strict covariant $K$-adjustments, as mentioned in the introduction.} Concretely, we need a special kind of Cartan connection on Lie algebroids, and we will {\color{Cred2}closely follow\footnote{In the following, certain notions were introduced for $F = \rmT M$ in the mentioned references, but the formulas naturally extend to any Lie algebroid $F${\color{Cred2},} which is why we will not explicitly recalculate tensorial properties etc.\ here.}} \cite{Abad:0901.0319, Crainic:1210.2277, Blaom:0404313}. We work with two Lie algebroids $E \to M$ and $F \to M$ together with an $F$-connection $\nabla$ on $E$. Given a morphism of Lie algebroids $K \colon E \to F$, we define:
+		
+		\begin{definitions}{Basic connections}{BasicKc}
+		\color{Cred} Let $E$ and $F$ be two Lie algebroids over a smooth manifold $M$, and $K\colon E \to F$ a morphism of Lie algebroids. Then we define the \textit{basic $K$-connection $\basicc$ of $\nabla$} as a pair of $E$-connections, one on $E$ itself and the other one on $F$, by
+		\begin{align*}
+		\basicc_\mu \nu 
+		&\coloneqq 
+		\mleft[ \mu, \nu \mright]_E
+			+ \nabla_{K(\nu)} \mu~,
+		\\
+		\basicc_\mu X
+		&\coloneqq
+		\mleft[ K(\mu), X \mright]_F
+			+ K\mleft( \nabla_X \mu \mright) ~ ,
+		\end{align*}
+		\color{Cred}respectively, where $\mu, \nu \in \Gamma(E)$ and $X \in \Gamma(F)$. Usually we will just speak of the basic connection because it will be clear {\color{Cred2}from} context what $K$ is.
+		\end{definitions}
+		
+		If $F = \rmT M$, then $K = \rho_E$ is a canonical choice and one recovers the common definition of the basic connection as the infinitesimal version of adjoint (pseudo-)representations in the groupoid setting (upon a choice of $\nabla$). Observe that we have
+		\begin{equation*}
+		K \circ \basicc = \basicc \circ K ~ .
+		\end{equation*}
+		In the following we keep the same setup. We also define:
+		
+		\begin{definitions}{Related notions regarding $\basicc$}{BasicCurvEtc}
+		{\color{Cred} The \textit{basic curvature $\basiccu$} is an element of $\Omega^2(E; \operatorname{Hom}(F; E))$ defined by }
+		\begin{equation*}
+        \basiccu(\mu,\nu)(X)
+				\coloneqq 
+				\nabla_X\bigl(\mleft[\mu,\nu\mright]_E\bigr)
+					-\mleft[\nabla_X\mu,\nu\mright]_E
+					-\mleft[\mu,\nabla_X\nu\mright]_E
+					-\nabla_{\basicc_\nu X}\mu
+					+\nabla_{\basicc_\mu X}\nu~.
+    \end{equation*} 
+		{\color{Cred}The \textit{torsion} of the basic connection (on $E$) is an element of $\Omega^2(E;E)$ defined by}
+		\begin{equation*}
+		t_{\basicc}(\mu, \nu) 
+		\coloneqq 
+		\basicc_\mu \nu 
+			- \basicc_\nu \mu 
+			- \mleft[ \mu, \nu \mright]_E ~ .
+		\end{equation*}
+		\end{definitions}
+		
+		The curvatures of the basic connection on $E$ and on $F$ are equivalent to $- \basiccu \circ K$ and $- K \circ \basiccu$ {\color{Cred2}(\cite[\S 4.3, Proposition, (4)]{Blaom:0509071})}, respectively, 
+		and, {\color{Cred2}by casting the Lie bracket terms into the torsion,} one has 
+		\begin{equation}\label{eq:BasicCurvViaTorsion}
+		\basiccu(\mu, \nu)X
+		=
+		\mleft( \nabla_X t_{\basicc} \mright)(\mu,\nu)
+			- R_\nabla\mleft( K(\mu), X \mright) \nu
+			+ R_\nabla\mleft( K(\nu), X \mright) \mu ~ ,
+		\end{equation}
+		where $R_\nabla$ (the curvature of $\nabla$) and terms like $\nabla_X t_{\basicc}$ are defined in the same manner as for vector bundle connections; {\color{Cred2} for an original proof see \cite[Proposition 3 compared with Proposition 1]{kotov2016geometry}, alternatively see \cite[Proposition 3.7.6]{Fischer:2021glc} (Eq.\ \eqref{eq:BasicCurvViaTorsion} seems to originate in \cite[Equation (11)]{Mayer:2009wf}, but with no discussion about the relation to Cartan connections, and a similar expression also appears in \cite[\S 4.6, Proposition, (2)]{Blaom:0404313} for the case where $X = K(\eta)$ for an $\eta \in E$)}. There is another canonical $E$-connection on $E$ given by $\nabla_K$, $(\mu, \nu) \mapsto \nabla_{K(\mu)}\nu$, for which one can define the torsion similarly, and it is easy to check that one has 
+		\begin{equation*}
+		t_{\basicc} = - t_{\nabla_K} ~ .
+		\end{equation*}
+		
+		\begin{definitions}{Cartan $K$-connections}{CartanConn}
+		{\color{Cred} We say that $\nabla$ is a \textit{Cartan $K$-connection} if $\basiccu = 0$. If $F= \rmT M$ is the tangent algebroid and $K = \rho_E$, then we just speak of a \textit{Cartan connection}.}
+		\end{definitions}
+		
+		Observe that both $\basicc$ are flat if $\nabla$ is a Cartan $K$-connection. {\color{Cred} Moreover, observe that setting $X = K(\eta)$ in \ref{def:BasicCurvEtc} for $\eta \in E$ implies that $\nabla_K$ is a Cartan ${\rm id}_E$-connection because $\basicc \circ K = K \circ \basicc$ and $(\nabla_K)^{\rm bas} = \basicc$ (on $E$), where one constructs the basic ${\rm id}_E$-connection of $\nabla_K$ here w.r.t.\ ${\rm id}_E$ as Lie algebroid morphism.}
+		Let us finally state the curvature conditions {\color{Cred}as introduced in \cite[stated for $F= \rmT M$ and $K= \rho_E$]{Fischer:2024vak}.} 
+		
+		\begin{definitions}{(Strict) covariant $K$-adjustments}{CovAdjust}
+		{\color{Cred} A pair $(\nabla, \zeta)$ given by a Cartan $K$-connection $\nabla$ and a $\zeta \in \Omega^2(F; E)$ is a \textit{covariant $K$-adjustment}, or just \textit{$K$-adjustment}, if 
+		\begin{equation*}
+		R_\nabla = - \rmd^{{\basicc}} \zeta ~ .
+		\end{equation*}
+		We speak of a \textit{strict (covariant) $K$-adjustment} if additionally
+		\begin{equation*}
+			\rmd^{\nabla^\zeta} \zeta = 0 ~ ,
+		\end{equation*}
+		where $\nabla^\zeta$ is an $F$-connection on $E$ defined by
+		\begin{equation*}
+				\nabla^\zeta_X \nu
+				\coloneqq
+				\nabla_X \nu
+				- \zeta \mleft( X, K(\nu) \mright)
+		\end{equation*}
+		for all $X \in \Gamma(F)$ and $\nu \in \Gamma(E)$. In both cases we say that $\zeta$ is a \textit{primitive} of $\nabla$, and if $F = \rmT M$ and $K = \rho_E$, then we just write \textit{adjustment} instead of $K$-adjustment.}
+		\end{definitions}
+		
+		\begin{remarks}{Spelling things out}{AdjustmentSpelling}
+		{\color{Cred} As usual,} with $\Omega^2(F; E)$ we mean the space of tensors $\Gamma(\bigwedge^2 F^* \otimes E)$. In fact, due to the property that $\basicc$ is a pair of connections, this pair describes an exterior covariant derivative on forms with 2 form-degrees{\color{Cred2}: O}ne w.r.t.\ $F^*$ and another one in $E^*$. In a typical fashion one defines such a covariant derivative on such forms{\color{Cred2};} see \cite[\S 3.8]{Fischer:2021glc}. However, we will not need the general definition{\color{Cred2};} let us just spell out the first curvature condition:
+		\begin{equation*}
+		R_\nabla(X, Y) \nu 
+		= 
+		- \basicc_\nu\mleft( \zeta(X, Y) \mright)
+			+ \zeta \mleft( \basicc_\nu X, Y \mright)
+			+ \zeta \mleft( X, \basicc_\nu Y \mright)
+		\end{equation*}
+		for all $X, Y \in \Gamma(F)$ and $\nu \in \Gamma(E)$. Since $\zeta$ has no degrees in $E^*$, we can obviously also write $R_\nabla = - \basicc \zeta$; however, we decided against this because the notation can be very misleading {\color{Cred2}in certain situations that do not arise here}; see also \cite[in particular Remark 4.5.3]{Fischer:2021glc}. 
+		
+		{\color{Cred}The exterior covariant derivative $\rmd^{\nabla^\zeta}$ is defined in the same manner as for vector bundle connections. Also, following the comment after \ref{def:CartanConn}, it is straightforward to check that $\mleft(\nabla_K, \zeta \circ (K, K) \mright)$ is a (strict) ${\rm id}_E$-adjustment if $(\nabla, \zeta)$ is a (strict) $K$-adjustment.}
+		\end{remarks}
+		
+		\begin{remarks}[coltext=Cred2]{Labelling}{LabellingOfAdjustments}
+		A short note regarding the label: In \cite{Fischer:2024vak} Cartan connections are actually the adjustments (or plain adjustments), while the adjective ``covariant'' places emphasis on the curvature condition and can thus not be avoided in the context of \cite{Fischer:2024vak}. This is due to one of the major theorems in \cite{Fischer:2024vak}, which says that adjustments as they arise in physics are equivalent to Cartan connections. This is why we decided not to introduce Cartan connections as ``adjustments'' here to avoid giving one object two names, and also simply for the sake of avoiding writing ``covariant'' all the time, making the text more readable in the mathematics community.
+		\end{remarks}
+		
+		If $K \equiv 0$, then $E$ has to be a BLA due to $0 = \rho_F \circ K = \rho_E$. In that case {\color{Cred} $\nabla = \nabla^\zeta$}, and the curvature equation reduces to
+		\begin{equation*}
+		R_\nabla = {\rm ad}_E \circ \zeta ~ ,
+		\end{equation*}
+		where ${\rm ad}_E$ is the fibre-wise adjoint representation of the BLA $E$; that is, we have a strict YM $F$-connection.
+		
+		\begin{corollaries}{Strict $0$-adjustments are strict YM $F$-connections}{KEqual0IsYM}
+		{\color{Cred} \textit{The notion of (strict) $0$-adjustments is equivalent to the notion of (strict) YM $F$-connections.}}
+		\end{corollaries}
+		
+		Last{\color{Cred2}ly} a flat Cartan $K$-connection $\nabla$ is {\color{Cred2}obviously} a strict $K$-adjustment by choosing $\zeta \equiv 0$ as {\color{Cred2}a} primitive, and we usually choose such a $\zeta$ {\color{Cred2}unless} mentioned otherwise.
+		
+		\section{Action algebroids via multiplicative YM \texorpdfstring{$F$}{F}-connections}
+		
+		Let us start with the first theorem of this paper{\color{Cred2},} which will generalise the bullet point \textbf{Flat algebroid i)} of the introduction. For readability, let us first revisit the proof of \textbf{Flat algebroid i)}: {\color{Cred2} As clarified in \cite[Theorem in \S 4.6]{Blaom:0509071}, the torsion of $\basicc$ is the Lie bracket of the Lie algebra in the action algebroid. Let us now observe that we actually do not need to assume in this case that $M$ is connected and simply connected, or alternatively that $E$ is isomorphic to an action algebroid, if we want to argue that the torsion defines a field of Lie brackets.}
+		
+		\begin{propositions}{Flat case revisited I}{RevisitObstrActAlgoid}
+		Let $E, F \to M$ be two Lie algebroids, $K\colon E \to F$ a morphism of Lie algebroids, {\color{Cred2}together} with a flat Cartan $K$-connection $\nabla$. Then the torsion $t_{\basicc}$ defines a BLA structure on $E$ with $\nabla t_{\basicc} = 0$.
+		\end{propositions}
+		
+		
+		\begin{proof} 
+		Due to the flatness of $\nabla$, Eq.\ \eqref{eq:BasicCurvViaTorsion} reduces to
+		\begin{equation*}
+		0 = \nabla t_{\basicc}~.
+		\end{equation*}
+		The classical proof (for $F = \rmT M$ and $K=\rho_E$) would now restrict to a local situation by fixing a parallel frame, that is, one makes use of the flatness of $\nabla$ to conclude the action algebroid structure via the behaviour of the torsion. However, we do not need to restrict to a local statement: The famous Bianchi identity relates curvatures and torsions for arbitrary setups, so let us rather make use of this identity. In the same fashion as for vector bundle connections, it is straightforward to check that one has the following Bianchi identity for $\nabla_{K}$ as an ${\color{Cred2}E}$-connection on $E$, i.e.\
+		\begin{equation*}
+		0
+		=
+		\sum_{\text{cyclic in } \mu, \nu, \eta} \mleft(
+			t_{\nabla_{K}}\mleft( t_{\nabla_{K}}(\mu, \nu), \eta \mright)
+			+ \mleft( \nabla_{{K}(\mu)} t_{\nabla_{K}} \mright)(\nu, \eta)
+			- R_{\nabla_{K}}(\mu, \nu) \eta
+		\mright)
+		\end{equation*}
+		for all $\mu, \nu, \eta \in \Gamma(E)$. $\nabla_{K}$ is flat due to the flatness of $\nabla$ and because $K$ is a morphism of Lie algebroids, and, as previously mentioned, $t_{\basicc} = - t_{\nabla_{K}}$, so that we can combine this with the previous equation to conclude that the Jacobiator of $t_{\basicc}$ is zero,
+		\begin{equation*}
+		0 = \sum_{\text{cyclic in } \mu, \nu, \eta} 
+			t_{\basicc}\mleft( t_{\basicc}(\mu, \nu), \eta \mright)~.
+		\end{equation*}
+		That is, as a Lie bracket, $t_{\basicc}$ gives rise to a BLA structure on $E$. 
+		\end{proof}
+		
+		{\color{Cred2} Observe that $[\cdot, \cdot]_E$ can be written as 
+		\begin{equation}\label{eq:FlatTwistedBracket}
+			\mleft[ \mu, \nu \mright]_E
+			=
+			t_{\basicc}(\mu, \nu)
+				+ \nabla_{K(\mu)} \nu
+				- \nabla_{K(\nu)} \mu
+			=
+			t_{\nabla_K}(\mu, \nu)
+				+ \basicc_{\mu} \nu
+				- \basicc_{\nu} \mu
+		\end{equation}
+		for all $\mu, \nu \in \Gamma(E)$, making use of $t_{\basicc} = - t_{\nabla_K}$. This is a simple consequence of the definition of torsions so that one could just take any torsion of an $E$-connection on $E$. However, by \ref{prop:RevisitObstrActAlgoid} this form resembles a structure similar to that of action Lie algebroids: A Lie bracket plus terms related to a Lie algebra representation via a flat connection preserving the Lie bracket; see also the discussion after the following Corollary, which restricts to $F = \rmT M$ and $K=\rho_E$.}
+		
+		\begin{corollaries}{Flat case revisited II}{RevisitObstrActAlgoid}
+		Let $E \to M$ be a Lie algebroid {\color{Cred2}over a connected manifold $M$}, equipped with a flat Cartan connection $\nabla$. Then the torsion $t_{\basicc}$ defines an LAB structure on $E$ with $\nabla t_{\basicc} = 0$.
+		%, and we can write
+		%\begin{equation*}
+			%\mleft[ \mu, \nu \mright]_E
+			%=
+			%t_{\basicc}(\mu, \nu)
+				%+ \nabla_{\rho_E(\mu)} \nu
+				%- \nabla_{\rho_E(\nu)} \mu
+		%\end{equation*}
+		%for all $\mu, \nu \in \Gamma(E)$.}
+		\end{corollaries}
+		
+		\begin{proof}
+		Just a consequence of \ref{prop:RevisitObstrActAlgoid}, while the LAB structure follows {\color{Cred2}from} \ref{lem:BLALAB}.
+		\end{proof}
+		
+		W.r.t.\ parallel frames{\color{Cred2}, Equation \eqref{eq:FlatTwistedBracket} now} reduces to the typical definition {\color{Cred2} of} action Lie algebroids {\color{Cred2}via} Lie algebra actions. Thus, this motivates the first theorem: By allowing a curvature we adjust the torsion in such a way that it is a Lie bracket, while the curvature conditions {\color{Cred2}ensure} the Jacobi identity; that we can express the Lie bracket of the algebroid structure by this structure will {\color{Cred2}again be} just a direct consequence of the involved definitions.
+		
+		In order to do so in a concise way, let us first state the {\color{Cred2}resulting} Lie algebroid structure:
+		
+		
+		\begin{propositions}{Formal definition of $K$-twisted action algebroids}{defTwistActionAlg}
+		Let $E_H \to M$ be a BLA with field of Lie brackets $H$, $F \to M$ a Lie algebroid, and let $(\nabla, \zeta)$ be a strict YM $F$-connection on $E_H$. Furthermore{\color{Cred2},} assume there is a vector bundle morphism $K \colon E_H \to F$ satisfying
+		\begin{equation*}
+		\mleft[ K(\mu), K(\nu) \mright]_F
+		=
+		K \mleft(
+			H(\mu, \nu)
+			+ \nabla_{K(\mu)} \nu
+			- \nabla_{K(\nu)} \mu
+			+ \zeta \mleft( K(\mu), K(\nu) \mright)
+			\mright)
+		\end{equation*}
+		for all $\mu, \nu \in \Gamma(E_H)$. Then $E_H$ admits the structure {\color{Cred2}of} a $K$-twisted action algebroid\footnote{Thanks to the referee for the suggested label.} {\color{Cred2}$E$} (induced by $H$ and $(\nabla, \zeta)$), for which $K \colon E \to F$ is a morphism of Lie algebroids, {\color{Cred2} in particular}, the anchor is given by $\rho_F \circ K$, and the Lie bracket is given as 
+		\begin{equation*}
+		\mleft[ \mu, \nu \mright]_E
+		=
+		H(\mu, \nu)
+			+ \nabla_{K(\mu)} \nu
+			- \nabla_{K(\nu)} \mu
+			+ \zeta \mleft( K(\mu), K(\nu) \mright) ~ ,
+		\end{equation*}
+		for all $\mu, \nu \in \Gamma(E)$. We speak of a $K$-twisted action BLA (LAB) if $\rho_F \circ K \equiv 0$.
+		\end{propositions}
+		
+		\begin{examples}{Recovering ``trivial'' action Lie algebroids}{RecoverTrivialActionAlgoid}
+		\color{Cred} Observe that we recover the definition of ``trivial'' action algebroids as motivated by \ref{cor:RevisitObstrActAlgoid}: Let $\frg$ be a Lie algebra with a linear map $\gamma\colon \frg \to \frX(M)${\color{Cred2};} then define:
+		\begin{itemize}
+			\item $F = \rmT M$, the tangent algebroid of $M$,
+			\item $E_H \coloneqq M \times \frg$ the trivial LAB with canonical bracket $H \coloneqq \mleft[ \cdot, \cdot \mright]_\frg$,
+			\item \color{Cred}$\zeta \equiv 0$,
+			\item $\nabla \coloneqq \nabla^0$, the canonical flat connection so that $(\nabla^0, \zeta\equiv 0)$ is the canonical strict YM connection on $E_H$,
+			\item $K(p, \mu) \coloneqq \gamma(\mu)_p$ for all $(p, \mu) \in M \times \frg$.
+		\end{itemize}
+		\color{Cred}The {\color{Cred2}required} condition on $K$ is equivalent to $\gamma$ being a Lie algebra action: The curvature $R_K$ of $K$, $R_K(\mu, \nu) = \mleft[ K(\mu), K(\nu) \mright]_F - K\mleft(\mleft[ \mu, \nu \mright]_E\mright)$ for $\mu, \nu \in \Gamma(E)$, is a tensor because, by definition, $K$ is a morphism of anchored vector bundles $E \to F$ and $\mleft[ \cdot, \cdot \mright]_E$ comes with the canonical Leibniz rule with $\rho_F \circ K$ as anchor, and thus $R_K$ can be tested at constant sections. Doing so, we see that $R_K = 0$ if and only if $\gamma$ is an action of $\frg$.
+		\end{examples}
+		
+		\begin{remarks}{General action Lie algebroids}{generalActionAlgoidsNotNice}
+		\color{Cred} While we recover action Lie algebroids for Lie algebra actions, we do not recover the full notion of action Lie algebroids. A Lie algebroid $E$ over a manifold $N$ acting on another manifold $M$ along some map $\Phi\colon M \to N$ may not be of such a form{\color{Cred2};} for example, if $E$ is a BLA, then so is $\Phi^*E$, but, by \ref{lem:BLALAB}, $\Phi^*E$ may not admit a strict YM connection. Take{\color{Cred2},} for example{\color{Cred2},} the adjoint action of $E$ on itself, {\color{Cred2}where} $E$ is a BLA {\color{Cred2}that} is not an LAB.
+		
+		However{\color{Cred2},} we will see in the examples that action Lie algebroids have this form if $E$ itself already comes with a strict adjustment.
+		\end{remarks}
+		
+		\begin{proof}[Proof of \ref{prop:defTwistActionAlg}]
+		%By assumption, $K$ is a homomorphism of antisymmetric bilinear brackets. Now, in order to show the Jacobi identity one makes use of the proposed expression of the Lie algebroid bracket which resembles the second component of Eq.\ \eqref{eq:MackAlgebroid}: It is a standard exercise to show that the Jacobi identity of $[\cdot, \cdot]_E$ {\color{Cred} follows by} the following set of equations: Jacobi identity of $H$, and the equations\footnote{Along the image of $K$ because the involved contractions in these equations are with sections of the form $K(\mu)$, and not with general sections of $F$.} $\nabla H = 0$, $R_{\nabla} = {\rm ad}_H \circ \zeta$, and $\rmd^{\nabla} \zeta = 0$; {\color{Cred}this is in the same manner as in \cite[proof of Theorem 7.3.7]{0521499283} where the Jacobi identity of Eq.\ \eqref{eq:MackAlgebroid} is proven, that is, following the notation of Eq.\ \eqref{eq:MackAlgebroid}, set $X= K(\mu)$ and $Y=K(\nu)$, the proof of \cite{0521499283} then carries over by making use of the fact that $K$ is a homomorphism of brackets.}
+		%
+		{\color{Cred2}
+		By Mackenzie (recall the discussion around Eq.\ \eqref{eq:MackAlgebroid}) we know that $A \coloneqq F \ltimes_{(\nabla, \zeta)} E_H$ is a Lie algebroid whose anchor is the projection onto $F$ followed by $\rho_F$, while the Lie bracket is given by Eq.\ \eqref{eq:MackAlgebroid}. The condition on $K$ implies that $\mleft[ \cdot, \cdot \mright]_A$ restricts to the graph of $K$, denoted by ${\rm Graph}(K)$, and this restriction is given by the proposed bracket:
+		\begin{align*}
+		\mleft[ (K(\mu), \mu), (K(\nu), \nu) \mright]_A
+		&=
+		\mleft( 
+			\mleft[ K(\mu), K(\nu) \mright]_F~,~
+			H(\mu, \nu)
+			+ \nabla_{K(\mu)} \nu
+			- \nabla_{K(\nu)} \mu
+			+ \zeta \mleft( K(\mu), K(\nu) \mright)
+		\mright)
+		\\
+		&=
+		\mleft(
+			K\mleft( \mleft[ \mu, \nu \mright]_E \mright)~,~
+			\mleft[ \mu, \nu \mright]_E
+		\mright)
+		\end{align*}
+		for all $\mu, \nu \in \Gamma(E_H)$. That is, ${\rm Graph}(K)$ is a Lie subalgebroid of $A$ with bracket $\mleft[ \cdot, \cdot \mright]_E$ whose anchor is the restriction of $\rho_A$, given by $\rho_F \circ K \circ {\rm pr}_E$, where ${\rm pr}_E$ is the canonical projection $F \oplus E \to E$. Naturally, there is a unique Lie algebroid structure $E$ on $E_H$ such that the vector bundle isomorphism $\mu \mapsto (K(\mu), \mu)$ is an isomorphism of Lie algebroids; in this case $E$ is the proposed Lie algebroid structure, and $K$ becomes a Lie algebroid morphism $E \to F$.
+		}
+		\end{proof}
+		
+		{\color{Cred2}
+		In fact, we have shown the following classifying behaviour of $E$:
+		
+		\begin{corollaries}[coltext=Cred2]{\color{Cred2} Classifying behaviour of $K$-twisted action algebroids}{UnivPropOfE}
+		Given the context of \ref{prop:defTwistActionAlg}: The condition on the vector bundle morphism $K$ is equivalent to saying that ${\rm Graph}(K)$ is a Lie subalgebroid of $F \ltimes_{(\nabla, \zeta)} E_H$, and the $K$-twisted action algebroid structure on $E_H$ is the unique Lie algebroid structure $E$ on $E_H$ such that $E \to {\rm Graph}(K)$, $\mu \mapsto (K(\mu), \mu)$, is an isomorphism of Lie algebroids.
+		\end{corollaries}
+		
+		Let us now show why we are interested in this kind of Lie algebroid; the following first bullet point is motivated by and a consequence of \cite[the last statement of Proposition 4.11]{Fischer:2024vak}, which is essentially \ref{thm:CanonEx} (see below):\footnote{\color{Cred2}Thus, see also the discussion in the next section.}
+		
+		}
+		
+		
+		
+		
+		\begin{theorems}{Duality of adjustments and $K$-twisted action algebroids}{ActionAlgebroidStructure}
+		We have the following duality:
+		\begin{itemize}
+			\item Let $E, F$ be two Lie algebroids over a smooth manifold $M$, and $K \colon E \to F$ a morphism of Lie algebroids. If there is a strict $K$-adjustment $(\nabla, \zeta)$, then $E$ admits a BLA structure $E_H$ with a field of Lie brackets $H$ given by
+			\begin{equation*}
+			H(\mu, \nu)
+			=
+			t_{\basicc}(\mu, \nu)
+				+ \zeta \bigl( K(\mu), K(\nu) \bigr)
+			\end{equation*}
+			for all $\mu, \nu \in \Gamma(E)$, and $(\nabla^\zeta, \zeta)$ is a strict YM $F$-connection on $E_H$. Furthermore, $E$ is then the $K$-twisted action algebroid structure induced by $H$ and $(\nabla^\zeta, \zeta)$.
+			
+			\item Vice versa, {\color{Cred2}if} a $K$-twisted action algebroid $E$ as in \ref{prop:defTwistActionAlg} induced by a strict YM $F$-connection $(\nabla^\zeta, \zeta)$ w.r.t.\ a BLA structure $H$ on $E$ {\color{Cred2}is given}, then $(\nabla, \zeta)$ is a strict $K$-adjustment on $E$, where $\nabla$ is given by $\nabla_X \mu \coloneqq \nabla^\zeta_X \mu + \zeta\mleft( X, K(\mu) \mright)$ for all $\mu \in \Gamma(E)$ and $X \in \Gamma(F)$. Furthermore, $H$ can also be written as above.
+		\end{itemize}
+		\end{theorems}
+		
+		\begin{proof}[Proof of \ref{thm:ActionAlgebroidStructure}] 
+		{\color{Cred2} As mentioned, t}he first part is a consequence of \cite{Fischer:2024vak}{\color{Cred2};} thus{\color{Cred2},} let us first focus on the second part. However, we will clarify at {\color{Cred2}the end of this proof} how the first part can also be shown by reverting the following calculation such that the reference is not needed. 
+		
+		{\color{Cred}By \ref{prop:defTwistActionAlg} }we have
+		\begin{align*}
+		\nabla_X \mleft( \mleft[ \mu, \nu \mright]_E \mright)
+		&=
+		\nabla^\zeta_X \mleft( \mleft[ \mu, \nu \mright]_E \mright)
+			 + \zeta \mleft( X, K\mleft( \mleft[ \mu, \nu \mright]_E \mright) \mright)
+		\\
+		&=
+		H\mleft(\nabla^\zeta_X\mu, \nu\mright)
+		+ H\mleft(\mu, \nabla^\zeta_X \nu\mright)
+		\\
+		&\hspace{1cm}
+			+ \nabla^\zeta_X \nabla^\zeta_{K(\mu)} \nu
+			- \nabla^\zeta_X \nabla^\zeta_{K(\nu)} \mu
+		\\
+		&\hspace{1cm}
+			+ \nabla^\zeta_X \mleft(\zeta \mleft( K(\mu), K(\nu) \mright) \mright)
+			+ \zeta \mleft( X, K\mleft( \mleft[ \mu, \nu \mright]_E \mright) \mright) 
+		\end{align*}
+		{\color{Cred}for all $\mu, \nu \in \Gamma(E)$ and $X \in \Gamma(F)$,}
+		where we made use of $\nabla^\zeta H = 0$. 
+		We also have
+		\begin{align*}
+		\mleft[ \nabla_X\mu, \nu \mright]_E
+		&=
+		H\mleft(\nabla_X\mu, \nu\mright)
+			+ \nabla^\zeta_{K\mleft(\nabla_X\mu\mright)} \nu
+			- \nabla^\zeta_{K(\nu)} \nabla_X\mu
+			+ \zeta \mleft( K\mleft(\nabla_X\mu \mright), K(\nu) \mright)
+		\\
+		&=
+		H\mleft(\nabla^\zeta_X\mu, \nu\mright)
+			+ \nabla_{K\mleft(\nabla_X\mu\mright)} \nu
+			- \nabla^\zeta_{K(\nu)} \nabla^\zeta_X\mu
+		\\
+		&\hspace{1cm}
+			+ H\mleft(\zeta (X, K(\mu)), \nu\mright)
+			- \nabla^\zeta_{K(\nu)} \mleft( \zeta \mleft( X, K(\mu) \mright) \mright) ~ ,
+		\end{align*}
+		and 
+		\begin{equation*}
+		\nabla_{\basicc_\mu X} \nu
+		=
+		\nabla_{\mleft[ K(\mu), X \mright]_F} \nu
+			+ \nabla_{K(\nabla_X \mu)} \nu
+		=
+		\nabla^\zeta_{\mleft[ K(\mu), X \mright]_F} \nu
+			+ \nabla_{K(\nabla_X \mu)} \nu
+			+ \zeta\mleft( \mleft[ K(\mu), X \mright]_F, K(\nu) \mright) ~.
+		\end{equation*}
+		Thus,
+		\begin{align*}
+		\basiccu(\mu,\nu)(X)
+		&=
+		\nabla_X\mleft(\mleft[\mu,\nu\mright]_E\mright)
+			-\mleft[\nabla_X\mu,\nu\mright]_E
+			-\mleft[\mu,\nabla_X\nu\mright]_E
+			-\nabla_{\basicc_\nu X}\mu
+			+\nabla_{\basicc_\mu X}\nu
+		\\
+		&=
+		\nabla^\zeta_X \nabla^\zeta_{K(\mu)} \nu
+			- \nabla^\zeta_X \nabla^\zeta_{K(\nu)} \mu
+			+ \nabla^\zeta_X \mleft(\zeta \mleft( K(\mu), K(\nu) \mright) \mright)
+			+ \zeta \mleft( X, \mleft[ K(\mu), K(\nu) \mright]_F \mright)
+		\\
+		&\hspace{1cm}
+			+ \nabla^\zeta_{K(\nu)} \nabla^\zeta_X\mu
+			- H\mleft(\zeta (X, K(\mu)), \nu\mright)
+			+ \nabla^\zeta_{K(\nu)} \mleft( \zeta \mleft( X, K(\mu) \mright) \mright)
+		\\
+		&\hspace{1cm}
+			- \nabla^\zeta_{K(\mu)} \nabla^\zeta_X\nu
+			+ H\mleft(\zeta (X, K(\nu)), \mu\mright)
+			- \nabla^\zeta_{K(\mu)} \mleft( \zeta \mleft( X, K(\nu) \mright) \mright)
+		\\
+		&\hspace{1cm}
+			- \nabla^\zeta_{\mleft[ K(\nu), X \mright]_F} \mu
+			- \zeta\mleft( \mleft[ K(\nu), X \mright]_F, K(\mu) \mright)
+		\\
+		&\hspace{1cm}
+			+ \nabla^\zeta_{\mleft[ K(\mu), X \mright]_F} \nu
+			+ \zeta\mleft( \mleft[ K(\mu), X \mright]_F, K(\nu) \mright)
+		\\
+		&=
+		\underbrace{R_{\nabla^\zeta}\mleft( X, K(\mu) \mright)\nu
+			- H\mleft(\zeta (X, K(\mu)), \nu\mright)}_{= 0}
+		\\
+		&\hspace{1cm}
+			\underbrace{- R_{\nabla^\zeta}\mleft( X, K(\nu) \mright)\mu
+			+ H\mleft(\zeta (X, K(\nu)), \mu\mright)}_{= 0}
+		\\
+		&\hspace{1cm}
+			+ \underbrace{\mleft( \rmd^{\nabla^\zeta} \zeta \mright)}_{=0} \mleft( X, K(\mu), K(\nu) \mright)
+		\\
+		&=
+		0 ~ .
+		\end{align*}
+		Thus, $\nabla$ is a Cartan {\color{Cred2} $K$-}connection; it {\color{Cred2}only remains} to show that it is a covariant adjustment, strictness already follows by assumption. Observe that we can also write
+		\begin{align*}
+		H(\mu, \nu) 
+		&=
+		[\mu ,\nu]_E
+			- \nabla^\zeta_{K(\mu)} \nu
+			+ \nabla^\zeta_{K(\nu)} \mu
+			- \zeta \mleft( K(\mu), K(\nu) \mright)
+		\\
+		&=
+		- t_{\nabla_K}(\mu, \nu)
+			+ \zeta \mleft( K(\mu), K(\nu) \mright)
+			- \zeta \mleft( K(\nu), K(\mu) \mright)
+			- \zeta \mleft( K(\mu), K(\nu) \mright)
+		\\
+		&=
+		- t_{\nabla_K}(\mu, \nu)
+			+ \zeta \mleft( K(\mu), K(\nu) \mright) ~ ,
+		\end{align*}
+		such that on $E$
+		\begin{equation*}
+		\basicc_\mu \nu 
+		=
+		\nabla_{K(\mu)} \nu 
+			- t_{\nabla_K}(\mu, \nu)
+		= 
+		\nabla_{K(\mu)} \nu 
+			+ H(\mu, \nu)
+			- \zeta\mleft( K(\mu), K(\nu) \mright)
+		=
+		\nabla^\zeta_{K(\mu)} \nu 
+			+ H(\mu, \nu)~,
+		\end{equation*}
+		but recall that we have on $F$
+		\begin{equation*}
+		\basicc_\mu X
+		=
+		\mleft[ K(\mu), X \mright]_F
+			+ K \mleft( \nabla_X \mu \mright) ~,
+		\end{equation*}
+		thus,
+		\begin{align*}
+		\nabla_X \nabla_Y \mu
+		&=
+		\nabla^\zeta_X \nabla^\zeta_Y \mu
+			+ \nabla^\zeta_X \mleft( \zeta(Y, K(\mu) \mright)
+			+ \zeta \mleft( X, K \mleft( \nabla_Y \mu \mright) \mright)
+		\\
+		&=
+		\nabla^\zeta_X \nabla^\zeta_Y \mu
+			+ \nabla^\zeta_X \mleft( \zeta(Y, K(\mu) \mright)
+			+ \zeta \mleft( X, \basicc_\mu Y \mright)
+			- \zeta \mleft( X, \mleft[ K(\mu), Y \mright]_F \mright) ~.
+		\end{align*}
+		In total
+		\begin{align*}
+		R_\nabla(X, Y) \mu
+		&=
+		R_{\nabla^\zeta}(X, Y) \mu 
+			- \zeta \mleft( Y, \basicc_\mu X \mright)
+			+ \zeta \mleft( X, \basicc_\mu Y \mright)
+		\\
+		&\hspace{1cm}
+			+ \nabla^\zeta_X \mleft( \zeta(Y, K(\mu) \mright)
+			- \nabla^\zeta_Y \mleft( \zeta(X, K(\mu) \mright)
+		\\
+		&\hspace{1cm}
+			- \zeta\mleft( \mleft[ X, Y \mright]_F, K(\mu) \mright)
+			+ \zeta \mleft( \mleft[ X, K(\mu) \mright]_F, Y \mright)
+			- \zeta \mleft( \mleft[ Y, K(\mu) \mright]_F, X \mright)
+		\\
+		&=
+		- H\mleft( \mu, \zeta(X, Y) \mright)
+			+ \zeta \mleft( \basicc_\mu X, Y \mright)
+			+ \zeta \mleft( X, \basicc_\mu Y \mright)
+		\\
+		&\hspace{1cm}
+			+ \rmd^{\nabla^\zeta}\zeta\mleft( X, Y, K(\mu) \mright)
+			- \nabla^\zeta_{K(\mu)} \mleft( \zeta(X, Y \mright)
+		\\
+		&=
+		- \basicc_\mu\mleft( \zeta(X, Y) \mright)
+			+ \zeta \mleft( \basicc_\mu X, Y \mright)
+			+ \zeta \mleft( X, \basicc_\mu Y \mright)
+		\\
+		&=
+		-\rmd^{\basicc} \zeta (X, Y, \mu) ~.
+		\end{align*}
+		{\color{Cred} This proves the second bullet point of \ref{thm:ActionAlgebroidStructure}. Regarding the first bullet point:} Following this calculation{\color{Cred2},} there is an alternative {\color{Cred2}approach compared} to \cite[especially the last statement of Proposition 4.11]{Fischer:2024vak}. Just revert the previous calculations{\color{Cred2},} but starting with $R_\nabla$ for which we {\color{Cred2}have actually} shown that 
+		\begin{equation*}
+		R_\nabla(X, Y) \mu 
+		=
+		-\rmd^{\basicc} \zeta (X, Y, \mu) 
+			+ R_{\nabla^\zeta}(X, Y) \mu 
+			- H\mleft( \zeta(X, Y), \mu \mright) ~ ,
+		\end{equation*}
+		{\color{Cred2} where we used strictness of $(\nabla^\zeta, \zeta)$,}
+		{\color{Cred2}so} that the curvature equation for $\nabla^\zeta$ promptly follows. Reverting the calculations above to show $\nabla^\zeta H = 0$ and that $H$ is a field of Lie brackets is then straightforward: One starts with the same calculation as in this proof, which is possible because the proposed expression for the Lie algebroid bracket {\color{Cred}as provided in \ref{prop:defTwistActionAlg}} is just a consequence of the definitions {\color{Cred}and $H = t_{\basicc} + \zeta \circ (K,K)$}; but now {\color{Cred2}one carries} the $\nabla^\zeta H$ term along the way. Since strictness and the curvature equation for $\nabla^\zeta$ {\color{Cred2}are} at this step known, it follows immediately that $\nabla^\zeta H = 0$ by the fact that $R_\nabla^{\rm bas} = 0$. 
+		
+		$H$ is by construction antisymmetric and a tensor; in order to show the Jacobi identity one {\color{Cred2}again makes} use of the proposed expression {\color{Cred2}for} the Lie algebroid bracket. {\color{Cred} That is, the Jacobi identity follows as in the proof of \ref{prop:defTwistActionAlg}, but by reverting the argument, i.e.,} one similarly argues that the Jacobi identity of $H$ follows {\color{Cred2}from} the Jacobi identity of $[ \cdot, \cdot ]_E$, $\nabla^\zeta H = 0$, $R_{\nabla^\zeta} = {\rm ad}_H \circ \zeta$, $\rmd^{\nabla^\zeta} \zeta = 0$, and the fact that $K$ is a morphism of Lie algebroids, all of which are either already known or shown.
+		\end{proof}
+		
+		{\color{Cred} This allows us to give a direct generalisation of \textbf{Flat algebroid i)} of the introduction, but observe that the following statement still requires curvature conditions while \textbf{BLA i)} of the introduction does not.}
+		
+		\begin{corollaries}{{\color{Cred2} Equivalence:} $K$-twisted action algebroids {\color{Cred2}$\leftrightarrow$ strict $K$-adjustments}}{ObsTwistedActionAlgoid}
+		\color{Cred} \textit{Let $E, F$ be two Lie algebroids over a smooth manifold $M$, and $K \colon E \to F$ a morphism of Lie algebroids. Then $E$ is a $K$-twisted action algebroid induced by some BLA structure coming with a strict YM $F$-connection if and only if it admits a strict $K$-adjustment.}
+		\end{corollaries}
+		
+		
+		%\begin{remark}
+		%As already mentioned earlier, \ref{thm:ActionAlgebroidStructure} generalises the well-known local existence of a trivial action algebroid given a flat Cartan connection; see \cite[Thm.~A]{Blaom:0404313},~\cite[Prop.\ 2.12]{Abad:0901.0319} and \cite[Cor.~3.12]{Crainic:1210.2277} for an integrated version.
+		%\end{remark}
+		
+		%In \cite[\S 7.3]{Fischer:2024vak} we have also shown that strict adjustments on LABs $\frg$ induce a strict adjustment on the action algebroid induced by any $\frg$-action; such general action algebroids are defined as a pullback of $\frg$ as fibre bundle such that also here we have a canonical LAB structure besides the action algebroid structure on the same bundle, and, given the existence of strict adjustments, these structures are related as in \ref{thm:ActionAlgebroidStructure}; see also \ref{sec:Examples} later.
+		
+		\begin{remarks}{Longitudinal LAB structure}{LABalongOrbits}
+		In general, the Lie algebra structures in each fibre of $E$ via $H$ are only isomorphic to each other along the orbits of the anchor of $F${\color{Cred2};} recall the discussion around \ref{lem:BLALAB}. In particular, if $F$ is transitive (for example{\color{Cred2},} $F = \rmT M$), then $E$ admits an LAB structure.
+		\end{remarks}
+		
+		Let us conclude this section by giving the BLA structure of $E$ a name.
+		
+		\begin{definitions}{Strict LAB structure}{StrictLABs}
+		The BLA (LAB) structure on {\color{Cred}a $K$-twisted action algebroid $E$ is} {\color{Cred2}called} the \textit{strict BLA (LAB) structure of $E$}. {\color{Cred} As before,} we write $E_H$ instead of $E$ if we want to speak of $E$ as a BLA (LAB), where $H$ is its field of Lie brackets.
+		\end{definitions}
+		
+		\begin{propositions}{$H$ is constant w.r.t.\ $\basicc$}{HConstantWRTthebasicConn}
+		{\color{Cred}Let $E, F$ be two Lie algebroids over a smooth manifold $M$, $K \colon E \to F$ a morphism of Lie algebroids, and $(\nabla, \zeta)$ a $K$-adjustment. Then} we have
+		\begin{equation*}
+		\basicc H = 0~,
+		\end{equation*}
+		{\color{Cred}where $H(\mu, \nu) = t_{\basicc}(\mu, \nu) + \zeta \bigl( K(\mu), K(\nu) \bigr)$ for all $\mu, \nu \in \Gamma(E)$.}
+		\end{propositions}
+		
+		\begin{proof}
+		This is a straightforward consequence of {\color{Cred2}\cite[Equation (1) in \S 5.4]{Blaom:0404313} and} \cite[{\color{Cred}Corollary 3.6.6, Lemma 3.8.5}, Theorem 4.8.4]{Fischer:2021glc}. That is, by {\color{Cred2}\cite{Blaom:0404313}}, one has on one hand
+		\begin{equation*}
+		R_{\nabla_K} = \basicc t_{\basicc} ~ ,
+		\end{equation*}
+		{\color{Cred2} which is a consequence of the definition of $\basicc$, which we will now briefly elaborate: One says that $\basicc$ is \textit{dual} to $\nabla_K$ by \ref{def:BasicKc}{\color{Cred2};} however, for $\mu, \nu \in \Gamma(E)$, one can also write $\nabla_{K(\mu)} \nu = [\mu,\nu]_E + \basicc_\nu \mu$, an identity similar to that for $\basicc$ so that one says that $\nabla_K$ is also dual to $\basicc$.\footnote{\color{Cred2}That is, $(\basicc)^{\rm bas} = \nabla_K$ and $( \nabla_K )^{\rm bas} = \basicc$ w.r.t.\ ${\rm id_E}$ replacing the role of $K$ for defining basic connections of $\nabla_K$ and $\basicc$; see also the comment after \ref{def:CartanConn}.} This results in many shared identities between $\nabla_K$ and $\basicc$, including the following: Recall Eq.\ \eqref{eq:BasicCurvViaTorsion} and the sentence before it, that is, the curvature of $\basicc$ on $E$ satisfies
+		\begin{equation*}
+		R_{\basicc}(\mu, \nu)\eta
+		=
+		-\basiccu(\mu, \nu)K(\eta)
+		=
+		\mleft( \nabla_{K(\eta)} t_{\nabla_K} \mright)(\mu,\nu)
+			+ R_{\nabla_K}\mleft( \mu,\eta \mright) \nu
+			- R_{\nabla_K}\mleft( \nu,\eta \mright) \mu
+		\end{equation*}
+		for all $\mu,\nu,\eta \in \Gamma(E)$, using $t_{\basicc} = - t_{\nabla_K}$. Due to the previously mentioned duality, one can show that the same holds if one swaps $\basicc$ with $\nabla_K$ in this curvature equation. Together with the fact that $\nabla$ is a Cartan $K$-connection, which implies flatness of $\basicc$, it follows that $R_{\nabla_K} = \basicc t_{\basicc}$.
+		}
+		
+		On the other hand, {\color{Cred2} by $K\circ \basicc = \basicc \circ K$, one also has}
+		\begin{equation*}
+		R_{\nabla_K}
+		=
+		\mleft( - \rmd^{\basicc} \zeta \mright) \circ (K, K)
+		=
+		- \basicc\mleft( \zeta \circ (K, K) \mright) ~ ,
+		\end{equation*}
+		and thus $\basicc H = 0$; see the references for the involved calculations.
+		\end{proof}
+		
+		
+		\begin{remarks}[coltext=Cred2]{\color{Cred2}Proof of \ref{prop:HConstantWRTthebasicConn} in the strict case}{AltProofOfHConstancy}
+		Thanks to the referee, there is an alternative proof of \ref{prop:HConstantWRTthebasicConn} if one additionally assumes that $(\nabla, \zeta)$ is strict: First observe that, by definition, we have that
+		\begin{equation*}
+		\nabla^\zeta_{K(\mu)} \nu + H(\mu, \nu)
+		=
+		\nabla_{K(\mu)} \nu - t_{\nabla_K}(\mu, \nu)
+		=
+		\mleft[ \mu, \nu \mright]_E + \nabla_{K(\nu)} \mu
+		=
+		\basicc_\mu \nu
+		\end{equation*}
+		for all $\mu, \nu \in \Gamma(E)$. This implies
+		\begin{equation*}
+		\mleft(\basicc_\eta H\mright)(\mu,\nu)
+		=
+		\mleft(\nabla^\zeta_{K(\eta)} H\mright)(\mu,\nu)
+			+ \sum_{\text{cyclic in } \mu, \nu, \eta} H(\eta, H(\mu, \nu))~.
+		\end{equation*}
+		Assuming that $(\nabla, \zeta)$ is a strict $K$-adjustment allows us to use \ref{thm:ActionAlgebroidStructure}; in particular, \ref{prop:HConstantWRTthebasicConn} follows from the Jacobi identity of $H$ and $\nabla^\zeta H = 0$.
+		\end{remarks}
+		
+		\begin{remarks}{Another YM connection and a possible primitive along $K$}{PossibleChoiceOfZetaKK}
+		{\color{Cred} In particular, since $\basicc$ is flat, $\basicc$ (on $E$) canonically describes a strict YM $E$-connection on $E_H$. If $\zeta \equiv 0$, then $E$ is trivially an $\mathrm{id}_E$-twisted action algebroid due to $[\mu,\nu]_E = - t_{\basicc}(\mu, \nu) + \basicc_\mu \nu - \basicc_\nu \mu$ for all $\mu, \nu \in \Gamma(E)$; that is, we set the BLA bracket now as $-H = - t_{\basicc} = t_{\nabla_K}$. By \ref{thm:ActionAlgebroidStructure}{\color{Cred2},} $(\basicc, \zeta \equiv 0)$ then describes a flat strict $\mathrm{id}_E$-adjustment. This is useful to observe once we discuss crossed modules and \ref{thm:ObstrCrossedModules}.}
+		
+		As one {\color{Cred}also} sees in that proof, a possible choice for $\zeta$ along the orbits of $K$ may be $- t_{\basicc} = t_K$ {\color{Cred} if one can lift $F$ into $E$ following $K$}, inducing an abelian structure on $E_H$. Indeed, this corresponds to a sort of Yang-Mills-Higgs theory induced by an abelian Lie algebra action; see \cite[Corollary 4.4.9 and Corollary 4.8.5]{Fischer:2021glc}.
+		\end{remarks}
+		
+		\section{Sandglass sequences}\label{sec:Construction}
+		
+		Finally, we can state the leading construction in this paper {\color{Cred}which will serve as a normal form of what we will call {\color{Cred2}a} sandglass sequence:}
+		
+		\begin{theorems}{Sum of algebroids by adjustment}{CanonEx}
+		\tcbsubtitle[before skip=\baselineskip]{\cite[{\color{Cred2} a consequence of} the last statement of Proposition 4.11]{Fischer:2024vak}}
+		Let $E, F$ be two Lie algebroids over a smooth manifold $M$, and $K \colon E \to F$ a morphism of Lie algebroids. A strict covariant $K$-adjustment $(\nabla, \zeta)$ on $E$ defines a Lie algebroid structure {\color{Cred} denoted {\color{Cred2}by} $F \bowtie_{(\nabla, \zeta)}E$} on the {\color{Cred}direct} sum $A \coloneqq F \oplus E$ with anchor $\rho_A \coloneqq \rho_F \oplus \rho_E$ and bracket given by
+		\begin{align*}
+		\mleft[ (X, \mu), (Y, \nu) \mright]_A
+		&\coloneqq
+		\Bigl( 
+			\mleft[ X + K(\mu), Y + K(\nu) \mright]_F
+			- K \bigl( 
+				\mleft[ \mu, \nu \mright]_E + \nabla_X \nu - \nabla_Y \mu + \zeta(X, Y)
+			\bigr)~,
+		\\
+		&\hspace{1cm}
+			\mleft[ \mu, \nu \mright]_E + \nabla_X \nu - \nabla_Y \mu + \zeta(X, Y)
+		\Bigr)
+		\\
+		&=
+		\Bigl( 
+			\mleft[ X, Y  \mright]_F
+			+ \nabla^{\rm bas}_\mu Y
+			- \nabla^{\rm bas}_\nu X
+			- K \mleft( \zeta(X, Y) \mright) ~,
+		\\
+		&\hspace{1cm}
+			\mleft[ \mu, \nu \mright]_E + \nabla_X \nu - \nabla_Y \mu + \zeta(X, Y)
+		\Bigr)
+		\end{align*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(A)$.
+		\end{theorems}
+		
+		Observe the similarity with matched pairs of Lie algebroids, \cite{laurent2008holomorphic}, for which $\zeta$ is zero and thus an $F$-representation on $E$ {\color{Cred2}is used}, while here only $\basicc$ is flat; but we{\color{Cred2},} on the other hand{\color{Cred2},} assume the existence of $K$, and $\basicc$ is defined by $\nabla$ and {\color{Cred2}is} in general not independent of it. 
+		
+		\cite{Fischer:2024vak} is written in the BRST formalism so that it might be difficult for the unfamiliar reader to check the reference; thus, {\color{Cred}we will provide an alternative proof, but first} a short explanation {\color{Cred2} of how to use the reference}: Lie algebroids are equivalent to differential graded vector bundles of degree 1 equipped with a cohomological vector field, in particular the anchor and the Lie bracket can be read of{\color{Cred2}f} the differential as in \cite[interpreting the Weil differential of Equation (2.55a) as a cohomological vector field; components along the base manifold encode the anchor, components along the fibres the Lie bracket]{Fischer:2024vak}.
+		
+		{\color{Cred2} First of all, the two bracket expressions of \ref{thm:CanonEx} are just a direct consequence of the definition of $\basicc$ and the fact that $K$ is a morphism of brackets,
+		\begin{equation*}
+			\nabla^{\rm bas}_\mu Y
+			- \nabla^{\rm bas}_\nu X
+			+ K \mleft( 
+				\mleft[ \mu, \nu \mright]_E + \nabla_X \nu - \nabla_Y \mu
+				\mright)
+		=
+		\mleft[ X + K(\mu), Y + K(\nu) \mright]_F
+			- \mleft[ X, Y  \mright]_F~.
+		\end{equation*}
+		Thus, let us focus on the remaining properties. We will now prove the rest of \ref{thm:CanonEx} by arguing that this theorem is Mackenzie's construction (\ref{sec:basics}) read in a different coordinate system:
+		
+		\begin{definitions}[coltext=Cred2]{\color{Cred2} Minimal coupling as coordinate change}{MinimalCouplingCoordinateSystem}
+		Let $E, F$ be two vector bundles over a smooth manifold $M$, and $K \colon E \to F$ a morphism of vector bundles. Then we define the \textit{minimal coupling} as the vector bundle isomorphism $\Theta_K$ given by
+		\begin{align*}
+		F \oplus E &\to F \oplus E~,\\
+		(X, \mu) &\mapsto (X - K(\mu), \mu)~.
+		\end{align*}
+		\end{definitions}
+		
+		\begin{remarks}[coltext=Cred2]{\color{Cred2} Reasoning behind the name}{WhyMinCoupl}
+		The reason why we call this isomorphism a minimal coupling comes from physics: For a vector bundle $F' \to N$ over another smooth manifold $N$, a vector bundle morphism $\xi\colon F' \to F$ over a smooth map $\Phi \colon N \to M$, and a 1-form $A \in \Omega^1(F'; \Phi^*E)$ we define the \textit{minimal coupling of $\xi$ and $A$} by
+		\begin{equation*}
+		({\rm pr}_F \circ \Theta_K)_{\Phi(p)} \mleft( \xi_p\mleft(X'\mright), A_p\mleft(X'\mright) \mright) 
+		= 
+		\xi_p\mleft(X'\mright) - K_{\Phi(p)}\mleft(A_p\mleft(X'\mright)\mright)
+		\end{equation*}
+		for all $X' \in F'_p$ ($p \in N$), where ${\rm pr}_F$ is the canonical projection $F \oplus E \to F$. If $F = \rmT M$, $K = \rho_E$, $F' = \rmT N$, and $\xi = \rmD \Phi$, then this reduces to an ordinary form of how minimal coupling usually appears mathematically in {\color{Cred2}the} literature.
+		\end{remarks}
+		
+		We will now start rewriting \ref{sec:basics} w.r.t.\ coordinate systems given by minimal couplings; the hypotheses of the following statements can often be relaxed to almost Lie algebroids or even further, e.g., by assuming anchored vector bundles with an antisymmetric bracket as extra datum, etc.; but for readability we still introduce $E$ and $F$ as Lie algebroids, and $K$ as a Lie algebroid morphism.
+		
+		\begin{corollaries}[coltext=Cred2]{\color{Cred2} Lie bracket of $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ viewed under a minimal coupling}{McKBracketUnderMinimalCoupling}
+		Let $E, F$ be two Lie algebroids over a smooth manifold $M$, and $K \colon E \to F$ a morphism of Lie algebroids. Given an $F$-connection $\nabla$ on $E$ and $\zeta \in \Omega^2(F; E)$, we have
+		\begin{equation*}
+		\mleft[ \mu, \nu \mright]_E
+			+ \nabla_X \nu - \nabla_Y \mu
+			+ \zeta(X, Y)
+		=
+		H(\mu, \nu)
+			+ \nabla^{\zeta}_{X + K(\mu)}\nu
+			- \nabla^{\zeta}_{Y + K(\nu)}\mu
+			+ \zeta\mleft( X + K(\mu), Y + K(\nu) \mright)
+		\end{equation*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(F \oplus E)$, where $H$ and $\nabla^\zeta$ are defined as for strict $K$-adjustments in \ref{thm:ActionAlgebroidStructure}. 
+		\end{corollaries}
+		
+		\begin{proof}
+		We have by definition (again making use of $t_{\basicc} = - t_{\nabla_K}$)
+		\begin{align*}
+		&H(\mu, \nu)
+			+ \nabla^{\zeta}_{X + K(\mu)}\nu
+			- \nabla^{\zeta}_{Y + K(\nu)}\mu
+			+ \zeta\mleft( X + K(\mu), Y + K(\nu) \mright)
+		\\
+		&\hspace{1cm}=
+		- t_{\nabla_K}(\mu, \nu)
+				+ \zeta \bigl( K(\mu), K(\nu) \bigr)
+				+ \nabla_{X + K(\mu)}\nu - \zeta(X+K(\mu), K(\nu))
+		\\
+		&\hspace{2cm}
+				- \nabla_{Y + K(\nu)}\mu + \zeta(Y+K(\nu), K(\mu))
+				+ \zeta\mleft( X + K(\mu), Y + K(\nu) \mright)
+		\\
+		&\hspace{1cm}=
+		\mleft[ \mu, \nu \mright]_E
+			+ \nabla_X \nu
+			- \nabla_Y \mu
+			+ \zeta (X, Y)
+		\end{align*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(F \oplus E)$.
+		\end{proof}
+		
+		Observe that this relates the Lie brackets of $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ and $F \bowtie_{(\nabla, \zeta)} E$:
+		
+		\begin{propositions}[coltext=Cred2]{\color{Cred2}Mackenzie's construction viewed under a minimal coupling}{MacKPlusMinimalCoupling}
+		Let $E, F$ be two Lie algebroids over a smooth manifold $M$, and $K \colon E \to F$ a morphism of Lie algebroids. We have w.r.t.\ the associated minimal coupling
+		\begin{equation*}
+		\rho_{F} \oplus \rho_E
+		=
+		\rho_{F} \circ {\rm pr}_F \circ \Theta_K^{-1}~,
+		\end{equation*}
+		where ${\rm pr}_F \colon F \oplus E \to F$ is the canonical projection,
+		and given an $F$-connection $\nabla$ on $E$ and $\zeta \in \Omega^2(F; E)$ we also get
+		\begin{equation*}
+		\mleft[ (X, \mu), (Y, \nu) \mright]_{F \bowtie_{(\nabla, \zeta)} E}
+		=
+		\Theta_K\mleft(\mleft[ \Theta_K^{-1}(X, \mu), \Theta_K^{-1}(Y, \nu) \mright]_{F \ltimes_{(\nabla^\zeta, \zeta)} E_H}\mright)
+		\end{equation*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(F \oplus E)$, where everything is formally defined as in \ref{sec:basics}, \ref{thm:ActionAlgebroidStructure}, and \ref{thm:CanonEx}.
+		\end{propositions}
+		
+		\begin{proof}
+		\ref{prop:MacKPlusMinimalCoupling} is a straightforward consequence of the involved definitions{\color{Cred2};} that is, we have 
+		\begin{equation*}
+			\mleft(\rho_{F} \circ {\rm pr}_F \circ \Theta_K^{-1}\mright)(X, \mu)
+			=
+			\mleft(\rho_{F} \circ {\rm pr}_F \mright)(X + K(\mu), \mu)
+			=
+			\rho_{F}(X) + \rho_{E}(\mu)
+			=
+			\mleft(\rho_{F} \oplus \rho_E\mright) (X, \mu)
+		\end{equation*}
+		and by \ref{cor:McKBracketUnderMinimalCoupling}
+		\begin{align*}
+		\mleft[ \Theta_K^{-1}(X, \mu), \Theta_K^{-1}(Y, \nu) \mright]_{F \ltimes_{(\nabla^\zeta, \zeta)} E_H}
+		&=
+		\bigl[ (X + K(\mu),~ \mu), (Y + K(\nu),~ \nu) \bigr]_{F \ltimes_{(\nabla^\zeta, \zeta)} E_H}
+		\\
+		&=
+		\Bigl(
+			\mleft[\scD(X, \mu), \scD(Y, \nu) \mright]_F ~ ,
+		\\
+		&\hspace{1cm}
+			H(\mu, \nu)
+				+ \nabla^\zeta_{\scD(X, \mu)} \nu
+				- \nabla^\zeta_{\scD(Y, \nu)} \mu
+				+ \zeta(\scD(X, \mu), \scD(Y, \nu))
+		\Bigr)
+		\\
+		&=
+		\Bigl(
+			\mleft[\scD(X, \mu), \scD(Y, \nu) \mright]_F ~ , ~
+			\mleft[ \mu, \nu \mright]_E
+			+ \nabla_X \nu - \nabla_Y \mu
+			+ \zeta(X, Y)
+		\Bigr)
+		\end{align*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(F \oplus E)$, where $\scD \colon F\oplus E \to F$, $(X, \mu) \mapsto X + K(\mu)$. By the definition of the bracket in \ref{thm:CanonEx}{\color{Cred2},} the identity for the brackets now follows.
+		\end{proof}
+		
+		This allows us to quickly prove \ref{thm:CanonEx}.
+		
+		\begin{proof}[Proof of \ref{thm:CanonEx}]
+		By \ref{thm:ActionAlgebroidStructure}{\color{Cred2},} $(\nabla^\zeta, \zeta)$ is a strict YM $F$-connection and thus $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ is a Lie algebroid as discussed in \ref{sec:basics}, where $E_H$ is the associated strict BLA of $E$; moreover, \ref{prop:MacKPlusMinimalCoupling} relates the anchors and brackets via the minimal coupling $\Theta_K$, that is,
+		\begin{align*}
+		\rho_{F \bowtie_{(\nabla, \zeta)} E}
+		&=
+		\rho_{F \ltimes_{(\nabla^\zeta, \zeta)} E_H} \circ \Theta_K^{-1}
+		\\
+		\mleft[ \cdot, \cdot \mright]_{F \bowtie_{(\nabla, \zeta)} E}
+		&=
+		\Theta_K\circ \mleft[ \Theta_K^{-1}, \Theta_K^{-1} \mright]_{F \ltimes_{(\nabla^\zeta, \zeta)} E_H}.
+		\end{align*}
+		It follows that $\rho_{F \bowtie_{(\nabla, \zeta)} E}$ is a vector bundle morphism, $\mleft[ \cdot, \cdot \mright]_{F \bowtie_{(\nabla, \zeta)} E}$ an antisymmetric bilinear bracket satisfying the Jacobi identity and
+		\begin{equation*}
+		\mleft[ (X, \mu), f \cdot (Y, \nu) \mright]_{F \bowtie_{(\nabla, \zeta)} E}
+		%=
+		%f ~ \mleft[ (X, \mu), (Y, \nu) \mright]_{F \bowtie_{(\nabla, \zeta)} E}
+			%+ \caL_{\mleft( \rho_{F \ltimes_{(\nabla^\zeta, \zeta)} E_H} \circ \Theta_K^{-1} \mright)(X, \mu)} (f) ~ (Y, \nu)
+		=
+		f \cdot \mleft[ (X, \mu), (Y, \nu) \mright]_{F \bowtie_{(\nabla, \zeta)} E}
+			+ \caL_{\rho_{F \bowtie_{(\nabla, \zeta)} E}(X, \mu)} (f) \cdot (Y, \nu)
+		\end{equation*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(F \oplus E)$ and $f \in C^\infty(M)$. This shows that $F \bowtie_{(\nabla, \zeta)} E$ is a Lie algebroid.
+		\end{proof}
+		
+		In fact we have shown the following:
+		
+		\begin{corollaries}[coltext=Cred2]{\color{Cred2} Classifying behaviour of $F \bowtie_{(\nabla, \zeta)} E$}{ComparingTwoIsomOnA}
+		Given the context of \ref{thm:CanonEx}: $F \bowtie_{(\nabla, \zeta)} E$ is the unique Lie algebroid structure $A$ on $F \oplus E$ such that $\Theta_K$ viewed as a map $F \ltimes_{(\nabla^\zeta, \zeta)} E_H \to A$ is a Lie algebroid isomorphism.
+		\end{corollaries}
+		
+		Let us now try to answer what we asked in the introduction: What is a genuine generalisation of \textbf{BLA ii)}? Observe by the previous discussion that we have the following ingredients: First of all, both, $F \bowtie_{(\nabla, \zeta)} E$ and $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$, come with a canonical splitting and hence with an associated short exact sequence; moreover, \ref{cor:ComparingTwoIsomOnA} shows that the minimal coupling $\Theta_K$ relates $F \bowtie_{(\nabla, \zeta)} E$ and $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$. Let us fix the canonical splitting of $F \bowtie_{(\nabla, \zeta)} E$, that is,
+		
+		\begin{equation}\label{eq:SplittingNew}
+			\begin{tikzcd}
+				E \arrow[r, hook, "\hat\iota"]& F \bowtie_{(\nabla, \zeta)} E \arrow[dotted, r,"\psi", two heads] & F ~ ,
+			\end{tikzcd}
+		\end{equation}
+		
+		where $\hat\iota$ and $\psi$ are the canonically associated maps, i.e., $\hat\iota(\mu) \coloneqq (0, \mu)$ and $\psi(X, \mu) \coloneqq X$ for all $(X, \mu) \in F\oplus E$. The arrow of $\psi$ is dotted to emphasise the fact that it is only a vector bundle morphism, but in general not a Lie algebroid or anchored vector bundle morphism as one quickly sees by the explicit expressions in \ref{thm:CanonEx}; this would otherwise imply that $E$ is a bundle of Lie algebras as explained at the beginning of \ref{sec:basics}. However, $\hat\iota$ is in fact a morphism of Lie algebroids, which can also be quickly checked via \ref{thm:CanonEx}. Now let us transport the associated short exact sequence of $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ with the help of $\Theta_K$:
+		\begin{equation}\label{eq:SplittingClassical}
+			\begin{tikzcd}
+				&F \ltimes_{(\nabla^\zeta, \zeta)} E_H \arrow[rd, two heads] \arrow[dd, "\Theta_K"', "\sim"]&
+				\\
+				E_H \arrow[ru, hook]\arrow[rd, "\iota", hook]&  & F
+				\\
+				& F \bowtie_{(\nabla, \zeta)} E \arrow[ru,"\scD", two heads] &
+			\end{tikzcd}
+		\end{equation}
+		The unlabelled arrows in the upper part are the canonical embedding and projection associated to the canonical splitting in $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$, which are Lie algebroid morphisms (\ref{sec:basics}). Since $\Theta_K$ is a Lie algebroid isomorphism, both, $\iota$ and $\scD$, are also Lie algebroid morphisms, injective and surjective, respectively. By the commutativity of the diagram, these maps are explicitly given by
+		\begin{align*}
+		\iota(\mu) &\coloneqq (-K(\mu), \mu)~, \\
+		\scD(X, \mu) &\coloneqq X + K(\mu)~.
+		\end{align*}
+		Observe that $E_H$ is embedded as the graph of $-K$ inside $F \bowtie_{(\nabla, \zeta)} E$ as a Lie algebroid; in particular,
+		\begin{align*}
+		\bigl[ (-K(\mu), \mu), (-K(\nu), \nu) \bigr]_{F \bowtie_{(\nabla, \zeta)} E}
+		&=
+		\mleft( 
+			- K \mleft( H(\mu, \nu) \mright),
+			H(\mu, \nu)
+		\mright) ~ ,
+		\end{align*}
+		for all $\mu, \nu \in \Gamma(E)$.
+		Diagram \eqref{eq:SplittingClassical} also allows us to draw the canonical splitting and sequence of $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ in the coordinates given by the canonical splitting of Diagram \eqref{eq:SplittingNew}:
+		\begin{equation}\label{eq:TotalDiag}
+			\begin{tikzcd}[column sep=small]
+			E \arrow[dd, "K", swap] \arrow[rd, "\hat\iota", hook] &  & E_H \arrow[ld, "\iota", swap, hook] \arrow[dd, "-K", dotted]
+			\\
+			& F \bowtie_{(\nabla, \zeta)} E \arrow[rd, "\psi", swap, two heads, dotted] \arrow[dl, "\scD", two heads] & 
+			\\
+			F & & F
+			\end{tikzcd}
+		\end{equation}
+		where the dotted lines emphasise again vector bundle morphisms, while all others are Lie algebroid morphisms. This diagram not only consists of the previously discussed short exact sequences of $F \bowtie_{(\nabla, \zeta)} E$ and $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ crossing each other as diagonals, but it also contains mixed commutation rules, $K = \scD \circ \hat\iota$ and $-K = \psi \circ \iota$, which readily come by definition and can be seen as a reflection of $\Theta_K$ in the construction. 
+		
+		If we had done the construction in a reversed manner, fixing the canonical splitting and sequence of $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ and translating the sequence of $F \bowtie_{(\nabla, \zeta)} E$ via $\Theta_K^{-1}$, then $E$ is embedded as the graph of $K$ into $F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ as a Lie algebroid; recall that $E$ is a $K$-twisted action algebroid by \ref{thm:ActionAlgebroidStructure}, and for those we already observed this behaviour in the proof of \ref{prop:defTwistActionAlg} and \ref{cor:UnivPropOfE}. $\psi$ then translates to $(X, \mu) \mapsto X - K(\mu)$ which one could call the \textit{actual} minimal coupling following \ref{rem:WhyMinCoupl}.
+		
+		Diagram \eqref{eq:TotalDiag} is what we call a \textbf{sandglass sequence (coupling $E$ and $F$ following $K$)}, and it will provide the starting point of the second paper, where we will discuss the obstruction behind the Lie algebroid structure on $A$, making use of strict covariant $K$-adjustments, and where we will clarify the notion of splittings and their changes in order to generalise BLA ii) of the introduction and possibly related obstructions; all of this being answered with the tools and similar motivations of curved Yang-Mills-Higgs theories. However, let us already point out some crucial things: 
+		
+		The canonical splitting $\chi\colon F \to A$ of $\psi$, $X \mapsto (X, 0)$, also clearly splits $\scD$. The retro-splitting $\hat\chi\colon F \bowtie_{(\nabla, \zeta)} E \to E$ of $\chi$ w.r.t.\ the diagonal of $\hat \iota$ and $\psi$ is also the canonical projection onto $E$; recall that those are uniquely defined by $\hat\chi \circ \hat\iota = {\rm id}_E$ and 
+		\begin{equation}\label{eq:defOfRetro}
+		{\rm id}_{F \bowtie_{(\nabla, \zeta)} E} = \hat\iota \circ \hat\chi + \chi \circ \psi ~.
+		\end{equation}
+		Similarly to $\chi$, $\hat\chi$ is the retro-splitting associated to the other diagonal, too, due to $(\scD(X, \mu), 0) + \iota(\mu) = (X, \mu)$ and $\hat\chi \circ \iota = {\rm id}_{E_H}$. Due to this, we can immediately carry over the identities of \ref{sec:basics} w.r.t.\ the diagonal spanned by $\iota$ and $\scD$:
+		\begin{align*}
+		\iota\mleft(\nabla^\zeta_X \mu \mright) 
+		&=
+		\mleft[ \chi(X), \iota(\mu) \mright]_{F \bowtie_{(\nabla, \zeta)} E} ~ ,
+		\\
+		\iota\bigl(\zeta(X, Y) \bigr) 
+		&=
+		\iota\bigl( R_\chi(X, Y) \bigr)
+		=
+		\mleft[\chi(X), \chi(Y)\mright]_{F \bowtie_{(\nabla, \zeta)} E}
+			- \chi\mleft(\mleft[ X, Y \mright]_F\mright)
+		\end{align*}
+		for all $\mu \in \Gamma(E_H)$ and $X, Y \in \Gamma(F)$, and together with the previous discussion we can also write compactly\footnote{\color{Cred2}These can also be shown by studying $\scD \circ {\rm id}_{F \bowtie_{(\nabla, \zeta)} E}$ and ${\rm id}_{F \bowtie_{(\nabla, \zeta)} E} \circ \iota$; combine Equation \eqref{eq:defOfRetro} with the commutation identities of the sandglass sequence and make use of the fact that $\chi$ splits both diagonals.}
+		\begin{align*}
+		\scD &= \psi + K \circ \hat\chi~,
+		\\
+		\iota &= - \chi \circ K + \hat \iota~.
+		\end{align*}
+		Since $\psi$ is in general only a vector bundle morphism, one has different connection identities w.r.t.\ the diagonal of $\hat \iota$ and $\psi$ because there is a non-trivial projection to $F$, that is,
+		\begin{equation*}
+		\mleft[ \chi(X), \hat\iota(\mu) \mright]_{F \bowtie_{(\nabla, \zeta)} E}
+		=
+		\mleft( 
+			-\basicc_\mu X,
+			\nabla_X \mu
+		\mright)
+		\end{equation*}
+		for all $\mu \in \Gamma(E)$ and $X \in \Gamma(F)$.
+		By applying $\scD$ on both sides, one recovers the definition of the basic connection on $F$ (making use of the fact that $\scD$ is a morphism of Lie algebroids). Observe that we could also write
+		\begin{align*}
+		\nabla_X \mu
+		&=
+		\hat\chi \mleft( \mleft[ \chi(X), \hat\iota(\mu) \mright]_A \mright) ~ ,
+		\\
+		\basicc_\mu X
+		&=
+		\psi\mleft( \mleft[ \hat\iota(\mu), \chi(X) \mright]_A \mright) ~ ;
+		\end{align*}
+		in particular, if $\psi$ is a morphism of Lie algebroids, then $\basicc$ is trivial, as one expects.
+		Last but not least, while $R_\chi$ is not in the kernel of $\psi$ in general, because $\psi$ is not a morphism of algebroids, it lives in the kernel of $\scD$. 
+		%Last but not least, since $\chi$ splits both diagonals, we know that besides Equation \eqref{eq:defOfRetro} there is another vector bundle automorphism of $F \oplus E$ given by $\hat\iota \circ \hat\chi + \chi \circ \scD$, and this is by definition precisely related to the minimal coupling,
+		%\begin{equation*}
+		%%\Theta_K(X, \mu) &= (\psi(X, \mu), \mu) = \chi(X) + \iota(\mu) 
+		%%= 
+		%%\mleft( \chi \circ \psi + \iota \circ \hat\chi \mright)(X, \mu)
+		%%~,\\
+		%\Theta_K^{-1}(X, \mu) = (\scD(X, \mu), \mu)
+		%=
+		%\mleft(\hat\iota \circ \hat\chi + \chi \circ \scD\mright)(X, \mu)
+		%~,
+		%\end{equation*}
+		%which is a Lie algebroid isomorphism $F \bowtie_{(\nabla, \zeta)} E \to F \ltimes_{(\nabla^\zeta, \zeta)} E_H$ by \ref{cor:ComparingTwoIsomOnA}.
+		}
+		
+	
+		
+		\section{Examples}\label{sec:Examples}
+		
+		Let us conclude this paper with several examples of sandglass sequences; however, most examples with strict adjustments and Yang-Mills connections were already presented in \cite{Fischer:2020lri, Fischer:2021glc, Fischer:2022sus, Fischer:2024vak}, so that we will not repeat {\color{Cred} and discuss} those examples in detail{\color{Cred2};} see those references for {\color{Cred2}extensive} details instead. {\color{Cred} Let us instead give a short introduction {\color{Cred2}to} those examples before we highlight certain types of examples, including new ones.
+		}
+		
+		
+		Here we will only introduce the abstract idea of the most important examples, {\color{Cred2}with one very detailed example of a sandglass sequence induced by the Hopf fibration $\mathbb S^7 \to \mathbb S^4$, which only admits curved adjustments,} and afterwards we will turn to a new class of examples motivated by \cite{Fischer:2401.05966}, concluding with crossed modules and {\color{Cred2} revisiting the classical statement of Cartan geometry mentioned in the introduction}. But let us start with the obvious, {\color{Cred}keeping the notation of the previous section}:
+		
+		
+		\subsection{The edge cases}
+		
+		\begin{examples}{Atiyah sequences}{BLAsasExample}
+		Of course, we recover all the typical Atiyah sequences, that is, $E$ itself being a BLA: Assume $K = 0${\color{Cred2};} then {\color{Cred}$E$ is a BLA}, $E = E_H$ by \ref{thm:ActionAlgebroidStructure}, {\color{Cred} and strict $0$-adjustments are strict YM $F$-connections (\ref{cor:KEqual0IsYM}). Th{\color{Cred2}e}se are precisely those coming from a splitting of a short exact sequence of Lie algebroids with $E$ as a kernel and $F$ as image:}
+		
+		We also have $\hat \iota = \iota$ and $\scD(X, \mu) = \psi (X, \mu) + (K \circ \hat \chi)(X, \mu)$, that is, $\scD = \psi$ for a vanishing $K$. Then also $\nabla = \nabla^\zeta$ is a strict multiplicative Yang-Mills $F$-connection, $\basicc \equiv 0$ (on $F$) and $\basicc = [\cdot, \cdot]_E$ (on $E$), such that we recover the construction of \ref{sec:basics}. 
+		\end{examples}
+		
+		{\color{Cred}Unit octonions are in fact an example, too:}
+		
+		\begin{examples}{Tangent algebroids}{TangentAlgoids}
+		\tcbsubtitle{\color{Cred2}\cite[discussion around Example 7.6]{Fischer:2024vak}, construction in the same fashion as in \cite[\S 5.2.3]{Fischer:2021glc}}
+		\color{Cred} Let us now assume that $E = F = \rmT M$ and $K = \mathrm{id}_{\rmT M}$. Cartan connections $\nabla$ are in this case {\color{Cred2}in 1:1 correspondence with} to the flat connection $\basicc$ by definition{\color{Cred2};} in particular, $\mleft( \basicc \mright)^{{\rm bas}} = \nabla$ {\color{Cred2}(as one can quickly see as argued in \cite[\S 3.1]{Blaom:0404313})}. Recall \ref{rem:PossibleChoiceOfZetaKK}{\color{Cred2}: A} primitive \textit{always} exists in this case{\color{Cred2};} in particular, $\zeta = t_\nabla$ is a valid choice{\color{Cred2},} which makes $(\nabla, \zeta)$ a strict adjustment; see \cite[\color{Cred2} Proposition 7.4 and Remark 7.8]{Fischer:2024vak} {\color{Cred2}(essentially based on \cite[Proposition in \S 4.6]{Blaom:0404313}, or use parts of the arguments introduced in the proof of \ref{prop:HConstantWRTthebasicConn})}. Choosing such a primitive induces an abelian strict LAB\footnote{\color{Cred}As discussed in \ref{rem:LABalongOrbits}, the transitivity of $F = \rmT M$ implies that the strict BLA structure is actually an LAB.} $\rmT M_H${\color{Cred2};} however, one can vary $\zeta$ with forms preserving the compatibilities to induce other LAB structures. {\color{Cred2} Hence, every smooth manifold admitting a flat connection, which we identify as $\basicc$, can be equipped with a strict adjustment.}
+		
+		As a toy example: $M = \mathbb{S}^7$, the unit octonions, only admits curved Cartan connections whose curvature is directly linked to the lack of associativity in the octonionic algebra. In {\color{Cred2}summary,} every paralleli{\color{Cred2}s}able, compact, connected and simply connected smooth manifold $M$ can be equipped with a strict adjustment, {\color{Cred2} but there is a flat adjustment} if and only if $M$ admits a Lie group structure; see also \ref{thm:ObstrCrossedModules} later. {\color{Cred2} While examples like $\mathbb S^7$ do not admit a Lie group structure, their tangent bundles are $\mathrm{id}_{\rmT M}$-twisted action algebroids by \ref{thm:ActionAlgebroidStructure}.}
+		\end{examples}
+		
+		\subsection{Action Lie algebroids}
+		
+		The next examples will be based on the pullback of Lie algebroid connections and action algebroids; let us first quickly recapitulate the previously mentioned relationship to action algebroids, recall{\color{Cred2}ing} \ref{thm:ActionAlgebroidStructure}, {\color{Cred}\ref{ex:RecoverTrivialActionAlgoid}, and in particular the flat example given in \ref{cor:RevisitObstrActAlgoid}}:
+		
+		\begin{examples}{Action Lie algebroid, the trivial and flat example}{ClassActionAlg}
+		\color{Cred}Let $\frg$ be a Lie algebra acting on a manifold $M$. Then we define $E \coloneqq M \times \frg$ to be the canonical action algebroid, $F \coloneqq \rmT M$, $K \coloneqq \rho_E$, while we choose the canonical flat connection $\nabla^0$ as the strict adjustment on $E$ where the primitive $\zeta$ is chosen to be zero, and thus \color{Cred}$\nabla^\zeta = \nabla^0$; moreover, w.r.t.\ constant sections $\mu, \nu$ of $E$,
+		\begin{equation*}
+		H(\mu, \nu)
+		=
+		t_{\nabla^{0,\mathrm{bas}}}(\mu, \nu)
+			+ \zeta \mleft( K(\mu), K(\nu) \mright)
+		=
+		- t_{\nabla^0_{\rho_E}}(\mu, \nu)
+		=
+		\mleft[\mu, \nu\mright]_E
+		=
+		\mleft[\mu, \nu\mright]_{\frg}~,
+		\end{equation*}
+		by making use of the action algebroid structure and $t_{\basicc} = -t_{\nabla_K}$. That is, as expected, the strict LAB $E_H$ is the canonical LAB structure on $M \times \frg$. By \ref{thm:ActionAlgebroidStructure} we also have
+		\begin{align*}
+		\mleft[ \mu, \nu \mright]_E
+		&=
+		H(\mu, \nu)
+			+ \nabla^\zeta_{K(\mu)} \nu
+			- \nabla^\zeta_{K(\nu)} \mu
+			+ \zeta \mleft( K(\mu), K(\nu) \mright)
+		\\
+		&=
+		\mleft[ \mu, \nu \mright]_\frg
+			+ \nabla^0_{\rho_E(\mu)} \nu
+			- \nabla^0_{\rho_E(\nu)} \mu
+		\end{align*}
+		for all $\mu, \nu \in \Gamma(E)$, which is just the typical form of the action algebroid bracket. 
+		
+		Let us now turn to $A = \rmT M \bowtie_{(\nabla^0,\zeta \equiv 0)} E$ as given in \ref{thm:CanonEx} for which we rewrite the bracket a bit by using $\rho_A(X, \mu) = \scD(X, \mu) = X + \rho_E(\mu)$ for $(X, \mu) \in A = F \oplus E$:
+		\begin{align*}
+		\mleft[ (X, \mu), (Y, \nu) \mright]_A
+		&\coloneqq
+		\Bigl( 
+			\mleft[ \rho_A(X, \mu), \rho_A(Y, \nu) \mright]_{\rmT M}
+			- \rho_E \bigl( 
+				\mleft[ \mu, \nu \mright]_\frg + \nabla_{\rho_A(X, \mu)} \nu - \nabla_{\rho_A(Y, \nu)} \mu
+			\bigr)~,
+		\\
+		&\hspace{1cm}
+			\mleft[ \mu, \nu \mright]_\frg + \nabla_{\rho_A(X, \mu)} \nu - \nabla_{\rho_A(Y, \nu)} \mu
+		\Bigr)
+		\end{align*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(A)$; alternatively{\color{Cred2},} one can write the first component using $\nabla^{0, \mathrm{bas}}$ as in \ref{thm:CanonEx}, or one makes use of \ref{cor:ComparingTwoIsomOnA}.
+		\end{examples}
+		
+		Now{\color{Cred2},} a short reminder of how pullbacks of Lie algebroid connections work{\color{Cred2},} as{\color{Cred2},} for example{\color{Cred2},} proven in \cite[Corollary 3.5.7]{Fischer:2021glc}; terms starting with $\phi^*$ denote the pullback of vector bundles and associated pullback constructions.
+		
+		\begin{corollaries}{Pullbacks of Lie algebroid connections}{PullbackofFConn}
+		\tcbsubtitle{\color{Cred2}\cite[Corollary 3.5.7]{Fischer:2021glc}}
+		Let $F_i \to M_i$ ($i \in\{1,2\}$) be two Lie algebroids over smooth manifolds $M_i$, $E \to M_2$ a vector bundle, and ${}^{F_2}\nabla$ an $F_2$-connection on $E$. Also fix an anchor-preserving vector bundle morphism $\xi\colon F_1 \to F_2$ over a smooth map $\phi\colon M_1 \to M_2$. Then there is a unique $F_1$-connection $\phi^*\mleft( {}^{F_2}\nabla \mright)$ on $\phi^*E$ with
+		\begin{equation*}
+		\mleft(\phi^*\mleft( {}^{F_2}\nabla \mright)\mright)_Y (\phi^*\mu)
+		=
+		\phi^*\mleft(
+			{}^{F_2}\nabla_{\xi(Y)} \mu
+		\mright)
+		\end{equation*}
+		for all $\mu \in \Gamma(E)$ and $Y \in \Gamma(F_1)$.
+		\end{corollaries}
+		
+		As pointed out in \cite[\S 7.3]{Fischer:2024vak}, given an algebroid $E \to M$, equipped with a strict covariant $K$-adjustment $\nabla$, it is possible to make a certain pullback of $\nabla$: Given an $E$-action {\color{Cred}$\Gamma(E) \to \frX(N)$, $\mu \to \overline\mu$,} on a smooth manifold $N$ along a submersion $\phi \colon N \to M$ as a moment map, one can take the pullback of $F$ as Lie algebroid, denoted by $\phi^!F$, coming with a canonical morphism of Lie algebroids $\xi\colon \phi^!F \to F$ over $\phi$, {\color{Cred} which is surjective if viewed as a base-preserving vector bundle morphism ${\color{Cred2}\phi}^!F \to {\color{Cred2}\phi}^*F$}; this is due to the fact that $\phi$ is transverse to the anchor of $F$ such that we can apply the standard construction for pullbacks of Lie algebroids, that is, $\phi^!F$ consists of elements $(Y, \eta) \in \phi^*F \oplus \rmT N$ such that $\mleft(\phi^*\rho_F\mright)(Y) = \rmD \phi(\eta)$.
+		
+		Regarding $E${\color{Cred2},} however, we only take its pullback as {\color{Cred2}a} vector bundle $\phi^*E$ and equip it with the canonical action Lie algebroid structure, {\color{Cred}that is,\footnote{\color{Cred}In the following we {\color{Cred2}slightly }abuse the notation {\color{Cred2}for} $\mu$ {\color{Cred2}for the sake of simplicity}. It should be clear {\color{Cred2}from} context what type of element it is.} following \cite[Proposition 4.1.2]{0521499283}, $\rho_{{\color{Cred2}\phi}^*E}(p, \mu) = \overline{\mu}_p$ for all $(p, \mu) \in {\color{Cred2}\phi}^*E$, and the Lie bracket on its sections is uniquely given by
+		\begin{equation*}
+		\mleft[ {\color{Cred2}\phi}^*\mu, {\color{Cred2}\phi}^*\nu \mright]_{{\color{Cred2}\phi}^*E}
+		=
+		{\color{Cred2}\phi}^*\mleft(\mleft[ \mu, \nu \mright]_{E}\mright)
+		\end{equation*}
+		for all $\mu, \nu \in \Gamma(E)$.} The morphism $K$ naturally extends to a Lie algebroid morphism $\phi^!K \colon \phi^*E \to \phi^!F$, $\mu \mapsto \mleft( \mleft(\phi^*K\mright)(\mu), \rho_{\phi^*E}(\mu) \mright)$, {\color{Cred} which is well-defined due to} the fact that the definition of Lie algebroid actions implies 
+		\begin{equation*}
+		\mleft(\phi^*\rho_F \circ \phi^*K \mright)\mleft( \mu \mright) 
+		=
+		\mleft(\phi^*\rho_E\mright)(\mu)
+		= 
+		\rmD \phi\mleft(\rho_{\phi^*E}(\mu)\mright) ~ .
+		\end{equation*}
+		Then the action algebroid $\phi^*E$ comes with a natural strict $\phi^!K$-adjustment, that is, $(\phi^*\nabla, \zeta^\prime)$ is a strict $\phi^!K$-adjustment, where $\phi^*\nabla$ is the pullback of $\nabla$ as in \ref{cor:PullbackofFConn} along $\xi$, that is, $\phi^*\nabla$ is the canonical $\phi^!F$-connection on $\phi^*E$, and where $\zeta^\prime$ is uniquely given by
+		\begin{equation*}
+		\zeta^\prime\mleft(\phi^!X, \phi^!Y\mright)
+		=
+		\phi^*\mleft(\zeta\mleft( X, Y \mright)\mright)
+		\end{equation*}
+		for all $X, Y \in \Gamma(F)$; here $\phi^!X, \phi^!Y \in \Gamma(\phi^!F)$ are any sections which project to $X, Y$ under $\xi$, respectively; for this it is essential to observe that se{\color{Cred2}c}tions of $\phi^!F$ are generated precisely by sections of the form $\phi^!X$ because $\xi$ is a surjective morphism {\color{Cred}${\color{Cred2}\phi}^! F \to {\color{Cred2}\phi}^*F$}. The {\color{Cred2}afore}mentioned reference shows the above for $F$ a tangent algebroid, but the proof is precisely the same for arbitrary $F$ by observing that we have
+		\begin{align*}
+		\mleft(\xi \circ \phi^!K\mright)(\phi^*\mu)
+		&=
+		\phi^*\mleft( K(\mu) \mright)
+		\\
+		\mleft( \phi^*\nabla \mright)_{\phi^!X} \phi^*\mu
+		&=
+		\phi^*\mleft( \nabla_X \mu \mright)
+		\end{align*}
+		for all $\mu \in \Gamma(E)$ and $X \in \Gamma(F)$, in particular also $\mleft(\phi^!K\mright)(\phi^*\mu) = \phi^!\mleft( K(\mu) \mright)$. The proof that $(\phi^*\nabla, \zeta^\prime)$ is a strict covariant $\phi^!K$-adjustment is then precisely the same as in \cite[\S 7.3]{Fischer:2024vak} since it uses typical pullback arguments.
+		
+		\begin{examples}{Pullbacks of sandglass sequences along actions}{Pullback}
+		In particular, if there is a sandglass sequence coupling $E \to M$ and $F \to M$ {\color{Cred} via a strict $K$-adjustment $(\nabla,\zeta)$}, then there is also one coupling $\phi^*E \to N$ and $\phi^!F \to N$ {\color{Cred} via $({\color{Cred2}\phi}^*\nabla,\zeta')$}. If $F = \rmT M$ and $K = \rho_E$, then $\phi^! F \cong \rmT N$ naturally by projection and thus $\phi^!K \cong \rho_{\phi^*E}$.
+		
+		{\color{Cred}Due to the fact that all of the involved constructions are usual pullback arguments{\color{Cred2},} it is straightforward to check that the strict BLA of ${\color{Cred2}\phi}^*E$ is the pullback-BLA ${\color{Cred2}\phi}^*(E_H)$ with field of Lie brackets ${\color{Cred2}\phi}^*H$, and thus we have the canonical sandglass sequence
+		\begin{equation*}
+			\begin{tikzcd}[column sep=small]
+			{\color{Cred2}\phi}^*E \arrow[dd, "{\color{Cred2}\phi}^!K", swap] \arrow[rd, hook] &  & {\color{Cred2}\phi}^*(E_H) \arrow[ld, swap, hook] \arrow[dd, "-{\color{Cred2}\phi}^!K", dotted]
+			\\
+			& {\color{Cred2}\phi}^!F \bowtie_{({\color{Cred2}\phi}^*\nabla,\zeta')} {\color{Cred2}\phi}^*E \arrow[rd, swap, two heads, dotted] \arrow[dl, two heads] & 
+			\\
+			{\color{Cred2}\phi}^!F & & {\color{Cred2}\phi}^!F
+			\end{tikzcd}
+		\end{equation*}
+		Last{\color{Cred2}ly}, we have a canonical isomorphism of Lie algebroids 
+		\begin{align*}
+		{\color{Cred2}\phi}^!F \bowtie_{({\color{Cred2}\phi}^*\nabla,\zeta')} {\color{Cred2}\phi}^*E 
+		&\to 
+		{\color{Cred2}\phi}^!\mleft( F\bowtie_{(\nabla, \zeta)} E \mright)~,
+		\\
+		(p,Y,\eta, \mu)
+		&\mapsto
+		\mleft(p, Y, \mu, \eta + \rho_{{\color{Cred2}\phi}^*E}(p, \mu)\mright)~,
+		\end{align*}
+		where $p \in N$, $Y\in F_{{\color{Cred2}\phi}(p)}$, $\eta \in \rmT_pN$, and $\mu \in E_{{\color{Cred2}\phi}(p)}$; this also follows just by construction and by definition of ${\color{Cred2}\phi}^!K$. This allows {\color{Cred2}us} to express the unlabelled arrows of this pullback sandglass sequence as pullback maps of \eqref{eq:TotalDiag} {\color{Cred2}with possible extra contributions by $\rho_{\phi^*E}$}, similar to the construction of ${\color{Cred2}\phi}^!K$. However, since all of this is straightforward to show, but a bit tedious, and since we will not need the pullback that explicit{\color{Cred2}ly}, we leave the explicit proof as an exercise to the reader. 
+		
+		{\color{Cred2} Finally, the last paragraph gives a short description of how the pullback works: One takes the pullback of the north-east to south-west diagonal as an Atiyah sequence, and the other diagonal appears as in \ref{sec:Construction} via a coordinate change provided by the minimal coupling $\Theta_{\phi^!K}$.}}
+		\end{examples}
+		
+		\begin{examples}{Transitive algebroid acting on normal bundle}{transitiveE}
+		Of particular interest might be a transitive algebroid $E$ acting on a normal bundle of $M$ in $N$ preserving the 0-section ($=M$), where we set $F = \rmT M$ and $K = \rho_E$; $M$ is a leaf of the singular foliation in the normal bundle generated by the anchor of $\phi^*E$. As pointed out in \cite{Fischer:2024vak}, such {\color{Cred2}an} $E$ locally admit{\color{Cred2}s} strict adjustments, implying the local existence of the mentioned sandglass sequences; the reference further assumed faithfulness of the action{\color{Cred2};} however, this was done for other reasons and {\color{Cred2}is} not needed for the local existence{\color{Cred2},} which just works for any action, as long as $\phi$ is a submersion.
+		\end{examples}
+		
+		From a practical point of view it is often much easier to study BLAs $E$ (with $K=0$) in order to produce an adjustment for the action algebroid structure on $\phi^*E$, {\color{Cred} because there are many known examples of short exact sequences of Lie algebroids and it allows {\color{Cred2}us} to produce adjustments on Lie algebroids which are not BLA{\color{Cred2}s}}. 
+		
+		\begin{examples}{Atiyah sequences producing sandglasses along ${\color{Cred2}\phi}$}{AtiyahAction}
+		\color{Cred} Given an ordinary short exact sequence of Lie algebroids with $E$ as kernel, naturally coming with strict 0-adjustments (recall \ref{ex:BLAsasExample}), assume that the BLA $E$ acts on a manifold $N$ along a submersion ${\color{Cred2}\phi} \colon N \to M$. Then it produces a sandglass sequence as in \ref{ex:Pullback} for which ${\color{Cred2}\phi}^!K$ is in general non-trivial, and ${\color{Cred2}\phi}^*E$ is a Lie algebroid which is in general not a BLA; {\color{Cred2} that is, we can take the pullback of a short exact sequence of Lie algebroids viewed as a ``trivial'' sandglass sequence, viewing $E$ not only trivially as a Lie algebroid, but also viewing it as its own strict BLA. The pullback makes the Lie algebroid structure in general distinct from its strict BLA by equipping the pullback with an action algebroid structure which is in general not isomorphic to the BLA-pullback of the strict BLA.}
+		
+		As a cooking recipe: Any principal bundle $P \to M$ with structural Lie group $G$ comes with its canonical Atiyah sequence{\color{Cred2},} which induces a strict 0-adjustment on the adjoint bundle ${\rm ad}(P) \coloneqq (P \times \frg)/G$, where $G$ acts on its Lie algebra $\frg$ by the adjoint representation; the canonical strict 0-adjustments available on ${\rm ad}(P)$ are precisely the adjoint connections induced by an Ehresmann connection on $P$. Via an action of ${\rm ad}(P)$ along ${\color{Cred2}\phi}$ one achieves an action algebroid structure on ${\color{Cred2}\phi}^*{\rm ad}(P)$ with the canonical strict ${\color{Cred2}\phi}^!K$-adjustment by pulling back the adjoint connection, where $\mleft({\color{Cred2}\phi}^!K\mright)(p,\mu) = (0, \overline\mu_p)$. 
+		\end{examples}
+		
+		{\color{Cred2} To summarise}, the strict LAB of the action Lie algebroid $\phi^*E$ in \ref{ex:AtiyahAction} is canonically given by the pullback BLA structure coming from $E$ {\color{Cred}due to $E = E_H$}{\color{Cred2},} which highlights the duality of action algebroids and BLA structures on the same bundle as in \ref{thm:ActionAlgebroidStructure}. {\color{Cred}This allows {\color{Cred2}us} to construct Lie algebroid examples {\color{Cred2}easily} by starting with BLAs; see \cite{Fischer:2022sus, Fischer:2401.05966, Fischer:2024vak} for partial classifications and discussions regarding examples not admitting flat adjustments. In particular, this approach allows {\color{Cred2}us} to construct strict $\rho_E$-adjustments {\color{Cred2}easily} by looking at ``ordinary'' Atiyah sequences ($F = \rmT M$), and then adding an action.} Thus, let us {\color{Cred}now highlight} interesting LABs $E$ {\color{Cred}which one can use to construct such strict adjustments}.
+		
+		{\color{Cred2} First, let us work out one explicit example of the previous cooking recipe, keeping the notation of \ref{ex:AtiyahAction}:}
+		
+		\begin{examples}[
+		coltext=Cred2]{\color{Cred2} How the Hopf fibration generates curved adjustments}{HopfExExplicit}
+		\tcbsubtitle{\color{Cred2} \cite[Example 7.25]{Fischer:2024vak}}
+		
+		The adjoint bundle of the Hopf fibration $P \coloneqq \mathbb{S}^7 \to \mathbb{S}^4$ canonically acts on the associated bundle $V \coloneqq (P \times \mathbb C^2)/\mathbb S^3$, leading to an action Lie algebroid which only admits curved (strict) adjustments. Let us introduce this example in extended detail:
+		
+		\tcbsubtitle[
+		boxrule=0.3pt,
+		colback=black!25!white,
+		colupper=black,
+		fontupper=\bfseries
+		]{\color{Cred2} The Lie algebroid}
+		
+		We denote elements of ${\rm ad}(P)$ and $V$ by $[p, \mu]$ and $[p, z]$, respectively, where $p \in P_x$, $x \in \mathbb S^4$, $\mu \in {\mathfrak{su}}(2)$, $z \in \mathbb C^2$, and the square brackets denote the corresponding equivalence classes. The canonical action of $\mathfrak{su}(2)$ on $\mathbb C^2$ is denoted by $\mu \mapsto \overline \mu \in \Gamma(\mathbb C^2 \times \mathbb C^2) \cong \frX(\mathbb C^2)$, where $\overline \mu_z \coloneqq (z, - \mu \cdot z) \in \mathbb C^2 \times \mathbb C^2$, and where the second component uses the canonical ${\mathfrak{su}}(2)$-representation $\mu \cdot z$ on $\mathbb C^2$. Then the ${\rm ad}(P)$-representation on $V$ is well-defined by $[p, \mu] \cdot [p, z] \coloneqq [p, \mu \cdot z]$, which is straightforward to check. The corresponding action of ${\rm ad}(P)$ on $V$ is along the bundle projection $\pi_V$ of $V$ and thus $[p, \mu]$ gives rise to a vector field on $V_x$, which is vertical in $V$; the action is explicitly given by $[p, \mu] \mapsto \overline{[p,\mu]}$ with
+		\begin{equation*}
+		\overline{[p,\mu]}_{[p,z]}
+		\coloneqq
+		\bigl([p, z], [p, - \mu \cdot z]\bigr)~,
+		\end{equation*}
+		where we made use of the fact that the vertical bundle of $V$ is isomorphic to $\pi_V^*V$.
+		
+		Since this action is an action along the bundle projection $\pi_V$ of $V$, we have an action algebroid structure\footnote{\color{Cred2}For simplicity, we now denote the action algebroid as $E$ instead of $\phi^*E$ as previously.} $E$ on the pullback vector bundle $\pi_V^* {\rm ad}(P)$, which we now depict:
+		
+		\begin{itemize}
+			\item The anchor is given by the action, that is,
+				\begin{equation*}
+					\rho_{E}\bigl( [p, z], [p, \mu] \bigr)
+					=
+					\overline{[p,\mu]}_{[p, z]}~.
+				\end{equation*}
+				
+			\item The Lie bracket is given on the pullback of sections $\xi, \eta \in \Gamma({\rm ad}(P))$ by
+			\begin{equation*}
+				\mleft[ \pi_V^*\xi, \pi_V^* \eta \mright]_{E}
+				=
+				\pi_V^*\mleft(\mleft[ \xi, \eta \mright]_{{\rm ad}(P)}\mright)~,
+			\end{equation*}
+			and then uniquely extended by enforcing the Leibniz rule with the previously introduced anchor, making use of the fact that pullbacks of sections generate all sections of $\pi_V^*{\rm ad}(P)$.
+		\end{itemize}
+		%\tcbline
+		\tcbsubtitle[
+		boxrule=0.3pt,
+		colback=black!25!white,
+		colupper=black,
+		fontupper=\bfseries
+		]{\color{Cred2} The strict adjustment}
+		
+		
+		Let us now construct a strict $K$-adjustment $(\nabla, \zeta)$ on $E$, where we will have $K = \rho_{E}$. First of all, we have the Atiyah sequence of $P$
+		\begin{equation*}
+			\begin{tikzcd}
+				{\rm ad}(P) \arrow[hook]{r} & \rmT P/\mathbb S^3  \arrow[two heads]{r} & \rmT \mathbb S^4 ~.
+			\end{tikzcd}
+		\end{equation*}
+		By \ref{ex:BLAsasExample} and \ref{sec:basics}, each splitting defines a strict YM connection $(\hat \nabla, \hat\zeta)$. That is, we have a strict $\pi_V^!0_{\rmT \mathbb S^4}$-adjustment $(\nabla, \zeta)$ on $E$, where $0_{\rmT \mathbb S^4}$ is the trivial anchor of ${\rm ad}(P)$, and $\pi_V^!0_{\rmT \mathbb S^4} \colon E \to \pi_V^!\rmT \mathbb S^4$, $([p, z], [p, \mu]) \mapsto \mleft([p, z], 0, \overline{[p,\mu]}_{[p, z]}\mright)$. Explicitly:
+		\begin{itemize}
+			\item $\pi_V^! \rmT \mathbb S^4 \cong \rmT V$ as Lie algebroids.
+			
+			\item Under this isomorphism we have
+				\begin{equation*}
+				K\bigl( [p, z], [p, \mu] \bigr) 
+				= 
+				\mleft(\pi_V^!0_{\rmT \mathbb S^4}\mright)\bigl( [p, z], [p, \mu] \bigr)
+				=
+				\rho_{E}\bigl( [p, z], [p, \mu] \bigr)
+				=
+				\bigl([p, z], [p, - \mu \cdot z]\bigr)~.
+				\end{equation*}
+				
+			\item $\nabla$ is a vector bundle connection on $E \to V$, defined as the pullback connection $\pi_V^* \hat\nabla$.
+			
+			\item $\zeta \coloneqq \pi_V^! \hat\zeta$, the pullback of $\hat\zeta$ as a form, where we made use of the isomorphism of the first bullet point to interpret it as the pullback of a form. Moreover, the contraction of $\zeta$ with $K$ is 0 because $K = \rho_E$ has values in the vertical bundle of $V$.
+		\end{itemize}
+		
+		
+		Observe that here $\nabla = \nabla^\zeta$ due to this behaviour of $\zeta$.
+		
+		\tcbsubtitle[
+		boxrule=0.3pt,
+		colback=black!25!white,
+		colupper=black,
+		fontupper=\bfseries
+		]{\color{Cred2} The $\rho_E$-twisted action algebroid}
+		
+		By \ref{thm:ActionAlgebroidStructure} the action algebroid structure can also be described as a $\rho_E$-twisted action algebroid, that is, using the previous discussion to simplify the appearing terms,
+		\begin{equation*}
+		\mleft[ \alpha, \beta \mright]_E
+		=
+		H(\alpha, \beta)
+			+ \nabla_{\rho_E(\alpha)} \beta
+			- \nabla_{\rho_E(\beta)} \alpha
+		\end{equation*}
+		for all $\alpha, \beta \in \Gamma(E)$, where the bracket of the strict LAB $E_H$ is given by
+		\begin{equation*}
+		H(\alpha, \beta)
+		=
+		t_{\basicc}(\alpha, \beta)
+		=
+		-t_{\nabla_{\rho_E}}(\alpha, \beta)~.
+		\end{equation*}
+		However, the torsion is a tensor and so we can test it against the pullbacks of sections $\xi, \eta \in \Gamma({\rm ad}(P))$; but, again due to the verticality of $\rho_E$,
+		\begin{equation*}
+		\nabla_{\rho_E} \mleft(\pi_V^*\xi\mright)
+		=
+		\pi_V^* \mleft(\hat\nabla_{\rmD \pi_V \circ \rho_E} \xi\mright)
+		=
+		0~.
+		\end{equation*}
+		so that
+		\begin{equation*}
+		H\mleft(\pi_V^*\xi, \pi_V^*\eta\mright)
+		=
+		\mleft[ \pi_V^*\xi, \pi_V^* \eta \mright]_{E}
+		=
+		\pi_V^*\mleft(\mleft[ \xi, \eta \mright]_{{\rm ad}(P)}\mright)~.
+		\end{equation*}
+		As in \ref{ex:Pullback}, it follows that $E_H$ is the pullback of ${\rm ad}(P)$, but as an LAB, which we therefore now denote by $E_H = E_{\pi_V^*[\cdot, \cdot ]_{{\rm ad}(P)}}$. In total we have
+		\begin{equation*}
+		\mleft[ \alpha, \beta \mright]_E
+		=
+		\mleft[ \alpha, \beta \mright]_{E_{\pi_V^*[\cdot, \cdot ]_{{\rm ad}(P)}}}
+			+ \nabla_{\rho_E(\alpha)} \beta
+			- \nabla_{\rho_E(\beta)} \alpha~,
+		\end{equation*}
+		where we view $\alpha$ and $\beta$ also canonically as sections of the strict LAB.
+		
+		\tcbsubtitle[
+		boxrule=0.3pt,
+		colback=black!25!white,
+		colupper=black,
+		fontupper=\bfseries
+		]{\color{Cred2} The Lie algebroid $\rmT V \bowtie_{(\nabla, \zeta)} E$}
+		
+		By \ref{thm:CanonEx} we have the Lie algebroid $\rmT V \bowtie_{(\nabla, \zeta)} E$; however, let us make use of the previous calculations to show that $\rmT V \bowtie_{(\nabla, \zeta)} E$ is isomorphic to the pullback of the Atiyah algebroid of $P$ as a Lie algebroid, as mentioned in \ref{ex:Pullback}. I.e., we will argue that
+		\begin{equation*}
+			\rmT V \bowtie_{(\nabla, \zeta)} E 
+			\cong \pi_V^! \mleft( \rmT \mathbb S^4 \ltimes_{\mleft(\hat\nabla, \hat\zeta\mright)} {\rm ad}(P) \mright)
+			\cong \pi_V^! \mleft( \rmT P/ \mathbb S^3 \mright)~.
+		\end{equation*}
+		This is on one hand just a consequence of \ref{cor:ComparingTwoIsomOnA} via $\Theta_{\rho_E}$, that is, $\rmT V \bowtie_{(\nabla, \zeta)} E \cong \rmT V \ltimes_{(\nabla, \zeta)} E_H$ as Lie algebroids due to $\nabla^\zeta = \nabla$; on the other hand, $\pi_V^! \mleft( \rmT P/ \mathbb S^3 \mright)$ is a transitive Lie algebroid over $V$, whose Atiyah sequence is the canonical pullback of the Atiyah sequence of $P$,
+		\begin{equation*}
+			\begin{tikzcd}
+				E_H \arrow[hook]{r} & \pi_V^!\mleft(\rmT P/\mathbb S^3\mright) \arrow[two heads]{r} & \rmT V ~,
+			\end{tikzcd}
+		\end{equation*}
+		where we made use of the previous paragraphs, in particular making use of the isomorphism $\pi_V^!\rmT \mathbb S^4 \cong \rmT V$. This sequence is naturally split by the pullback of $(\hat\nabla, \hat\zeta)$ which is given by $(\nabla, \zeta)$; hence,
+		\begin{equation*}
+			\pi_V^!\mleft( \rmT P/\mathbb S^3 \mright)
+			\cong
+			\rmT V \ltimes_{(\nabla, \zeta)} E_H
+			\cong
+			\rmT V \bowtie_{(\nabla, \zeta)} E~.
+		\end{equation*}
+		
+		\tcbsubtitle[
+		boxrule=0.3pt,
+		colback=black!25!white,
+		colupper=black,
+		fontupper=\bfseries
+		]{\color{Cred2} The sandglass sequence}
+		
+		Observe that the last isomorphism was $\Theta_{\rho_E}$ so that the Atiyah sequence associated to $\pi_V^!\mleft( \rmT P/\mathbb S^3 \mright)$ produces the expected forms of the maps $\scD$ and $\iota$. In total we have the following sandglass sequence; to highlight the construction above, we will add the isomorphism w.r.t.\ a splitting of the Atiyah sequence of $P$, and $E_{{\rm ad}(P) \vartriangleright V}$ denotes the action algebroid structure $E$:
+		
+		\begin{equation*}
+			\begin{tikzcd}[column sep=small]
+			E_{{\rm ad}(P) \vartriangleright V} \arrow[dd, "\rho_{E_{{\rm ad}(P) \vartriangleright V}}", swap] \arrow[rd, hook] &  & E_{\pi_V^*[\cdot, \cdot ]_{{\rm ad}(P)}} \arrow[ld, swap, hook] \arrow[dd, "-\rho_{E_{{\rm ad}(P) \vartriangleright V}}", dotted]
+			\\
+			& \pi_V^!\mleft( \rmT P/\mathbb S^3 \mright) \cong \pi_V^! \mleft( \rmT \mathbb S^4 \ltimes_{\mleft(\hat\nabla, \hat\zeta\mright)} {\rm ad}(P) \mright) \arrow[rd, swap, two heads, dotted] \arrow[dl, two heads] & 
+			\\
+			\rmT V & & \rmT V
+			\end{tikzcd}
+		\end{equation*}
+		
+		\tcbsubtitle[
+		boxrule=0.3pt,
+		colback=black!25!white,
+		colupper=black,
+		fontupper=\bfseries
+		]{\color{Cred2} Conclusion}
+		
+		This construction not only provides a strict adjustment; in fact, every adjustment on $E$, strict or non-strict, is curved, a proof of which we will sketch. Essentially, a flat connection would induce a trivialisation of the Hopf fibration $P$, which of course does not exist. But before we prove this, let us discuss this example a bit:
+		
+		Interpreting $H$ as a torsion, the expression of the Lie algebroid bracket of action algebroids written with the help of the torsion of an auxiliary pullback connection also appeared in \cite[\S 4.1, Proposition 4.1.9]{0521499283}. However, the connection there was arbitrary, and this was essentially just a rewriting of the Lie algebroid bracket of $E$ by solving for it in the definition of a torsion. But as discussed after \ref{prop:RevisitObstrActAlgoid}, our choice of connection is not arbitrary, although it may not always be possible to proceed as we did for general action algebroids (recall \ref{rem:generalActionAlgoidsNotNice}). We have the Lie bracket $H$, and a connection preserving it. Since there is no flat adjustment, in particular no flat Cartan connection, $E$ cannot be written as an action algebroid induced by a Lie algebra action (recall \textbf{Flat algebroid i)} in the introduction); however, by accepting a curvature we can write the Lie algebroid bracket of $E$ in a similar fashion, but with a curved connection instead of a representation. This is an expression of the compatibility between the two structures on $\pi_V^*{\rm ad}(P)$, its LAB and action algebroid structures.
+		
+		This duality is also reflected here in $\nabla = \nabla^\zeta$. That is, they have the same origin: Both structures are the same over $M$ embedded into $V$ via the zero section, given by ${\rm ad}(P)$ equipped with $\hat \nabla$ which also equals $\hat\nabla^{\hat\zeta}$ (as a strict $0_{\rmT \mathbb S^4}$-adjustment), and so the pullback connection comes from a setting where ${\rm ad}(P)$, trivially interpreted as a Lie algebroid equipped with $(\hat\nabla,\hat\zeta)$, is isomorphic to itself as its strict LAB equipped with $(\hat\nabla^{\hat\zeta}, \hat\zeta)$.
+		
+		\tcbsubtitle[
+		boxrule=0.3pt,
+		colback=black!25!white,
+		colupper=black,
+		fontupper=\bfseries
+		]{\color{Cred2} Proof of why $E$ only admits curved adjustments}
+		
+		We will only give a sketch of the proof, and we will first focus on strict adjustments; see \cite[Theorem 7.23]{Fischer:2024vak} for the full proof. First of all, we embed $\mathbb S^4$ into $V$ via the zero section, and now observe that the zero section is pointwise preserved by the ${\rm ad}(P)$-action; in particular, $E$ restricts as a Lie algebroid to ${\rm ad}(P)$ over $\mathbb S^4$, and a strict adjustment $(\nabla, \zeta)$ then restricts to a strict YM connection $(\hat \nabla, \hat \zeta)$ on ${\rm ad}(P)$ over $\mathbb S^4$; for the same reasons as in \ref{ex:HopfExExplicit}, we have $\nabla^\zeta = \nabla$ and $\hat\nabla^{\hat \zeta} = \hat\nabla$. Now, the obstruction to short exact sequences of Lie algebroids is provided by \textit{Mackenzie's obstruction class} (\cite[\S 7.3, in particular Corollary 7.3.9]{0521499283}), which is trivial due to strictness since this obstruction class is given by a certain cohomology class of $\rmd^{\hat\nabla}\hat\zeta = \rmd^{\hat\nabla^{\hat\zeta}}\hat\zeta = 0$, and this implies that there is a short exact sequence of Lie algebroids with ${\rm ad}(P)$ as kernel and $\rmT \mathbb S^4$ as image for which $(\hat\nabla, \hat\zeta)$ is induced by a splitting as in \ref{sec:basics}. Moreover, the discussion in \cite[\S 7.3]{0521499283} also shows that there is only one such sequence (up to isomorphisms) because $\mathfrak{su}(2)$ is simple; in particular, this is due to the fact that $\mathfrak{su}(2)$ has no outer bracket derivations.\footnote{\color{Cred2}Alternatively, see \cite[Appendix, especially Example A.2]{Fischer:2401.05966} where we have integrated such arguments from \cite{0521499283}.} This implies that $(\hat\nabla, \hat\zeta)$ is induced by a splitting $\chi$ of the Atiyah sequence of $P$, moreover, $\chi$ corresponds 1:1 to an Ehresmann connection $A$ on $P$. Finally, if $\nabla$ is flat, then so is $\hat\nabla$, which implies that $\hat\zeta \equiv 0$ due to $R_{\hat \nabla}={\rm ad} \circ \hat\zeta$ and the trivial centre of $\mathfrak{su}(2)$. Therefore the curvature of $\chi$ vanishes ($R_\chi = \hat \zeta$), and thus $A$ is flat, too, so that $A$ induces a trivialisation of $P$ because $\mathbb S^4$ is simply connected. We conclude that the assumption of flatness leads to a contradiction.
+		
+		In fact, the arguments above go through if one studies adjustments which are not necessarily strict. This is due to the fact that YM connections are always strict on ${\rm ad}(P)$ because the centre of $ \mathfrak{su}(2)$ is trivial: As argued in \cite[\S 4.2, Lemma 7.2.4]{0521499283}, $\rmd^{\hat\nabla}\hat\zeta$ is a centre-valued form, and thus always 0; the previously mentioned alternative reference for the integrated setup, \cite[Appendix]{Fischer:2401.05966}, in fact studies (integrated) YM connections in general, too, and comes to similar conclusions. All other arguments go through in a similar fashion, but we decided to focus on the curvature of strict adjustments for readability and because this already highlights the lack of a flat Cartan connection.
+		\end{examples}
+		
+		%{\color{Cred2}
+		%\begin{proof}[]
+		%
+		%\end{proof}
+		%}
+		
+		Following \cite{Fischer:2401.05966}, {\color{Cred2}interesting} LABs {\color{Cred2}are found} in anchored vector bundles, {\color{Cred2}Lie algebroids,} and so on, {\color{Cred2}in general, whenever one has a ``splitting theorem'', inducing a unique transverse structure}:
+		
+		We now follow \cite{bursztyn2019splitting}. Given an anchored vector bundle $W \to M$, its anchor induces a singular foliation on $M$. Fix a leaf $L$ of this foliation and consider submanifolds in $M$ transverse to the foliation and intersecting $L$ trivially{\color{Cred2};} then it is a well-known fact that $W$ restricted to those transverse submanifolds is again an anchored vector bundle with {\color{Cred2}an} imprinted singular foliation; these restrictions of $W$ are also called \textit{transverse structures of $W$ along $L$}. Locally, the transverse structure{\color{Cred2}s} at two different points in $L$ are isomorphic to each other{\color{Cred2},} and this is due to the fact that there is a horizontal lift of vectors in $L$ to a vector preserving the transverse structure. In \cite{Fischer:2401.05966} we extended this idea and showed that this leads to a strict multiplicative Yang-Mills $\rmT L$-connection:
+		
+		\begin{examples}{Locally split structures}{LocallSplitLABs}
+		Either assume a formal setting, or assume {\color{Cred2} a real analytic setting and }that $L$ is an embedded leaf and that $M$ is the normal bundle of $L$. Each fibre of the normal bundle is imprinted with a transverse structure of $W$, all isomorphic to each other such that we denote the structural transverse structure by $\tau(W_*)$, where $*$ denotes any fixed point on $L$. 
+		
+		The group of automorphisms $\rm{Aut}(\tau(W_*))$ of $\tau(W_*)$ naturally forms a Lie group bundle over $L$, with induced LAB $E$. Here automorphism means that it comes with extra structure, depending on the structure of $W$ as in \cite{bursztyn2019splitting}. If $W$ is an anchored vector bundle, then we mean automorphisms of anchored vector bundles; if $W$ is a Lie algebroid, then we mean automorphisms of Lie algebroids, {\color{Cred2} and so on}.
+		%; if $W$ is a Poisson Lie algebroid, then we mean Poisson automorphisms, and so on.
+		
+		By \cite{bursztyn2019splitting}{\color{Cred2}, given $W$,} there is a natural parallel transport of the transverse structures along $L$ which is an isomorphism of transverse structures, in particular over closed loops it has values in $\rm{Aut}(\tau(W_*))$. Naturally, the curvature thence has values in the connected component of $\rm{Aut}(\tau(W_*))$ around the identity, and as in \cite{Fischer:2401.05966} this is equivalent to the notion of multiplicative Yang-Mills $\rmT L$-connections on the group bundle and so also on $E$, {\color{Cred}infinitesimally}. Strictness comes {\color{Cred2}from} the fact that the group bundle naturally sits in a short exact sequence as the isotropy bundle of the groupoid {\color{Cred2}$\sAut(\tau(W_*))$} of automorphisms of transverse structures between different points. {\color{Cred2} To summarise, we have the following Atiyah sequence
+		\begin{equation*}
+			\begin{tikzcd}
+				\rm{aut}(\tau(W_*)) \arrow[hook]{r} & \saut(\tau(W_*)) \arrow[two heads]{r} & \rmT L ~,
+			\end{tikzcd}
+		\end{equation*}
+		where $\rm{aut}(\tau(W_*))$ is the LAB of $\rm{Aut}(\tau(W_*))$, and $\saut(\tau(W_*))$ is the Lie algebroid of $\sAut(\tau(W_*))$. Beware that a different anchored vector bundle $W'$ may have the same transverse structure whose associated parallel transports (as constructed above) are also splittings of that Atiyah sequence. Therefore one may ask for a sequence whose splittings are only associated to $W$; this was done for singular foliations in \cite{Fischer:2401.05966} by restricting $\sAut(\tau(W_*))$ to a naturally associated subgroupoid, and in future work we will point out how to do the same for other locally split structures.
+		}
+		%
+		%As a special case: If $W$ is a Poisson Lie algebroid, then the horizontal lift of this strict multiplicative Yang-Mills $\rmT L$-connection lifts to Poisson vector fields, while the curvature has values in Hamilton vector fields. That is, the parallel transport has values in the group of Poisson isomorphisms of the transverse structures, and the curvature has values in the group of Hamiltonian diffeomorphisms.
+		
+		Observe that the parallel transport followed by the quotient map of $\rm{Aut}(\tau(W_*))$ over its identity component is flat. This is what Mackenzie called {\color{Cred2}a} coupling and what is called \textit{outer holonomy} in \cite{Fischer:2401.05966}. 
+    \end{examples}
+		
+		\begin{remarks}{Other references}{OtherRefsOfLocSplit}
+		Besides the mentioned references, \cite{meinrenken2021integration} is also a very useful reference for the reader unfamiliar with such constructions. 
+		\end{remarks}
+		
+		{\color{Cred}
+		\subsection{Crossed modules}
+		
+		Even though this series of papers is motivated by generalising $E$ to a Lie algebroid, assuming that $E$ is a {\color{Cred2}BLA} does not mean {\color{Cred2}that} we just have {\color{Cred2}the} ordinary definitions: $K$ can still be non-trivial. An important example {\color{Cred2}is actually given by} crossed modules{\color{Cred2},} which naturally fit in{\color{Cred2}to} the setting of sandglass sequences; we start with the definition of crossed modules of Lie algebroids as introduced in \cite{androulidakis2005crossed} (and also following \cite{laurent2008obstruction}), while we drop the transitivity of $F$ as{\color{Cred2}sumed} in the references{\color{Cred2},} so that it is obvious how to recover the ``ordinary'' definition of crossed modules of Lie algebras/(trivial) LABs.
+		
+		\begin{definitions}{Crossed modules of Lie algebroids}{CrossedAlgoids}
+		\tcbsubtitle[before skip=\baselineskip]{\cite[Definition 2.2]{androulidakis2005crossed}}
+		{\color{Cred} Let $E \to M$ be an LAB over a smooth manifold $M$, $F \to M$ a Lie algebroid, $K \colon E \to F$ a morphism of Lie algebroids, and $\nabla$ a flat $F$-connection on $E$. Then we call the quadruple $(E, K, F, \nabla)$ a \textit{crossed module of Lie algebroids} if the following hold:
+			\begin{align*}
+				\nabla_X\mleft( \mleft[ \mu, \nu \mright]_E \mright)
+				&=
+				\mleft[ \nabla_X \mu, \nu \mright]_E
+					+ \mleft[ \mu, \nabla_X\nu \mright]_E~,
+				\\
+				K\mleft( \nabla_X \mu \mright)
+				&=
+				\mleft[ X, K(\mu) \mright]_F~,
+				\\
+				\nabla_{K(\mu)} \nu 
+				&=
+				\mleft[ \mu, \nu \mright]_E
+			\end{align*}
+			for all $X \in \Gamma(F)$ and $\mu, \nu \in \Gamma(E)$.}
+		\end{definitions}
+		
+		Observe that $\basicc$ is an $E$-connection if $E$ is a BLA, and will thus \textbf{not} have {\color{Cred2}a} Leibniz rule. By definition we immediately get (keeping the same notation):
+		
+		\begin{corollaries}{Crossed modules as sandglass}{CrossedIsSand}
+		{\color{Cred} \textit{To say that the quadruple $(E, K, F, \nabla)$ is a crossed module is equivalent to say{\color{Cred2}ing} that $\nabla$ is a flat Cartan $K$-connection whose basic connection $\basicc$ (both) is zero. In that case, choosing \color{Cred} $\zeta \equiv 0$ as {\color{Cred2}a} primitive, there is a canonical sandglass sequence coupling $E$ and $F$ following $K$ for which the strict LAB $E_H$ of $E$ comes with the field of Lie brackets $H = - \mleft[ \cdot, \cdot\mright]_E$.}}
+		\end{corollaries}
+		
+		\begin{proof}
+		This is just a consequence of the definitions of $\basicc$ and $\basiccu$; then we choose a primitive $\zeta \equiv 0$ giving rise to a flat strict $K$-adjustment, inducing the canonical sandglass sequence provided in \ref{thm:CanonEx}. Hence, $H = t_{\basicc} = - \mleft[ \cdot, \cdot\mright]_E$.
+		\end{proof}
+		
+		%From the point of view provided in this paper, observe that we do not require flatness of $\nabla$, and we can allow $E$ to be a Lie algebroid itself. However, the mentioned references assume those stronger conditions in order to be able to define certain obstructions. As we pointed out, $\rmd^{\nabla^\zeta}\zeta$ obstructs sandglass sequences; we may explore in the next paper of this series whether or not this 3-form allows to generalise obstructions associated to crossed modules.
+		
+		Now, the fact that $H = - \mleft[ \cdot, \cdot\mright]_E$ and $\rho_E \equiv 0$ imply that $-K$ \textit{is} a morphism of Lie algebroids $E_H \to F$, while in general it is \textit{not}. Not only that: $\psi$, the natural projection to $F$ in the sandglass sequence \eqref{eq:TotalDiag}, is now also a morphism of Lie algebroids simply due to $\basicc = 0$ and $\zeta \equiv 0${\color{Cred2},} so that the whole sandglass sequence becomes a commuting diagram of Lie algebroid morphisms whose diagonals are short exact sequences. This begs the question: Does the sandglass in this case describe an equivalence? Indeed, it describes an equivalence of crossed modules, also called a \textit{butterfly} {\color{Cred2}(both of whose diagonals are short exact)} as introduced in \cite{Noohi:0910.1818, Aldrovandi:0808.3627}; see also \cite{Sheng:1003.1348}. Let us introduce this notion, {\color{Cred2}while} allowing $F$ to be a Lie algebroid as usual.
+		
+		\begin{definitions}{Butterflies}{Butterfliegen}
+		\tcbsubtitle[before skip=\baselineskip]{\cite[the reference ``only'' considers Lie algebras{\color{Cred2}, but it is straightforward to extend to Lie algebroids}]{Noohi:0910.1818}}
+		\color{Cred}
+		Let $(E, K, F, \nabla)$ and $(E', K', F', \nabla')$ be crossed modules of Lie algebroids over the same smooth manifold $M$. We speak of a \textit{butterfly (between $(E, K, F, \nabla)$ and $(E', K', F', \nabla')$)} if there is a Lie algebroid $A \to M$ and a commuting diagram of Lie algebroid morphisms
+		\begin{equation*}
+			\begin{tikzcd}[column sep=small]
+			E \arrow[dd, "K", swap] \arrow[rd, "\hat\iota"] &  & E' \arrow[ld, "\iota", swap, hook] \arrow[dd, "K'"]
+			\\
+			& A \arrow[rd, "\psi", swap] \arrow[dl, "\scD", two heads] & 
+			\\
+			F & & F'
+			\end{tikzcd}
+		\end{equation*}
+		such that
+		\begin{align*}
+		\mleft[ \xi, \hat\iota(\mu) \mright]_A
+		&=
+		\hat \iota \mleft( \nabla_{\scD(\xi)} \mu \mright)~,
+		\\
+		\mleft[ \xi, \iota(\nu) \mright]_A
+		&=
+		\iota \mleft( \nabla'_{\psi(\xi)} \nu \mright)
+		\end{align*}
+		for all $\mu \in \Gamma(E)$, $\nu \in \Gamma(E')$, and $\xi \in \Gamma(A)$. {\color{Cred2} We speak of an \textit{identity butterfly} if $(E', K', F', \nabla') = (E, K, F, \nabla)$, $A = F \oplus E$, $\psi$ the canonical projection, $\hat \iota$ the canonical \color{Cred2} embedding, $\iota(\mu) = (K(\mu), -\mu)$, $\scD(X, \mu) = X + K(\mu)$, and the bracket on $A$ is given as
+		\begin{equation*}
+		\mleft[ (X, \mu), (Y, \nu) \mright]_A
+		=
+		\mleft(
+			\mleft[X, Y\mright]_F~,
+			\mleft[\mu, \nu\mright]_E
+				+ \nabla_X \mu
+				- \nabla_Y \nu
+		\mright)
+		\end{equation*}
+		for all $(X, \mu), (Y, \nu) \in \Gamma(F)$.}
+		\end{definitions}
+		
+		Observe that the definition of {\color{Cred2}a} butterfly only requires one diagonal to be short exact{\color{Cred2}; this corresponds to the fact that a butterfly can be thought of as a weak morphism (\cite[\S 4.3]{Aldrovandi:0808.3627}), and an equivalence if both diagonals are short exact (\cite[Corollary 4.3]{Noohi:0910.1818}). As discussed earlier, in the case of crossed modules we thence expect that a sandglass sequence is an equivalence, and by changing the sign on the right{\color{Cred2}-hand} side{\color{Cred2},} this will be an equivalence of the crossed module with itself{\color{Cred2};} in fact, it will be precisely the identity butterfly (as introduced in \cite[diagram after Proposition 5.1]{Noohi:0910.1818}}). Let us {\color{Cred2}therefore} now prove that a sandglass {\color{Cred2}recovers the notion of the identity butterfly of $(E, K, F, \nabla)$.}
+		
+		\begin{lemmata}{Sandglasses as {\color{Cred2}identity butterflies}}{SandglassButterfly}
+		Let $(E, K, F, \nabla)$ be a crossed module of Lie algebroids. {\color{Cred2} Then the sandglass sequence is isomorphic to the identity butterfly of $(E, K, F, \nabla)$, that is, on one hand,} $(E_H, -K, F, \nabla)$ is also a crossed module of Lie algebroids where $E_H$ is the strict BLA of $E$, and the sandglass sequence of $(E, K, F, \nabla)$ as in \ref{cor:CrossedIsSand} is a butterfly between $(E, K, F, \nabla)$ and $(E_H, -K, F, \nabla)$; {\color{Cred2}on the other hand, $\varphi\colon E_H \to E$, $\mu \mapsto - \mu$, gives rise to an isomorphism\footnote{\color{Cred2} We did not formally introduce isomorphisms of crossed modules, but in this case it just means that $\varphi$ satisfies obvious compatibilities.} of crossed modules, and applying $\varphi$ to the right edge of the sandglass sequence results in an identity butterfly.}
+		%(as in \cite[diagram after Proposition 5.1]{Noohi:0910.1818}), 
+		\end{lemmata}
+		
+		\begin{proof}
+		Using \ref{cor:CrossedIsSand}, we see that $-K\colon E_H \to F$ is a morphism of Lie algebroids because of $H = - \mleft[ \cdot, \cdot \mright]_E$ and $\rho_E \equiv 0$, and the canonical projection $\psi \colon A\coloneqq F\bowtie_{(\nabla, \zeta)} E \to F$ becomes a morphism of Lie algebroids, too, due to $\basicc = 0$ and $\zeta \equiv 0$. Observe that $(E_H, -K, F, \nabla)$ is obviously a crossed module of Lie algebroids by replacing $\mleft[ \cdot, \cdot \mright]_E$ with $H$ and $K$ with $-K$ in the equations of \ref{def:CrossedAlgoids}, making use of the fact that $(E, K, F, \nabla)$ is a crossed module. We {\color{Cred2}now have} a commuting diagram, {\color{Cred2}obtained} by adjusting the sandglass sequence \eqref{eq:TotalDiag},
+		\begin{equation*}
+			\begin{tikzcd}[column sep=small]
+			E \arrow[dd, "K", swap] \arrow[rd, "\hat\iota", hook] &  & E_H \arrow[ld, "\iota", swap, hook] \arrow[dd, "-K"]
+			\\
+			& A \arrow[rd, "\psi", swap, two heads] \arrow[dl, "\scD", two heads] & 
+			\\
+			F & & F
+			\end{tikzcd}
+		\end{equation*}
+		where the arrows are defined as in the discussion around sandglass sequences and \ref{thm:CanonEx}. Making use of the definition of $A$, we can calculate that
+		\begin{align*}
+		\mleft[ (X, \mu), \hat\iota(\nu) \mright]_A
+		&=
+		\mleft[ (X, \mu), (0,\nu) \mright]_A
+		=
+		\mleft( 0 , \mleft[ \mu, \nu \mright]_E + \nabla_X\nu \mright)
+		=
+		\hat\iota\mleft( \nabla_{K(\mu)}\nu + \nabla_X\nu \mright)
+		=
+		\hat\iota\mleft( \nabla_{\scD(X, \mu)}\nu \mright)~,
+		\\
+		\mleft[ (X, \mu), \iota(\nu) \mright]_A
+		&=
+		\mleft[ (X, \mu), (-K(\nu),\nu) \mright]_A
+		=
+		\iota\mleft( \mleft[ \mu, \nu \mright]_E + \nabla_X\nu + \nabla_{K(\nu)} \mu \mright)
+		=
+		\iota\mleft( \nabla_X\nu \mright)
+		=
+		\iota\mleft( \nabla_{\psi(X, \mu)}\nu \mright)
+		\end{align*}
+		for all $\nu \in \Gamma(E)=\Gamma(E_H)$ and $(X, \mu) \in \Gamma(A)$, where we repeatedly used \ref{cor:CrossedIsSand}. {\color{Cred2} Finally, we can change to the opposite sign in $(E_H, -K, F, \nabla)$, giving rise to an isomorphism of crossed modules between $(E_H, -K, F, \nabla)$ and $(E, K, F, \nabla)$: The vector bundle isomorphism $\varphi \colon E_H \to E$, $\mu \mapsto - \mu$, satisfies
+		\begin{align*}
+		\varphi\mleft( H(\mu, \nu) \mright)
+		&=
+		\mleft[ \mu, \nu \mright]_E
+		=
+		\mleft[ \varphi(\mu), \varphi(\nu) \mright]_E~,
+		\\
+		K \circ \varphi &= - K~,
+		\\
+		\nabla &= \varphi \circ \nabla \circ \varphi^{-1}~.
+		\end{align*}
+		Under this isomorphism the sandglass sequence turns into the following diagram
+		\begin{equation*}
+			\begin{tikzcd}[column sep=small]
+			E \arrow[dd, "K", swap] \arrow[rd, "\hat\iota", hook] &  & E \arrow[ld, "-\iota", swap, hook] \arrow[dd, "K"]
+			\\
+			& A \arrow[rd, "\psi", swap, two heads] \arrow[dl, "\scD", two heads] & 
+			\\
+			F & & F
+			\end{tikzcd}
+		\end{equation*}
+		This is precisely the notion and definition of an identity butterfly.}
+		%\footnote{If the reader wants to compare with \cite{Noohi:0910.1818}, then the notation translates as follows (left hand side is Noohi's notation, right hand side is our notation): $V_1 = E$, $V_0 = F$, $V_1 \oplus V_0 = F\bowtie_{(\nabla, 0)} E$, $\partial = K$, $\kappa = -\iota$, $\rho = \scD$, $\iota = \hat \iota$, $\sigma = \psi$, $[k, l] = \mleft[ \mu, \nu \mright]_E$, $[x, y] = [X, Y]_F$, and $[x, l] = \nabla_X \mu$.}}
+		\end{proof}
+		
+		We see that{\color{Cred2},} in the context of crossed modules, sandglass sequences are {\color{Cred2}identity butterflies, in particular also a splittable butterfly (since we only consider split sandglass sequences in this paper). As argued in \cite[\S 4.5]{Aldrovandi:0808.3627}, a butterfly which is split is a strict morphism, which may be seen as a justification for why we speak of strict $K$-adjustments once $\rmd^{\nabla^\zeta} \zeta = 0$.}
+		
+		
+		Let us {\color{Cred2} now} conclude this paper by {\color{Cred2}revisiting} the {\color{Cred2}existence} of a Lie group structure on a manifold $M$ (which is a special consequence of \textbf{Flat algebroid i)} of the introduction). For this{\color{Cred2},} recall the definition of crossed modules of Lie groupoids: 
+		
+		\begin{definitions}{Crossed modules of Lie groupoids}{CrossedLieGroupoids}
+		\tcbsubtitle[before skip=\baselineskip]{\cite[Definition 1.2, but we dropped the condition of $\Psi(\scG)$ being a closed submanifold because we will not discuss smoothness of maps defined on a quotient here]{androulidakis2005crossed}}
+		\color{Cred}Let $\scG \to M$ be a Lie group bundle over a smooth manifold $M$, ${\color{Cred2}\Xi}$ a Lie groupoid over $M$, $\Psi\colon \scG \to {\color{Cred2}\Xi}$ a Lie groupoid morphism, and $\Phi\colon {\color{Cred2}\Xi} \to {{\rm Aut}}(\scG)$ a ${\color{Cred2}\Xi}$-representation on $\scG$, where ${{\rm Aut}}(\scG)$ is the Lie groupoid of automorphisms of $\scG$ covering diffeomorphisms of $M$. Then we call the quadruple $(\scG, \Psi, {\color{Cred2}\Xi}, \Phi)$ a \textit{crossed module of Lie groupoids} if the following holds:
+			\begin{align*}
+			\Psi(\Phi_h (g)) &= h ~ \Psi(g) ~ h^{-1}~,\\
+			\Phi_{\Psi(g)}(g') &= gg'g^{-1} 
+			\end{align*}
+		for all $g, g' \in \scG$ over the same base point and $h \in {\color{Cred2}\Xi}$ whose source {\color{Cred2}coincides} with the base point of $g$. We will also say that this is a \textit{crossed module between $\scG$ and ${\color{Cred2}\Xi}$}.
+		\end{definitions}
+		
+		This integrates \ref{def:CrossedAlgoids} and allows {\color{Cred2}us} to integrate \ref{cor:CrossedIsSand}.
+		
+		\begin{lemmata}{{\color{Cred2}Equivalence} of crossed modules {\color{Cred2}with certain Cartan connections}}{ObstrLieGroupoidCrossed}
+		\color{Cred}Let $M$ be a smooth manifold, $\scG \to M$ a Lie group bundle whose fibres are connected and simply connected, and let ${\color{Cred2}\Xi}$ be a Lie groupoid over $M$ with connected and simply connected source\footnote{\color{Cred}We define the Lie algebroid of a Lie groupoid via the vertical structure of the source arrow.} fibres. Then there is a crossed module between $\scG$ and ${\color{Cred2}\Xi}$ if and only if there is a \color{Cred}Lie algebroid morphism $K\colon \frg \to F$ and a flat Cartan $K$-connection $\nabla$ with vanishing basic connection, where $\frg$ is the LAB of $\scG$ and $F$ the Lie algebroid of ${\color{Cred2}\Xi}$.
+		\end{lemmata}
+		
+		\begin{proof}
+		The proof will just consist of standard arguments of integrability in the $\Leftarrow$-direction. For this we will use Lie's Second Theorem, which also holds on the level of Lie groupoids; see{\color{Cred2},} for example{\color{Cred2},} \cite{Mackenzie:9712012, Moerdijk:0006042}. First of all, by \ref{cor:CrossedIsSand} we know that $(\frg, K, F, \nabla)$ is a crossed module of Lie algebroids. Now we integrate in the following way:
+		\begin{itemize}
+			\item View $\nabla$ as a morphism of Lie algebroids $F \to \scD_{{\rm Der}}(\frg)$ with values in the Lie algebroid of Lie bracket derivations of $\frg$. Then there is a unique morphism of Lie groupoids $\Phi \colon {\color{Cred2}\Xi} \to {\rm Aut}(\scG)$ integrating $\nabla$.
+			\item Similarly, there is a unique Lie groupoid morphism $\Psi$ integrating $K$.
+			\item Making use of the uniqueness and integrating the last two equations in \ref{def:CrossedAlgoids} in an ordinary way now shows that $(\scG, \Psi, {\color{Cred2}\Xi}, \Phi)$ is a crossed module of Lie groupoids; for the unfamiliar reader: The needed adjoint formulas for the Lie bracket essentially also hold for Lie groupoids but require some explanation via frameworks like bisections{\color{Cred2};} see{\color{Cred2},} for example{\color{Cred2},} \cite[\S 3.7]{0521499283}.
+		\end{itemize}
+		The other direction just follows by differentiation and by \ref{cor:CrossedIsSand}.
+		\end{proof}
+		
+		Given a smooth, compact, connected and simply connected manifold $M$, we {\color{Cred2}now have} a cooking recipe for {\color{Cred2}for constructing a} crossed module between $M${\color{Cred2},} as a Lie group{\color{Cred2},} and another connected and simply connected Lie group $H$:
+		\begin{enumerate}
+			\item First, $M$ has a Lie group structure if and only if it admits a flat Cartan connection (here: the ``classical'' notion).
+			\item Now proceed as in \ref{lem:ObstrLieGroupoidCrossed}, setting $\scG = G$ and ${\color{Cred2}\Xi} = H$.
+		\end{enumerate}
+		
+		However, this requires quite a lot of data. In the context of this paper the {\color{Cred2} ``classical setup'' as discussed in the introduction around \textbf{Flat algebroid i)} may be more natural to study; that is, let us look at the special case of $E = \rmT M$ and flat Cartan $K$-connections. We will see that the existence of such flat Cartan $K$-connections is also equivalent to the existence of a Lie group structure on $M$.}
+		
+		\begin{remarks}[coltext=Cred2]{\color{Cred2}Transitivity and local triviality}{TransOfF}
+		In the following $K$ will be a morphism of Lie algebroids $\rmT M \to F$. That $K$ is a morphism implies that $K$ is a right inverse of $\rho_F$; thus, $K$ is injective and $F$ transitive, so that a structural isotropy Lie algebra $\fri$ of $F$ is defined as the structural Lie algebra of the kernel ${\rm Ker}(\rho_F)$ of $\rho_F$. In fact, following, e.g., \cite[\S 1.3]{0521499283}, $K$ splits the following short exact sequence of Lie algebroids
+		\begin{equation*}
+			\begin{tikzcd}
+				{\rm Ker}(\rho_F) \arrow[r, hook]& F \arrow[r, "\rho_F"', two heads] & \rmT M \arrow[l, "K"', bend right] ~ ,
+			\end{tikzcd}
+		\end{equation*}
+		so that $F \cong \rmT M \ltimes_{(\nabla^K, 0)} {\rm Ker}(\rho_F)$, where $\nabla^K$ is the induced connection on ${\rm Ker}(\rho_F)$, which is flat due to the fact that $K$ is a Lie algebroid morphism (recall \ref{sec:basics}). Furthermore, if $M$ is simply connected, then $\nabla^K$ induces a global parallel frame on ${\rm Ker}(\rho_F)$, implying that ${\rm Ker}(\rho_F) \cong M \times\fri$ as LABs and that $\nabla^K$ becomes the canonical flat connection $\nabla^0$ of this trivialisation, that is, $F \cong \rmT M \times \fri$ is a trivial Lie algebroid structure under this isomorphism with bracket
+		\begin{equation*}
+			\mleft[ (X, \mu), (Y, \nu) \mright]_F
+			=
+			\mleft(
+				\mleft[X, Y\mright]_{\rmT M} ~ , ~
+				\mleft[ \mu, \nu \mright]_\fri
+					+ \nabla^0_X \nu
+					- \nabla^0_Y \mu
+			\mright)
+		\end{equation*}
+		for all $X, Y \in \frX(M)$ and $\mu, \nu \in \Gamma(M \times \fri)$, while its anchor is just the canonical projection to $\rmT M$.
+		\end{remarks}
+		
+		\begin{theorems}{\color{Cred2} Lie group structures and flat Cartan $K$-connections}{ObstrCrossedModules}
+		Let $M$ be a smooth, compact, connected and simply connected manifold, $F\to M$ a Lie algebroid, and $K\colon \rmT M \to F$ a morphism of Lie algebroids, {\color{Cred2}which implies that $F$ has to be the trivial Lie algebroid $\rmT M \times \fri$ as in \ref{rem:TransOfF}, with $\fri$ the structural isotropy Lie algebra of $F$. Then $\rmT M$ admits a flat Cartan $K$-connection $\nabla$ if and only if $M$ admits a Lie group structure $G$. In this case, $G$ integrates the Lie algebra $\frg$ of $\basicc$-parallel sections of $\basicc$ on $\rmT M$, and the $\basicc$-parallel sections of $\basicc$ on $F$ form a Lie algebra extension $\frh$ of $\fri$ by $\frg$:
+		\begin{equation*}
+		\begin{tikzcd}
+			\frg \arrow[r, hook, "K"]& \frh \arrow[r, two heads] & \fri ~ ,
+		\end{tikzcd}
+		\end{equation*}
+		where the first arrow is given by restricting $K$ to $\frg$.
+		If we additionally have $\nabla_\xi = 0$ for all $\xi\in \Gamma(F)$ with $\rho_F(\xi)=0$ (i.e.\ $\xi \in \Gamma(M \times \fri)$, canonically interpreted as an element of $\Gamma(F)$), then $\frh$ is the direct product of Lie algebras $\fri \oplus \frg$.}
+		%
+		%If $\rmT M$ admits a flat Cartan $K$-connection $\nabla$, then $M$ is diffeomorphic to a Lie group $G$ and there is a crossed module of connected and simply connected Lie groups $(G, \Psi, H, \Phi)$ as in \ref{def:CrossedLieGroupoids} for which $G$ integrates {\color{Cred2} the Lie algebra of $\basicc$-parallel sections} of $\basicc$ on $\rmT M$, $H$ integrates {\color{Cred2} the Lie algebra of $\basicc$-parallel sections} of $\basicc$ on $F$, $K$ and $\nabla$ restrict to these Lie algebras, and $\Psi$ and $\Phi$ are integrals of $K$ and $\nabla$, respectively.
+		%
+		%Furthermore, if we additionally have $\nabla_\xi = 0$ for all $\xi\in \Gamma(F)$ with $\rho_F(\xi)=0$, then $H$ sits in a short exact sequence of Lie groups
+		%\begin{equation*}
+			%\begin{tikzcd}
+				%I \arrow[r, hook]& H \arrow[r, two heads] & G ~ ,
+			%\end{tikzcd}
+		%\end{equation*}
+		%where $I$ is the connected and simply connected Lie group integrating the structural isotropy Lie algebra of $F$; moreover, $\Psi$ splits this sequence inducing an isomorphism of Lie groups $H \cong G \ltimes I$ (semidirect product).
+		\end{theorems}
+		
+		\begin{remarks}[coltext=Cred2]{\color{Cred2}The corresponding crossed module}{WhereIsTheCrossedModule}
+		In particular, \ref{cor:CrossedIsSand} implies that $(\frg, K, \frh, \nabla)$ is a crossed module (of Lie algebras). By \ref{lem:ObstrLieGroupoidCrossed} we have a corresponding crossed module (of connected and simply connected Lie groups) $(G, \Psi, H, \Phi)$. However, the Lie algebra $\fri$ is trivially also a crossed module $(\{0\}, 0, \fri, 0)$, and now observe that this crossed module is canonically strictly quasi-isomorphic to $(\frg, K, \frh, \nabla)$ in the sense of \cite[Definition 2.5, 2.6, 2.7]{Noohi:0910.1818}: The strict quasi-isomorphism consists of the maps $\frg \to \{0\}$ and $\frh \twoheadrightarrow \fri$, where the latter is by the short exact sequence of Lie algebroids, and this describes a quasi-isomorphism because it satisfies the obvious compatibility conditions plus the fact that the kernel of $K$ is trivial and the cokernel of $K$ is $\fri$. That is, $(\frg, K, \frh, \nabla)$ is equivalent to $\fri$.
+		
+		Now recall that the short exact sequence of Lie algebras can be integrated\footnote{\color{Cred2}For the unfamiliar reader, a very short sketch: This can be shown by succeeding use of Lie's Second Theorem while exactness follows by looking at the associated long exact sequence of homotopies of the right arrow and making use of the simply connectedness.} to a short exact sequence of the connected and simply connected Lie groups, i.e.\
+		\begin{equation*}
+		\begin{tikzcd}
+			G \arrow[r, hook, "\Psi"]& H \arrow[r, two heads] & I ~ .
+		\end{tikzcd}
+		\end{equation*}
+		In particular, $\Psi(G)$ is simply connected, and it is normal and closed in $H$ as the kernel of $H \twoheadrightarrow I$, while $\Psi$ is injective. As for the crossed module of Lie algebras one can now argue that the crossed module $(G, \Psi, H, \Phi)$ is equivalent to the Lie group $H/\Psi(G) \cong I$.
+		\end{remarks}
+		
+		\begin{proof}[Proof of \ref{thm:ObstrCrossedModules}]
+		{\color{Cred2} Let us first show the ``$\Rightarrow$''-direction, that is, the structure of $G$.}
+		
+		\textbf{Step I.a: The Lie group structure $G$ on $M$.} Given a flat Cartan $K$-connection $\nabla${\color{Cred2},} we choose the trivial primitive $\zeta \equiv 0$ for it such that $(\nabla, \zeta \equiv 0)$ becomes a strict $K$-adjustment, and by \ref{prop:RevisitObstrActAlgoid} $t_{\basicc}$ with $\nabla t_{\basicc} = 0$ gives rise to a BLA structure on $\rmT M$ which is in fact an LAB (\ref{lem:BLALAB}). {\color{Cred2}Since} $t_{\basicc} = - t_{\nabla_K}${\color{Cred2},} there is also an LAB structure associated to $t_{\nabla_K}$.
+		
+		Due to the vanishing basic curvature $\basiccu = 0${\color{Cred2},} we know that both $\basicc$ are flat{\color{Cred2};} in particular{\color{Cred2},} we have a flat $\rmT M$-connection $\basicc$ on $\rmT M$, and due to the simpl{\color{Cred2}e} connectedness we have a global parallel frame $(e_i)_{i=1, \dots, \mathrm{dim}(M)}$ with $\basicc e_i = 0$, trivialising $\rmT M \cong M \times \frg$ as {\color{Cred2}a} vector bundle for some vector space $\frg$ so that $(e_i)_i$ is the canonical frame of constant sections. Recall the first argument in \ref{rem:PossibleChoiceOfZetaKK}{\color{Cred2}:} $\basicc$ (on $\rmT M$) is in this case a flat Cartan connection on $\rmT M$, inducing the Lie group structure $G$ {\color{Cred2}with Lie algebra $\frg$ by applying the classical statement to $\basicc$;}
+		%In more detail: By \ref{thm:ActionAlgebroidStructure}, $\rmT M$ is a $K$-twisted action Lie algebroid whose strict LAB $\rmT M_H$ is indeed w.r.t.\ $H = t_{\basicc}$, but observe that we can rewrite the $K$-twisted action Lie algebroid structure as in
+		%\begin{equation*}
+		%[\mu, \nu]_{\rmT M} 
+		%=
+		%t_{\basicc}(\mu, \nu) + \nabla_{K(\mu)} \nu - \nabla_{K(\nu)}\mu
+		%=
+		%t_{\nabla_K}(\mu, \nu) + \basicc_{\mu} \nu - \basicc_{\nu}\mu
+		%\end{equation*}
+		%for all $\mu ,\nu \in \frX(M)$, so that
+		%\begin{equation}\label{eq:TMaLAB}
+		%[e_i, e_j]_{\rmT M} 
+		%=
+		%t_{\nabla_K}(e_i, e_j)
+		%=
+		%\sum_{i,j,k}C^k_{ij} e_k
+		%\end{equation}
+		%for subordinate LAB-structure functions $C^k_{ij} \in C^\infty(M)$. By \ref{prop:HConstantWRTthebasicConn} it also holds that $\basicc t_{\basicc} = - \basicc t_{\nabla_K}= 0$, in particular, since $M$ is connected, $C^k_{ij}$ are constant and $\frg$ is henceforth the structural Lie algebra of the LAB structure induced by $t_{\nabla_K}$ (because $(e_i)$ is not only a finite-dimensional subspace of $\frX(M)$ but also a Lie subalgebra such that its associated trivialisation is also a trivialisation of $\rmT M$ viewed as LAB $\rmT M_H$). With $G$ we now denote the unique connected and simply connected Lie group integrating $\frg$.
+		%
+		%Now, the isomorphism $\rmT M \cong M \times \frg$ followed by the canonical projection to $\frg$ defines a 1-form $\omega$ with values in $\frg$ which is Maurer-Cartan, that is,
+		%\begin{equation*}
+		%\rmd \omega 
+			%+ \frac{1}{2} \mleft[ \omega \stackrel{\wedge}{,} \omega \mright]_\frg
+		%\cong
+		%\rmd^{\basicc} \omega 
+			%+ \frac{1}{2} t_{\nabla_K}\mleft( \omega \stackrel{\wedge}{,} \omega \mright)
+		%=
+		%0~,
+		%\end{equation*}
+		this follows as in \cite[\color{Cred2} Corollary in \S 3.1]{Blaom:0404313}, where one {\color{Cred2}observes that} $\frg$ {\color{Cred2} is a Lie algebra by restricting $\mleft[ \cdot, \cdot \mright]_{\rmT M}$ to constant sections.\footnote{{\color{Cred2}Recall the discussion around \ref{prop:RevisitObstrActAlgoid}: By \cite[Theorem in \S 4.5]{Blaom:0509071}, alternatively by Equation \eqref{eq:FlatTwistedBracket}, the Lie algebra structure is given by $t_{\nabla_K} = - t_{\basicc}$, which describes an LAB by \ref{cor:RevisitObstrActAlgoid}. By \ref{prop:HConstantWRTthebasicConn} the coordinate expressions of $t_{\nabla_K}$ w.r.t.\ $(e_i)$ are the structure constants of $\frg$.}}} As in \cite[\color{Cred2} \S 3.1]{Blaom:0404313}, it {\color{Cred2}now follows} that $M$ is diffeomorphic to $G$ (for example by \cite[\S 3, Theorem 8.7]{SharpeLieGroupStructure}).
+		
+		{\color{Cred2}\textbf{Step I.b: The flat Cartan $K$-connection given $G$:} Given $G$ as a Lie group structure on $M$ and any morphism $K \colon \rmT M \to F$, we will make use of \ref{rem:TransOfF}, that is, due to what we reiterated in the introduction: The existence of a Lie group structure on $M$ also implies that there is a flat Cartan ${\rm id}_{\rmT M}$-connection $\nabla^{\rm MC}$ on $\rmT M$; MC stands for Maurer-Cartan. Then define $\nabla$ as an $F\cong \rmT M \times \fri$-connection by 
+		\begin{equation*}
+		\nabla_{(\nu, \xi)} \mu \coloneqq \nabla^{\rm MC}_\nu \mu
+		\end{equation*}
+		for all $\mu \in \frX(M)$ and $(\nu, \xi) \in \Gamma( \rmT M \times \fri)$. Since the $\rmT M$-component of the bracket in $F$ is given by the bracket of vector fields on $M$ (\ref{rem:TransOfF}), it follows quickly that the curvature of $\nabla$ is given by the curvature of $\nabla^{\rm MC}$, which implies that $\nabla$ is flat. Under $F \cong \rmT M \times \fri$ the morphism $K$ is given by $K(\nu) = (\nu, 0)$, and thence the basic $K$-connection on $F$ is given by
+		\begin{equation*}
+		\basicc_\mu (\nu, \xi)
+		=
+		\mleft(
+			\mleft[ \mu, \nu \mright]_{\rmT M}
+			+ \nabla^{\rm MC}_\nu \mu
+			~,
+			\nabla^0_\mu \xi
+		\mright)
+		=
+		\mleft(
+			\mleft(\nabla^{\rm MC}\mright)^{\rm bas}_\mu \nu
+			~,
+			\nabla^0_\mu \xi
+		\mright)~,
+		\end{equation*}
+		where we used \ref{rem:TransOfF} to calculate the bracket in $F$, and $\mleft(\nabla^{\rm MC}\mright)^{\rm bas}$ denotes the basic ${\rm id}_{\rmT M}$-connection of $\nabla^{\rm MC}$. Therefore
+		\begin{equation*}
+		\nabla_{\basicc_\mu (\nu, \xi)}
+		=
+		\nabla_{\mleft(\mleft(\nabla^{\rm MC}\mright)^{\rm bas}_\mu \nu, 0 \mright)}
+			+ \nabla_{\mleft( 0, \nabla^0_\mu \xi \mright)}
+		=
+		\nabla^{\rm MC}_{\mleft(\nabla^{\rm MC}\mright)^{\rm bas}_\mu \nu}~,
+		\end{equation*}
+		so that it is now short and straightforward to calculate that $\nabla$ is not only flat but also a Cartan $K$-connection because $\nabla^{\rm MC}$ is a Cartan ${\rm id}_{\rmT M}$-connection.
+		}
+		
+		
+		\textbf{Step II.a: The other Lie algebra $\frh$.} Now, recall that there is also the basic connection $\basicc$ on $F$ which is also flat as a vector bundle connection. Thus, fix another global parallel frame $(f_\alpha)_{\alpha = 1, \dots, {{\rm rk}}(F)}$ with $\basicc f_\alpha = 0$ trivialising $F \cong M \times \frh$ for a vector space $\frh$. In fact, since $K$ is injective (\ref{rem:TransOfF}), we construct the frame $(f_\alpha)$ as follows: Recall that $K \circ \basicc = \basicc \circ K${\color{Cred2};} in particular{\color{Cred2},} $(K(e_i))_i$ is a global subframe of $F$ parallel to $\basicc$. Thus, extend $(K(e_i))$ to a global parallel frame $(f_\alpha)$ of $F$, and observe {\color{Cred2}that the} parallelity of $f_\alpha$ and the definition of $\basicc$ impl{\color{Cred2}y}
+		\begin{equation*}
+		K\mleft( \nabla_{f_\alpha} \mu \mright)
+		=
+		\mleft[ f_\alpha, K(\mu) \mright]_F
+		\end{equation*}
+		for all $\mu \in \frX(M)${\color{Cred2};} in particular{\color{Cred2},} we get
+		\begin{align*}
+			\basicc_\mu \mleft(\mleft[ f_\alpha, f_\beta \mright]_F\mright)
+			&=
+			\mleft[ K(\mu), \mleft[ f_\alpha, f_\beta \mright]_F \mright]_F
+				+ K\mleft( \nabla_{\mleft[ f_\alpha, f_\beta \mright]_F} \mu \mright)
+			\\
+			&=
+			\mleft[ K(\mu), \mleft[ f_\alpha, f_\beta \mright]_F \mright]_F
+				+ K\mleft( \mleft( \nabla_{f_\alpha}\nabla_{f_\beta} - \nabla_{f_\beta} \nabla_{f_\alpha} \mright) \mu \mright)
+			\\
+			&=
+			\mleft[ K(\mu), \mleft[ f_\alpha, f_\beta \mright]_F \mright]_F
+				+ \mleft[ f_\alpha, \mleft[ f_\beta, K\mleft(  \mu \mright) \mright]_F\mright]_F
+				- \mleft[ f_\beta, \mleft[ f_\alpha, K\mleft(  \mu \mright) \mright]_F\mright]_F
+			\\
+			&=
+			0~,
+		\end{align*}
+		where we used the Jacobi identity of $\mleft[ \cdot, \cdot \mright]_F$ and the flatness of $\nabla$; that is, {\color{Cred2}as} above, the frame of constant sections is a finite-dimensional Lie subalgebra of $\Gamma(F)${\color{Cred2},} implying that $\frh$ is a Lie algebra associated to it. By construction, $K$ restricts to an injective Lie algebra morphism $\frg \to \frh$, and we define $H$ as the connected and simply connected Lie group integrating $\frh$.
+		
+		\textbf{Step II.b: Structure of {\color{Cred2}$\frh$}.} {\color{Cred2} As argued in \ref{rem:TransOfF}, $F$ is isomorphic to the trivial Lie algebroid $\rmT M \times \fri$. Under this isomorphism, $K$ is the canonical embedding $\mu \mapsto (\mu, 0)$, and we can characterise $\frh$ under this isomorphism by calculating $\basicc$ on $F \cong \rmT M \times \fri$: First of all, $\nabla$ decomposes as an $F$-connection on $\rmT M$ as in
+		\begin{equation*}
+		\nabla_{(\nu, \xi)} \mu
+		=
+		\nabla_{(\nu, 0)} \mu
+			+ \nabla_{(0, \xi)} \mu
+		\eqqcolon
+		\nabla^{\rmT M}_\nu \mu
+			+ \nabla^\fri_\xi \mu
+		\end{equation*}
+		for all $\mu \in \frX(M)$ and $(\nu, \xi) \in \Gamma(\rmT M \times \fri)$, and thus
+		\begin{equation}\label{eq:basicconnOnTMi}
+		\basicc_\mu (\nu, \xi)
+		=
+		%\mleft( 
+			%\mleft[ \mu, \nu \mright]_{\rmT M}
+			%+ \nabla^{\rmT M}_\nu \mu
+			%+ \nabla^\fri_\xi \mu,
+			%\nabla^0_\mu \xi 
+		%\mright)
+		%=
+		\mleft( 
+			\mleft[ \mu, \nu \mright]_{\rmT M}
+			+ \nabla_{K(\nu)} \mu
+			+ \nabla^\fri_\xi \mu,
+			\nabla^0_\mu \xi 
+		\mright)
+		=
+		\mleft( 
+			\basicc_\mu \nu
+			+ \nabla^\fri_\xi \mu,
+			\nabla^0_\mu \xi 
+		\mright)
+		\end{equation}
+		using \ref{rem:TransOfF}, where we used $K(\nu) = (\nu, 0)$ to write $\nabla^{\rmT M}_\nu \mu = \nabla_{(\nu,0)} \mu = \nabla_{K(\nu)} \mu$. This expression implies that $\frh$ consists of those sections $(\nu, \xi)$ for which $\xi$ is constant (and thus can be viewed as an element of $\fri$) and $\basicc_\mu \nu =- \nabla^\fri_\xi \mu$ for all $\mu \in \frX(M)$. Then the canonical projection $\pi_\fri \colon \frh \to \fri$, $(\nu, \xi) \mapsto \xi$, is a Lie algebra morphism,
+		\begin{equation*}
+		\pi_\fri\mleft( \mleft[ (\nu, \xi), (\nu', \xi') \mright]_\frh \mright)
+		=
+		\pi_\fri\bigl( \mleft[ \nu, \nu' \mright]_{\rmT M}, \mleft[ \xi, \xi' \mright]_\fri \bigr)
+		=
+		\mleft[ \xi, \xi' \mright]_\fri
+		=
+		\mleft[ \pi_\fri(\nu,\xi), \pi_\fri(\nu',\xi') \mright]_\fri
+		\end{equation*}
+		for all $\basicc$-parallel $(\nu, \xi), (\nu', \xi') \in \Gamma(\rmT M\times \fri)$ (i.e.\ elements of $\frh$; in particular, $\nabla^0 \xi = \nabla^0 \xi' = 0$). The kernel of $\pi_\fri$ consists of those elements $(\nu, \xi)$ of $\frh$ for which $\xi= 0$ and therefore also $\basicc_\mu \nu = 0$ for all $\mu \in \frX(M)$, but this implies that the kernel of $\pi_\fri$ is the image of $\frg$ under $K$. Since ${\rm dim}(\frg) = {\rm dim}(M)$ and ${\rm dim}(\frh) = {\rm rk}(F) = {\rm dim}(M) + {\rm dim}(\fri)$ by construction, the dimension of the image of $\pi_\fri$ is ${\rm dim}(\fri)$ so that $\pi_\fri$ is surjective. As argued earlier, $K$ is an injective Lie algebra morphism $\frg \to \frh$, and thus we have the following short exact sequence of Lie algebras:
+		\begin{equation*}
+			\begin{tikzcd}
+				\frg \arrow[r, hook, "K"]& \frh \arrow[r,"\pi_\fri", two heads] & \fri ~ .
+			\end{tikzcd}
+		\end{equation*}
+		
+		
+		\textbf{Step II.c: $\frh$ as direct sum of Lie algebras under a special condition.} Now assume that $\nabla^\fri = 0$. By Equation \eqref{eq:basicconnOnTMi} we get
+		\begin{equation*}
+		\basicc_\mu (0, \xi)
+		=
+		0
+		\end{equation*}
+		for all $\mu \in \frX(M)$ and constant $\xi \in \Gamma(M \times \fri)$. This implies that the canonical splitting of $\pi_\fri$ has values in $\frh$, that is, it is a well-defined map $\chi\colon \fri \to \frh$, $\xi \mapsto (0, \xi)$. In a fashion similar to that for $\pi_\fri$, one can quickly show that $\chi$ is a Lie algebra morphism, and thus $\frh \cong \fri \ltimes \frg$, the semidirect product of Lie algebras. In fact, it is a direct product: Either observe directly that the mixed terms vanish,
+		\begin{equation*}
+			\mleft[\chi(\xi), K(\nu)\mright]_\frh
+			=
+			\mleft[(0,\xi), (\nu,0)\mright]_\frh
+			=
+			\mleft(0, - \nabla^0_\nu \xi\mright)
+			=
+			0~,
+		\end{equation*}
+		or alternatively note that the retro-splitting\footnote{\color{Cred2}For the unfamiliar reader, recall the discussion around Equation \eqref{eq:defOfRetro}.} $\hat\chi\colon \frh \to \frg$ of $\chi$ is the canonical projection $\fri \ltimes \frg \to \frg$, that is, it is the anchor $\rho_F$ restricted to $\frh$, so that the opposite sequence induced by $\chi$ is also a short exact sequence of Lie algebras,
+		\begin{equation*}
+			\begin{tikzcd}
+				\fri \arrow[r, hook, "\chi"]& \frh \arrow[r,"\rho_F", two heads] & \frg ~ .
+			\end{tikzcd}
+		\end{equation*}
+		That is, we have two opposed sequences of Lie algebras splitting each other, which implies that $\frh$ is the direct product $\fri \oplus \frg$ of Lie algebras.}
+		%
+		%Due to the transitivity of $F$, the kernel of $\rho_F$ is an LAB which we denote by $L$ with structural Lie algebra $\fri$, and $K$ splits the sequence
+		%\begin{equation}\label{eq:LFTM}
+			%\begin{tikzcd}
+				%L \arrow[r, hook]& F \arrow[r,"\rho_F", two heads] & \rmT M ~ ,
+			%\end{tikzcd}
+		%\end{equation}
+		%in particular, $F \cong \rmT M \oplus L$ as anchored vector bundle. Assume for now that $\nabla_\xi \mu = 0$ for all $\xi\in \Gamma(L)$. In this case we will be able to prove that $\basicc$ not only preserves the $\rmT M$-factor (which is due to $K \circ \basicc = \basicc \circ K$) but also the factor in $L$; for this we will actually also make use of the fact that $\nabla$ has now a global parallel frame $(\eta_i)_{i=1, \dots, \mathrm{dim}(M)}$, too, which is possible by the extra assumption: Given a splitting $F \cong \rmT M \oplus L$, $\nabla$ is just an ordinary flat $\rmT M$-connection giving rise to $(\eta_i)$ because the splitting preserves the anchors and $[\mu, \nu]_F \cong \mleft([\mu, \nu]_{\rmT M},0\mright)$ for all $\mu,\nu \in \frX(M)$ (recall Equation \eqref{eq:MackAlgebroid}); in other words, the parallel frame is inherited by the flatness of $\nabla_K$. This implies,
+		%\begin{equation*}
+		%\rho_F\mleft( \basicc_{\eta_i} \xi\mright)
+		%=
+		%\rho_F\mleft( \mleft[ K(\eta_i), \xi \mright]_F + K\mleft(\nabla_{\xi} \eta_i\mright) \mright)
+		%=
+		%0
+		%\end{equation*}
+		%for all $\xi \in \Gamma(L)$, therefore $\basicc$ restricts to $L$ making use of the fact that $\mu \mapsto \basicc_{\mu}$ is tensorial and $(\eta_i)$ is a global frame. In this case we can construct $(f_\alpha)$ by extending $(K(e_i))$ by adding a parallel frame of $L$. As above, $(f_\alpha)$ describes a finite-dimensional Lie algebra $\frh$, but since $L$ as the kernel of $\rho_F$ is an ideal in $F$ the part of the parallel frame in $L$ describes an ideal of $\frh$ which is isomorphic to $\fri$. We can extend Equation \eqref{eq:LFTM} to sections and then restrict to constant sections which is possible due to $\rho_F \circ K = \mathrm{id}_{\rmT M}$, i.e.\ $\rho_F$ now sends constant sections to constant sections by this definition of $(f_\alpha)$, resulting into a short exact sequence of Lie algebras,
+		%\begin{equation}\label{eq:ShortExactLiealgebras}
+			%\begin{tikzcd}
+				%\fri \arrow[r, hook, "\iota"]& \frh \arrow[r,"\rho_F", two heads] & \frg ~ .
+			%\end{tikzcd}
+		%\end{equation}
+		%Again, by construction $K$ restricts to a morphism of Lie algebras $\frg \to \frh$, but now also splits this sequence. Denote by $I$ and $H$ the unique connected and simply connected Lie group integrating $\fri$ and $\frh$, respectively. It is now a well-known fact that this split short exact sequence of Lie algebras integrates to the proposed short exact sequence of the corresponding connected and simply connected Lie groups, and integration of $K$ gives a splitting $\Psi$, casting $H$ into the form of a semidirect product $G \ltimes I$. 
+		%
+		%\textbf{Step III: The crossed module.} Now back to the general situation, \textbf{dropping} the assumption that $\nabla_\xi \mu = 0$ for all $\xi\in \Gamma(L)$. First of all, observe that w.r.t.\ the constant frame $(e_i)_i$ (that is, on $\frg$) $\basicc e_i = 0$ and Equation \eqref{eq:TMaLAB} imply
+		%\begin{equation*}
+		%\nabla_{K(\mu)} \nu 
+		%= \mleft[ \mu, \nu \mright]_{\rmT M}
+		%= \mleft[ \mu, \nu \mright]_{\frg}
+		%\end{equation*}
+		%for all constant $\mu, \nu \in \frX(M)$. In the same manner, w.r.t.\ constant sections, that is, w.r.t.\ $\frg$ and $\frh$ we have due to $\basicc f_\alpha = 0$,
+		%\begin{equation*}
+		%K\mleft( \nabla_X \mu \mright)
+		%=
+		%\mleft[ X, K(\mu) \mright]_F
+		%=
+		%\mleft[ X, K(\mu) \mright]_\frh
+		%\end{equation*}
+		%for all constant $\mu \in \frX(M)$ and constant $X \in \Gamma(F)$, because $K$ maps constant sections to constant sections. Last, again w.r.t.\ constant sections, $\basiccu = 0$ restricts to $\nabla \mleft[ \cdot, \cdot \mright]_{\rmT M}=0$, and
+		%\begin{align*}
+		%\basicc_\mu \nabla_X \nu
+		%&=
+		%\mleft[ \mu, \nabla_X \nu \mright]_{\rmT M}
+			%+ \nabla_{K\mleft( \nabla_X \nu \mright)} \mu
+		%\\
+		%&=
+		%\mleft[ \mu, \nabla_X \nu \mright]_{\rmT M}
+			%+ \nabla_{\mleft[ X, K(\nu) \mright]_F} \mu
+		%\\
+		%&=
+		%\mleft[ \mu, \nabla_X \nu \mright]_{\rmT M}
+			%+ \nabla_X \nabla_{K(\nu)} \mu
+			%- \nabla_{K(\nu)} \nabla_X \mu
+		%\\
+		%&=
+		%\mleft[ \mu, \nabla_X \nu \mright]_{\rmT M}
+			%+ \nabla_X \mleft( \mleft[ \nu, \mu \mright]_{\rmT M} \mright)
+			%- \mleft[ \nu, \nabla_X \mu \mright]_{\rmT M}
+		%\\
+		%&=
+		%0~,
+		%\end{align*}
+		%where we used the constancy of the sections w.r.t.\ $\basicc$, flatness of $\nabla$, and $\nabla \mleft[ \cdot, \cdot \mright]_{\rmT M} = 0$. That is, $\nabla$ maps constant sections to constant sections, and thus restricts to an $\frh$-connection on $\frg$ with $\nabla \mleft[ \cdot, \cdot \mright]_{\frg} = 0$. By using \ref{lem:ObstrLieGroupoidCrossed} the proof is finished because we already argued that $K$ restricts to a Lie algebra morphism $\frg \to \frh$ so that we have everything to conclude the proof.
+		\end{proof}
+		
+		\begin{remarks}{What parallel frame to take?}{ParallelFrames}
+		\color{Cred}In contrast to ``classical'' approaches{\color{Cred2},} we took a parallel frame of $\basicc$ (on $\rmT M$) instead of $\nabla$, which allowed us to avoid discussing parallel frames for algebroid connections; this is not in contradiction to ``classical'' approaches{\color{Cred2};} recall the first argument in \ref{rem:PossibleChoiceOfZetaKK}: For the {\color{Cred2}existence} of a Lie group structure on $M$ one needs a flat Cartan connection $\nabla$, in particular $F = \rmT M$ and $K = \mathrm{id}_{\rmT M}$. This recovers a symmetry: $\mleft(\basicc\mright)^{{\rm bas}} = \nabla${\color{Cred2};} furthermore, $\basicc$ is flat for Cartan connections, and since one assumes that $\nabla$ is flat{\color{Cred2},} it is straightforward to check that in this case $\basicc$ itself is a flat Cartan connection (\cite[\color{Cred2} \S 3.1]{Blaom:0404313}, {\color{Cred2} or see also part of the arguments of the proof {\color{Cred2}of} \ref{prop:HConstantWRTthebasicConn}}). Since one has $\nabla t_{\basicc} = \basicc t_{\basicc} = 0$, the Lie algebra{\color{Cred2}s} inherited from parallel frames of $\nabla$ and $\basicc$ align. That is, in the classical theorem it {\color{Cred2}actually} does not matter on which connection one focuses, as long as both are flat. Alternatively, one may be able to argue with $\nabla_K$ as {\color{Cred2}a} strict ${\rm id}_{\rmT M}$-adjustment.
+		\end{remarks}
+		
+		This concludes this paper. One can probably drop compactness by a suitable definition of completeness of the involved connections, and dropping simply connectedness likely induces a crossed module structure on the universal cover of $M$. But this will not be investigated here{\color{Cred2}; however, the first part of the proof of \ref{thm:ObstrCrossedModules} just used the classical statement, so that it should be straightforward to extend the statement in this manner.}
+		%however, observe that in the ``classical'' case (\ref{cor:RevisitObstrActAlgoid}) the pullback to the universal cover should lead to a global parallel frame of $\nabla$ and $\basicc$, and the pullback of the LAB structure of $t_{\basicc}$ becomes a trivial LAB with structural fibre $\frg$. In particular, the tangent bundle of the universal cover is an action algebroid of the canonical $\frg$-action on the universal cover such that one can prove the existence of the Lie group structure on the universal cover in the same fashion as for simply connected manifolds.}
+		
+		{\color{Cred2}
+		
+		\section{Possible outlook on Part II}
+		
+		In Part II, we may or may not study the following problems, which arose here:
+		
+		\begin{itemize}
+			\item In the second part of this series we will study the obstruction behind sandglass sequences, and this will be linked to strict adjustments; that is, we will give an answer as to how to generalise \textbf{BLA ii)} from the introduction. ``Suitable splittings'' will show that $F\bowtie_{(\nabla, \zeta)} E$ is a normal form of such sequences, and \textit{field redefinitions}, an equivalence relation of curved Yang-Mills-Higgs theories as introduced in \cite{Fischer:2021glc}, will provide the proper notion of change of splittings in this context. In other words: Sandglass sequences will be a generalisation of Mackenzie's studies about short exact sequences of Lie algebroids, motivated by physics. E.g., recall the last paragraph in \ref{ex:LocallSplitLABs}: We will generalise what we discussed there, making use of the fact that the curvature of $\nabla$ satisfies an exactness condition.
+		
+			\item We have seen in \ref{cor:CrossedIsSand} that crossed modules are a certain type of Cartan $K$-connections. The question is then what the general setup provides. It would be interesting to investigate whether our results fit into a ``twisted'' or ``up to homotopy'' generalisation of the notion of crossed module and related constructions, and whether the sandglass sequence is a genuine generalisation of butterflies, in particular if the adjustment is not flat.
+			
+			
+			\item Crossed modules are strict Lie 2-algebras; if we do not have a strict adjustment, it would also be interesting to check whether we recover a statement similar to \ref{cor:CrossedIsSand} but for Lie 2-algebras instead. The Jacobiator appearing in the definition of Lie 2-algebras (see, for example, \cite[Definition 2.1]{Noohi:0910.1818}) may be given by $\rmd^{\nabla\zeta} \zeta$, whose Bianchi identity, $\rmd^{\basicc} \rmd^{\nabla^\zeta} \zeta = 0$ (see \cite[Theorem 4.8.3]{Fischer:2021glc}), may be part of the identities for Lie 2-algebras. As we have seen, the Jacobi identity of a $K$-twisted action algebroid structure is essentially obstructed by $\rmd^{\nabla\zeta} \zeta$ but contracted with $K$ in all arguments, and this may reflect \cite[Lemma 2.3]{Noohi:0910.1818} where some Jacobi identity of a bracket defined in \cite[Definition 2.2]{Noohi:0910.1818} is related to the Jacobiator. Moreover, we will see in Part II that a sandglass is not always split, but if it is, then there is a strict adjustment; this strongly resembles the fact that a butterfly is strict if it is splittable (see \cite[\S 4.5]{Aldrovandi:0808.3627}).
+			
+			However, at first glance it seems that other things do not add up that well, so that the setup provided here may be a different generalisation of crossed modules than Lie 2-algebras, in particular because $F$ has a Jacobi identity in our case so that \cite[Definition 2.1; identifying $\partial$ as $K$]{Noohi:0910.1818} implies that $\rmd^{\nabla\zeta} \zeta$ is in the kernel of $K$, which is certainly not the case for us in general. Lie 2-algebras seem to still have $\basicc = 0$ so that the Bianchi identity $\rmd^{\basicc} \rmd^{\nabla^\zeta} \zeta = 0$ would be trivial and not relevant. This may mean that $K$-adjustments are a generalisation of a special type of Lie 2-algebras (not just of crossed modules), but a relationship to general Lie 2-algebras does not seem to be as obvious as for crossed modules, if there is a more general one at all.
+		\end{itemize}
+		
+		}
+		
+		}
+		
+    \section*{Acknowledgements}
+    Special thanks to Camille Laurent-Gengoux for a lot of guidance and advice, also to Ralf Meyer, Iakovos Androulidakis, and to Ioan M{\u a}rcu{\c t} for fruitful discussions and guidance, and to Mehran Jalali Farahani, Hungrok Kim and Christian Sämann for their tremendous help regarding curved theories which {\color{Cred2}led} to this paper. 
+		
+		Last but not least: A big thanks to my referee{\color{Cred2},} who provided me with a lot of guidance in writing this paper, {\color{Cred2}especially for pointing out that \ref{thm:CanonEx} should be introduced with $\Theta_K$ and that \ref{prop:defTwistActionAlg} should be proven by arguing with the graph of $K$ instead of by a direct calculation, for noting that the sandglass sequence actually restricts to the identity butterfly for crossed modules, and for simplifying and clarifying \ref{thm:ObstrCrossedModules}.}
+		
+		%Also big thanks to my wife Rachelle, my mother, father, Dennis, Gregor, Marco, Nico, Jakob, Kathi, Konstantin, Lukas, Locki, Gareth, Philipp, Ramona, Annerose, Michael, Maxim, and Anna for all their love and support.
+		%I also want to thank Siye Wu, Mark John David Hamilton, Alessandra Frabetti and Chenchang Zhu for their great help and support.
+    
+    \section*{Data and License Management}
+    
+    No additional research data beyond the data presented and cited in this work are needed to validate the research findings in this work. For the purposes of open access, the author has applied the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC~BY~4.0)} license to any author-accepted manuscript version arising from this work.
+    
+    
+    \bibliography{bigone}
+    
+    \bibliographystyle{latexeu2}
+    
+\end{document}
